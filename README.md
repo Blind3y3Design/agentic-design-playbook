@@ -8,7 +8,7 @@ How our design team works with agents, from first principles to deep dives, in w
 - **Not tied to one host.** Every page works in VS Code, the GitHub Copilot app, Claude Desktop, Figma, or another host. Where a host behaves differently, a host note says so.
 - **A living document.** It grows as we learn. [CHANGELOG.md](CHANGELOG.md) lists what's new.
 
-Words like *host*, *play*, *fan-out*, and *swarm* have precise meanings here. They're defined in [GLOSSARY.md](GLOSSARY.md).
+Words like *host*, *play*, *fan-out*, and *swarm* have precise meanings here. They're defined in [GLOSSARY.md](GLOSSARY.md), which also maps host commands such as Copilot's `/fleet` to playbook terms.
 
 ## Start here
 
@@ -25,12 +25,11 @@ Words like *host*, *play*, *fan-out*, and *swarm* have precise meanings here. Th
 | [fundamentals/](fundamentals/README.md) | Ideas to understand first |
 | [patterns/](patterns/README.md) | Reusable arrangements of agents and checks that work for any design job |
 | [plays/](plays/README.md) | One design job, start to finish |
-| [skills/](skills/README.md) | Skills to install in your host, each with a page explaining it |
-| [editions/](editions/) | Single-file versions of skills, for hosts that accept only one file per skill |
+| [skills/](skills/README.md) | Skills to install in your host, each with a page explaining it, and a `FIGMA-SKILL.md` single-file edition where Figma needs one |
 | [hosts/](hosts/README.md) | What differs in each host, and a capability matrix |
 | [templates/](templates/) | Starting points for new pages |
 | [inbox/](inbox/README.md) | Findings waiting to be sorted |
-| [docs/adr/](docs/adr/) | Decisions about how the playbook is built |
+| [scripts/](scripts/) | Automated checks for the playbook's links, vocabulary, and structure |
 
 Each page records its level (101, intermediate, or deep dive) and its status: a stub is an outline, a draft is written but not yet reviewed, and a reviewed page has been approved by a designer.
 
@@ -65,7 +64,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | --- | --- | --- |
 | [Explore directions with an arena](plays/explore-directions-with-an-arena.md) | intermediate | draft |
 | [Review concepts before handoff](plays/review-concepts-before-handoff.md) | intermediate | stub |
-| [Audit screens with a swarm](plays/audit-screens-with-a-swarm.md) | intermediate | stub |
+| [Review screens with a swarm](plays/review-screens-with-a-swarm.md) | intermediate | stub |
 | [Edit UI copy](plays/edit-ui-copy.md) | 101 | stub |
 
 ### Skills
@@ -99,6 +98,7 @@ Compare them in the [capability matrix](hosts/README.md#capability-matrix).
 - **Writing a page?** Start from [templates/](templates/) and follow [AGENTS.md](AGENTS.md). Most hosts load AGENTS.md automatically, and [CLAUDE.md](CLAUDE.md) points Claude hosts to it.
 - **Using a new word?** Check [GLOSSARY.md](GLOSSARY.md) first. New terms are settled with the [domain-modeling](skills/domain-modeling/README.md) skill before they're written down.
 - **Reviewed a draft?** Change its `status` to `reviewed`. Only designers do this.
+- **Before you commit,** run `python3 scripts/check.py`. To run it on every commit, enable the hook once with `git config core.hooksPath .githooks`.
 
 ## Credits
 

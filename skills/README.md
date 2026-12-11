@@ -10,11 +10,18 @@ updated: 2026-12-11
 
 # Skills
 
-A skill is a folder containing a `SKILL.md` in the [Agent Skills](https://agentskills.io/specification) format, which a host loads when it's relevant or when invoked by name. Each folder here holds the skill's files and a `README.md` page about it.
+A skill is a folder containing a `SKILL.md` in the [Agent Skills](https://agentskills.io/specification) format, which a host loads when it's relevant or when invoked by name.
+
+Each folder here holds:
+
+- `SKILL.md`, the skill for hosts that read skill folders, plus any companion files it links to.
+- `FIGMA-SKILL.md`, when the skill needs a single-file [Figma edition](#figma-editions).
+- `README.md`, the playbook's page about the skill.
+- A license file, when someone else wrote the skill.
 
 | Skill | What it makes an agent do | Invoked | Files beyond `SKILL.md` |
 | --- | --- | --- | --- |
-| [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, separating confirmed failures from missing evidence | By name or by the host | `references/`, `examples/` |
+| [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, separating confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
 | [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | None |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
@@ -29,7 +36,7 @@ Skills run with the agent's full permissions. Read a skill before you install it
 
 ### Hosts that read skills from a project folder
 
-Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder, and commit it so the team shares it.
+Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder, and commit it so the team shares it. A `FIGMA-SKILL.md` in the folder comes along; these hosts read only `SKILL.md` and ignore it.
 
 | Host | Project skills folder | Personal skills folder |
 | --- | --- | --- |
@@ -52,17 +59,24 @@ Add `--list` to see what it finds without installing anything. Run from this fol
 | Claude Desktop, Cowork | Customize > Skills > Upload skill | A ZIP, a `.skill` file, or a single `.md` file. "Code execution and file creation" must be on. |
 | Figma agent and Figma Make | In the prompt box, Skills > Add skill > Upload a file | One `.md` file per skill, with no companion folders |
 
-For Figma, single-file skills upload as they are: arena, frontend-design, principle-prove-it-works, and unslop. Skills with companion files need an [edition](#editions).
+For Figma, upload the skill's `FIGMA-SKILL.md` if it has one. Otherwise upload `SKILL.md` as it is, which works for single-file skills: arena, frontend-design, principle-prove-it-works, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
 
-## Editions
+## Figma editions
 
-An edition is a single-file version of a skill, adapted for a host that accepts only one file per skill. Install either the skill or its edition in a host, never both.
+An edition is a single-file version of a skill, adapted for a host that accepts only one file per skill. Figma is that host today, so each edition is a `FIGMA-SKILL.md` kept beside the `SKILL.md` it adapts:
 
-| Edition | Canonical skill | Host |
-| --- | --- | --- |
-| [adversarial-design-review](../editions/figma/adversarial-design-review/SKILL.md) | [adversarial-design-review](adversarial-design-review/README.md) | Figma |
+```text
+skills/<name>/
+├── SKILL.md         the skill, for hosts that read skill folders
+├── references/      companion files SKILL.md links to
+└── FIGMA-SKILL.md   the same skill in one file, with companion content inlined
+```
 
-domain-modeling has no edition yet, so it can't keep its format files in Figma.
+`SKILL.md` is the source. When it or its companion files change, update `FIGMA-SKILL.md` in the same change. Install either `SKILL.md` or `FIGMA-SKILL.md` in a host, never both.
+
+| Skill | Figma edition |
+| --- | --- |
+| [adversarial-design-review](adversarial-design-review/README.md) | [FIGMA-SKILL.md](adversarial-design-review/FIGMA-SKILL.md) |
 
 ## Add a skill
 

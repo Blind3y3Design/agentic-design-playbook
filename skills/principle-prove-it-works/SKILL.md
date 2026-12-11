@@ -8,19 +8,19 @@ metadata:
 
 # Prove It Works
 
-Verify every task output by observing the real thing directly. The bar is direct observation; proxies, self-reports, and "it compiles" fall short of it.
+Verify every artifact a task produces by observing the real thing directly. The bar is direct observation; proxies, self-reports, and "it compiles" fall short of it.
 
 **Why:** Unverified work has unknown correctness. Indirect checks (file timestamps, output freshness, a subagent's summary, a cached screenshot) feel cheaper than looking, and acting on a wrong inference costs far more than checking the source.
 
 Observe the real thing:
 - Run the feature, or render the design, and look at what it actually produces.
 - Read the live value at its source: the running process, the stored record, the node's actual properties. A cached or derived copy of the value does not count.
-- Inspect the actual diff or the actual output file, not a description of it.
+- Inspect the actual diff or the actual file, not a description of it.
 - When verification fails, suspect the observation method before suspecting the system.
 
 ## Script the check when you can
 
-The strongest proof is a deterministic check that someone can re-run: a script, a test, or a query that repeats the same comparison. Write it, run it, and keep its output as evidence a reviewer can re-run instead of trusting your word. Without a shell or code execution, use the strongest re-runnable observation your tools offer, such as a fresh screenshot of the rendered frame or a property read on the live node.
+The strongest proof is a deterministic check that someone can re-run: a script, a test, or a query that repeats the same comparison. Write it, run it, and keep its output as evidence someone else can re-run instead of trusting your word. Without a shell or code execution, use the strongest re-runnable observation your tools offer, such as a fresh screenshot of the rendered frame or a property read on the live node.
 
 Put the evidence where the human will see it, in your report. Commit it only for large or complex work whose trail must be auditable later, like a big port or a migration.
 

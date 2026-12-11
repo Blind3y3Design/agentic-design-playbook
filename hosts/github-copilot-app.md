@@ -16,12 +16,12 @@ The GitHub Copilot desktop app runs agent sessions on projects and folders, each
 
 | Capability | Status | Checked |
 | --- | --- | --- |
-| Starts subagents | Yes. `/fleet` runs parallel agents, each with its own context | 2026-12, [Slash commands](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands) |
+| Starts subagents | Yes. `/fleet` gives parts of a task to subagents working in parallel, which is a swarm | 2026-12, [Slash commands](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands), [/fleet](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion) |
 | Model choice per subagent | Unverified in the app. The session has a model and effort picker. Copilot CLI sets models per agent in custom agent files | 2026-12, [Agent sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions) |
 | Loads skills from | Customize > Skills; `.agents/skills/` or `.claude/skills/` in the project; `~/.agents/skills/` for personal skills | 2026-12, [Customize the app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app), [changelog](https://github.com/github/app/blob/main/changelog.md) v1.4.0 |
 | One file per skill | No | 2026-12, same source |
 | Instructions file it reads | `AGENTS.md` and `CLAUDE.md`, including ones in subfolders | 2026-12, [changelog](https://github.com/github/app/blob/main/changelog.md) v1.5.0 |
-| Goal feature | `/goal` sets a goal for Autopilot; a goal indicator in the composer shows status, turns, and credits used. Whether a separate model judges it isn't documented | 2026-12, [changelog](https://github.com/github/app/blob/main/changelog.md) v1.1.15 |
+| Goal feature | `/goal`, another name for `/autopilot`. The agent doing the work checks its own goal; no separate judge is documented. A goal indicator in the composer shows status, turns, and credits used | 2026-12, [Copilot CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference), [changelog](https://github.com/github/app/blob/main/changelog.md) v1.1.15 |
 | Plans before acting | Yes, Plan mode, from the mode menu or `/plan` | 2026-12, [Agent sessions](https://docs.github.com/en/copilot/how-tos/github-copilot-app/agent-sessions) |
 | Works without per-step approval | Yes, Autopilot mode. Tool permissions are set separately | 2026-12, same source |
 | Agent sees rendered UI | Yes. An integrated browser the agent can click, type in, and screenshot | 2026-12, [Browser use](https://docs.github.com/en/copilot/how-tos/github-copilot-app/browser-use) |
@@ -42,15 +42,16 @@ The GitHub Copilot desktop app runs agent sessions on projects and folders, each
 
 ## Host notes collected from other pages
 
-- [Goal](../patterns/goal.md): `/goal` sets a goal for Autopilot.
-- [Swarm](../patterns/swarm.md): `/fleet` runs parallel agents.
+- [Goal](../patterns/goal.md): `/goal` starts Autopilot with a goal the agent checks itself; cap spending with `--max-ai-credits`.
+- [Swarm](../patterns/swarm.md): `/fleet` runs a swarm, best on an approved plan; Fleet can't use attachments yet.
 - [Fan-out](../patterns/fan-out.md): one session and worktree per attempt.
 - [Verification](../patterns/verification.md): the integrated browser lets the agent check rendered UI.
 
 ## Limits and workarounds
 
-- Unverified: choosing a model per agent inside `/fleet`, and whether `/goal` uses a separate judge. To get an independent judge, ask for a read-only subagent to score the evidence.
-- `/goal` appears in the changelog but not yet in the docs' slash-command list.
+- Unverified: choosing a model per agent inside `/fleet`.
+- `/goal` has no separate judge. To get one, ask for a read-only subagent to score the evidence.
+- Copilot's own names collide with glossary terms: see [host commands and labels](../GLOSSARY.md#host-commands-and-labels).
 
 ## Sources
 

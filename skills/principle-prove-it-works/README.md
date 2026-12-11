@@ -39,4 +39,4 @@ If you can't reach something, mark it unverified and say what would verify it.
 
 ## Credit and license
 
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version covers rendered designs and hosts with no shell, where the strongest check may be a fresh screenshot or a property read on the live node.
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version covers rendered designs and hosts with no shell, where the strongest check may be a fresh screenshot or a property read on the live node. Its wording follows this playbook's glossary.

@@ -35,6 +35,7 @@ Delete this section if no host differs.
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | The instructions the agent follows |
+| [FIGMA-SKILL.md](FIGMA-SKILL.md) | The Figma edition, if the skill has one. Delete this row if not. |
 
 ## Credit and license
 

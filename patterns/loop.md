@@ -40,7 +40,7 @@ flowchart LR
   C -->|Blocked or over the limit| B[Stop and report what's blocking]
 ```
 
-Who runs the check matters. When the agent that did the work also decides it's finished, it is grading its own work. A [goal](goal.md) moves that decision to a separate judge.
+Who runs the check matters. When the agent that did the work also decides it's finished, it is grading its own work. A [goal](goal.md) makes the finish line explicit, and pairing it with a separate judge takes that decision away from the agent doing the work.
 
 ## How to run it
 
@@ -53,7 +53,7 @@ Who runs the check matters. When the agent that did the work also decides it's f
 
 ## Host notes
 
-> **Host note: Claude Code.** Its `/loop` command reruns a prompt on a time interval, which makes it a scheduled run. Each run counts as a loop in this playbook's sense only if it checks the result. For work that should continue until a condition holds, use `/goal`. _Checked 2026-12. Source: [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal)._
+> **Host note: Claude Code.** Its `/loop` command reruns a prompt on a time interval, which makes it a scheduled run (see [host commands](../GLOSSARY.md#host-commands-and-labels)). Each run counts as a loop in this playbook's sense only if it checks the result. For work that should continue until a condition holds, use `/goal`. _Checked 2026-12. Source: [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal)._
 
 ## Pitfalls
 

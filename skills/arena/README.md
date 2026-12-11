@@ -52,4 +52,4 @@ The skill then:
 
 ## Credit and license
 
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version asks the designer which models to use instead of reading fixed model names, runs in sequential mode when the host can't start subagents, and doesn't assume a file system: each seat's location can be a folder, a page, or a frame.
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version asks the designer which models to use instead of reading fixed model names, runs in sequential mode when the host can't start subagents, and doesn't assume a file system: each seat's location can be a folder, a page, or a frame. Its wording follows this playbook's glossary, for example "designer" and "host".

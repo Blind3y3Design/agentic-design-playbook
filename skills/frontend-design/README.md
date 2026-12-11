@@ -48,4 +48,4 @@ then build. Use only components from <library>.
 
 ## Credit and license
 
-Written by Anthropic in [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in [LICENSE.txt](LICENSE.txt). Copied here unchanged.
+Written by Anthropic in [anthropics/skills](https://github.com/anthropics/skills), under the Apache 2.0 license in [LICENSE.txt](LICENSE.txt). Changed here only to match this playbook's glossary, as the notice at the end of `SKILL.md` records.

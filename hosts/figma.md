@@ -30,7 +30,7 @@ Figma has two agents. The Figma agent works on the canvas in design files. Figma
 
 - Add a skill from the prompt box: Skills > Add skill > Upload a file. The skill's name becomes its slash command. Skills follow your account into every file.
 - Publish a skill to your team, workspace, or organization from Manage skills, so the whole team uses the same version.
-- Upload these skills as they are: [arena](../skills/arena/README.md), [frontend-design](../skills/frontend-design/README.md), [principle-prove-it-works](../skills/principle-prove-it-works/README.md), and [unslop](../skills/unslop/README.md). For adversarial-design-review, upload its [Figma edition](../editions/figma/adversarial-design-review/SKILL.md). domain-modeling has no edition yet.
+- Upload these skills as they are: [arena](../skills/arena/README.md), [frontend-design](../skills/frontend-design/README.md), [principle-prove-it-works](../skills/principle-prove-it-works/README.md), and [unslop](../skills/unslop/README.md). For adversarial-design-review, upload its Figma edition, [FIGMA-SKILL.md](../skills/adversarial-design-review/FIGMA-SKILL.md), not its `SKILL.md`. domain-modeling has no Figma edition.
 - In Figma Make, `guidelines/Guidelines.md` is read on every prompt. Keep it short and direct, and point from it to smaller files in `guidelines/`.
 
 ## Tips
@@ -52,7 +52,7 @@ Figma has two agents. The Figma agent works on the canvas in design files. Figma
 ## Limits and workarounds
 
 - No documented subagents, so patterns that need several independent agents run one attempt at a time. See the sequential mode in [Arena](../patterns/arena.md#running-modes).
-- Skills with companion files need a single-file [edition](../skills/README.md#editions).
+- Skills with companion files need a single-file [edition](../skills/README.md#figma-editions), saved as `FIGMA-SKILL.md` in the skill's folder.
 - Agents in other hosts can work on the canvas through Figma's MCP server. That path follows the other host's capabilities, not this page.
 
 ## Sources

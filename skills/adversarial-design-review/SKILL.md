@@ -31,9 +31,9 @@ Before inspecting relevant dimensions, load the corresponding reference:
 
 ## Evidence contract
 
-Use supplied criteria as the decision contract. Prefer supplied validated evidence, applicable internal standards, then authoritative external sources; identify reviewer judgment separately. State which source governs any conflict.
+Use supplied criteria as the decision contract. Prefer supplied validated evidence, applicable internal standards, then authoritative external sources; identify your own judgment separately. State which source governs any conflict.
 
-Cite the artifact location or source inline with each observation. Label consequences not directly demonstrated as `Inference`, and suggestions as `Reviewer recommendation`. External claims require a directly supporting link; unsupported advice is reviewer judgment. Actual user behavior requires user evidence, not a heuristic. Static artifacts cannot establish WCAG conformance or runtime behavior; record those evidence gaps. Treat an absent detail as failure only if the criterion requires that detail in the artifact.
+Cite the artifact location or source inline with each observation. Label consequences not directly demonstrated as `Inference`, and suggestions as `Judge recommendation`. External claims require a directly supporting link; unsupported advice is your own judgment. Actual user behavior requires user evidence, not a heuristic. Static artifacts cannot establish WCAG conformance or runtime behavior; record those evidence gaps. Treat an absent detail as failure only if the criterion requires that detail in the artifact.
 
 Criterion statuses:
 
@@ -99,7 +99,7 @@ Use only populated buckets: `Must fix`, `Should improve`, `Could explore`, `Vali
 
 ### Step 7: Check consistency
 
-Verify evidence supports claims, criterion statuses agree with findings, dispositions follow Decision rules, actions address consequences, and comparisons honor priority criteria. Check proposed combinations for contradictions. If scores were requested, confirm they agree with findings and disclose missing evidence. Deliver using Output.
+Verify evidence supports claims, criterion statuses agree with findings, dispositions follow Decision rules, actions address consequences, and comparisons honor priority criteria. Check proposed combinations for contradictions. If scores were requested, confirm they agree with findings and disclose missing evidence. Deliver using Report.
 
 **Done:** all checks pass or remaining decision-changing uncertainty is explicit and the disposition reflects it.
 
@@ -116,9 +116,9 @@ Apply these rules before preference or numerical scoring:
 - `Stop`: evidence shows a fundamental conflict with the goal or constraints that cannot reasonably be repaired.
 - `Combine`: a synthesis direction for multiple designs, not release approval. Preserve each source design's disposition and assess the proposed combination's gates before advancement.
 
-## Output
+## Report
 
-Honor the user's requested format while preserving the decision contract. Default to a compact report:
+Honor the designer's requested format while preserving the decision contract. Default to a compact report:
 
 1. Decision and scope: disposition, confidence, decisive rationale, goal, assumptions, and unresolved condition.
 2. Criterion outcomes and findings: supported statuses, severity-ranked findings, evidenced strengths, and a concise coverage summary.

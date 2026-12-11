@@ -14,7 +14,7 @@ An agentic workflow is design work in which agents take several steps on the des
 
 ## Why it matters for designers
 
-A chat assistant answers one message at a time. An agent takes a task, plans, uses tools to act on real files and frames, checks its own results, and keeps going until it decides it's done. Designers spend less time producing each artifact and more time on three things: framing the task, giving the agent the right context, and judging what comes back.
+In a plain chat, a model answers one message at a time. An agent takes a task, plans, uses tools to act on real files and frames, checks its own results, and keeps going until it decides it's done. Designers spend less time producing each artifact and more time on three things: framing the task, giving the agent the right context, and judging what comes back.
 
 ## The idea
 

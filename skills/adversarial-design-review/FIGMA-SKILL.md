@@ -7,13 +7,13 @@ description: Adversarial design review against goals and acceptance criteria. Us
 
 Treat each design as a hypothesis about achieving the goal. Review the strongest plausible interpretation, expose evidenced weaknesses, and preserve demonstrated strengths. This single-file edition contains the entire workflow, product checks, technical checks, and optional scoring rules.
 
-Source: the canonical `skills/adversarial-design-review/` skill in the Agentic Design Playbook. This edition is a self-contained adaptation; the source is provenance, not a required companion file.
+Source: `SKILL.md` and its `references/` folder in the same skill folder of the Agentic Design Playbook. This edition is a self-contained adaptation; the source is provenance, not a required companion file.
 
 ## Routing and inputs
 
 Accept artifacts, goals, criteria, users/scenarios, constraints, research, and requested depth. Artifacts may be Figma frames, components, prototype flows, screenshots, code, documents, URLs, or written concepts.
 
-Use only artifacts available through the current environment or supplied by the user. Identify the relevant page, frame, component, state, or node ID when available. Inspect accessible prototype interactions when the environment supports them; a link alone is not evidence of its contents. If access is unavailable, request accessible artifacts or descriptions and state the limitation. Keep the review read-only unless the user explicitly requests design changes.
+Use only artifacts available through the host or supplied by the designer. Identify the relevant page, frame, component, state, or node ID when available. Inspect accessible prototype interactions when the host supports them; a link alone is not evidence of its contents. If access is unavailable, request accessible artifacts or descriptions and state the limitation. Keep the review read-only unless the designer explicitly requests design changes.
 
 Ask one focused clarifying question and pause the review when no reviewable artifact exists or ambiguity would materially change the decision. Otherwise proceed with labeled assumptions and a provisional judgment. When criteria are absent, derive checkable criteria from a supplied or explicitly derived goal and label their source `Derived`.
 
@@ -37,9 +37,9 @@ All operational instructions are in this file. External standards below are opti
 
 ## Evidence contract
 
-Use supplied criteria as the decision contract. Prefer supplied validated evidence, applicable internal standards, then authoritative external sources; identify reviewer judgment separately. State which source governs any conflict.
+Use supplied criteria as the decision contract. Prefer supplied validated evidence, applicable internal standards, then authoritative external sources; identify your own judgment separately. State which source governs any conflict.
 
-Cite the artifact location or source inline with each observation. Use frame/component names and states, with node IDs or direct links when available; otherwise cite the supplied description or screenshot region. Label consequences not directly demonstrated as `Inference`, and suggestions as `Reviewer recommendation`. External claims require a directly supporting link; unsupported advice is reviewer judgment. Actual user behavior requires user evidence, not a heuristic. Static artifacts cannot establish WCAG conformance or runtime behavior; record those evidence gaps. Treat an absent detail as failure only if the criterion requires that detail in the artifact.
+Cite the artifact location or source inline with each observation. Use frame/component names and states, with node IDs or direct links when available; otherwise cite the supplied description or screenshot region. Label consequences not directly demonstrated as `Inference`, and suggestions as `Judge recommendation`. External claims require a directly supporting link; unsupported advice is your own judgment. Actual user behavior requires user evidence, not a heuristic. Static artifacts cannot establish WCAG conformance or runtime behavior; record those evidence gaps. Treat an absent detail as failure only if the criterion requires that detail in the artifact.
 
 Criterion statuses:
 
@@ -105,7 +105,7 @@ Use only populated buckets: `Must fix`, `Should improve`, `Could explore`, `Vali
 
 ### Step 7: Check consistency
 
-Verify evidence supports claims, criterion statuses agree with findings, dispositions follow Decision rules, actions address consequences, and comparisons honor priority criteria. Check proposed combinations for contradictions. If scores were requested, confirm they agree with findings and disclose missing evidence. Deliver using Output.
+Verify evidence supports claims, criterion statuses agree with findings, dispositions follow Decision rules, actions address consequences, and comparisons honor priority criteria. Check proposed combinations for contradictions. If scores were requested, confirm they agree with findings and disclose missing evidence. Deliver using Report.
 
 **Done:** all checks pass or remaining decision-changing uncertainty is explicit and the disposition reflects it.
 
@@ -122,9 +122,9 @@ Apply these rules before preference or numerical scoring:
 - `Stop`: evidence shows a fundamental conflict with the goal or constraints that cannot reasonably be repaired.
 - `Combine`: a synthesis direction for multiple designs, not release approval. Preserve each source design's disposition and assess the proposed combination's gates before advancement.
 
-## Output
+## Report
 
-Honor the user's requested format while preserving the decision contract. Default to a compact report:
+Honor the designer's requested format while preserving the decision contract. Default to a compact report:
 
 1. Decision and scope: disposition, confidence, decisive rationale, goal, assumptions, and unresolved condition.
 2. Criterion outcomes and findings: supported statuses, severity-ranked findings, evidenced strengths, and a concise coverage summary.

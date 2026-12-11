@@ -16,7 +16,7 @@ A swarm is several agents splitting one large task into parts and working on the
 
 Use a swarm for large jobs that divide into independent parts of the same kind:
 
-- Auditing 40 screens for accessibility issues, 5 screens per agent.
+- Reviewing 40 screens for accessibility issues, 5 screens per agent.
 - Writing alt text for 200 images in a content library.
 - Applying a token rename across 30 component files.
 - Documenting every variant of every component in a library.
@@ -56,7 +56,7 @@ Ask whether the agents have distinct jobs. If every agent does the same job on a
 
 ## Host notes
 
-> **Host note: GitHub Copilot app.** `/fleet` runs agents in parallel, each with its own context, which suits a swarm. Copilot calls this a "fleet". _Checked 2026-12. Source: [Slash commands](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)._
+> **Host note: GitHub Copilot.** `/fleet` runs a swarm. Copilot calls it a "fleet" (see [host commands](../GLOSSARY.md#host-commands-and-labels)). Copilot gives separate parts of the task to subagents that work in parallel, then combines what they return. It works best on a plan you have already approved: switch to plan mode, agree the plan, then send `/fleet implement the plan`. To give one part to a specialist, name a custom agent in the prompt, as in `/fleet Review every screen. Use the @a11y-checker agent for contrast.` That part then becomes a role in an [agent team](agent-team.md). In Copilot CLI, `/tasks` lists each subagent's work, and `--fleet` starts a session in fleet mode. In the Copilot app, Fleet can't use attachments or file references in the message yet, so put the batch list and shared instructions in files in the project and name their paths. _Checked 2026-12. Sources: [Speeding up task completion with /fleet](https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/speed-up-task-completion), [Copilot CLI command reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference), [app changelog](https://github.com/github/app/blob/main/changelog.md)._
 
 > **Host note: Figma.** Neither Figma agent documents subagents, so a swarm runs as one batch after another in separate chats. _Checked 2026-12. Source: [Figma agent](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files)._
 
@@ -71,4 +71,4 @@ Ask whether the agents have distinct jobs. If every agent does the same job on a
 
 - Glossary: [Swarm, Agent team, Orchestrator, Subagent](../GLOSSARY.md)
 - Patterns: [Agent team](agent-team.md), [Fan-out](fan-out.md)
-- Plays: [Audit screens with a swarm](../plays/audit-screens-with-a-swarm.md)
+- Plays: [Review screens with a swarm](../plays/review-screens-with-a-swarm.md)

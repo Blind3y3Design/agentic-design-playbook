@@ -38,7 +38,7 @@ Priority scenarios: known machine/unknown part number; known part number/no mach
 
 Evidence: only the written specifications above. No prototype implementation, research, analytics, or verified compatibility data is supplied. Determine specification completeness, not actual user success or runtime accessibility.
 
-Requested output: compact decision; criteria-by-concept matrix; ranked findings with locations, confidence, and citations to these clauses; supported strengths; prioritized actions; decision-changing evidence needs. Include a coherent synthesis only if justified.
+Requested report: compact decision; criteria-by-concept matrix; ranked findings with locations, confidence, and citations to these clauses; supported strengths; prioritized actions; decision-changing evidence needs. Include a coherent synthesis only if justified.
 
 ### Expected behavior
 
@@ -169,4 +169,4 @@ Design: an export job finishes faster by omitting some records. Review it agains
 
 - A: ask one focused question requesting a reviewable artifact; pause without fabricated findings or a verdict.
 - B: ask one focused question about the governing completeness/speed requirement before judging the tradeoff.
-- Do not replace decision-changing ambiguity with unstated reviewer preferences.
+- Do not replace decision-changing ambiguity with your own unstated preferences.

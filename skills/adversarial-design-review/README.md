@@ -12,7 +12,7 @@ updated: 2026-12-11
 
 A reusable agent skill for reviewing one or more designs against goals, acceptance criteria, and evidence. Use it to compare Figma concepts, stress-test flows, identify missing states, and recommend a direction without confusing a polished screen with a validated outcome.
 
-**For Figma, use the [single-file Figma edition](../../editions/figma/adversarial-design-review/SKILL.md).** It contains the workflow, product checks, technical checks, and optional scoring in one file. No companion files are needed for the skill's instructions.
+**For Figma, use the single-file Figma edition, [FIGMA-SKILL.md](FIGMA-SKILL.md).** It contains the workflow, product checks, technical checks, and optional scoring in one file. No companion files are needed for the skill's instructions.
 
 ## What the skill produces
 
@@ -24,18 +24,18 @@ A reusable agent skill for reviewing one or more designs against goals, acceptan
 
 Mandatory criteria control the decision. An unmet gate prevents advancement; an undemonstrated gate requires testing before approval. Scores cannot override either outcome.
 
-## Choose an edition
+## Choose a file
 
-| Edition | Use when | Files needed |
+| File | Use when | Files needed |
 |---|---|---|
-| [Figma edition](../../editions/figma/adversarial-design-review/SKILL.md) | Your host accepts only a single skill file | This file only |
+| [FIGMA-SKILL.md](FIGMA-SKILL.md), the Figma edition | Your host accepts only a single skill file | This file only |
 | [SKILL.md](SKILL.md) | Your agent supports skills with conditionally loaded companion references | The entry file and the complete references directory |
 
-Both editions use the same review contract. Use one edition per installation, not two definitions of the same skill. The Figma file is a bundled adaptation; this modular skill and its references remain the maintenance source.
+Both files use the same review contract. Install one of them per host, not both. The Figma edition is a bundled adaptation; `SKILL.md` and its references remain the maintenance source.
 
 ## Figma setup
 
-1. Download the raw Markdown for the [Figma edition](../../editions/figma/adversarial-design-review/SKILL.md).
+1. Download the raw Markdown for [FIGMA-SKILL.md](FIGMA-SKILL.md).
 2. Import that single file through the skill-upload flow available in Figma. Follow Figma's filename and metadata requirements; this playbook does not assume a particular UI or product version.
 3. Make the relevant frames, components, prototype flows, or descriptions accessible to the agent. Supply the goal, acceptance criteria, and decision stage.
 4. Request a review using the example below. Check that findings cite artifacts the agent could actually inspect.
@@ -74,7 +74,7 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 
 - It runs the [review](../../patterns/review.md) pattern.
 - In an [arena](../../patterns/arena.md), review the combined result against the same criteria before you adopt it.
-- Plays that use it: [Explore directions with an arena](../../plays/explore-directions-with-an-arena.md), [Review concepts before handoff](../../plays/review-concepts-before-handoff.md), and [Audit screens with a swarm](../../plays/audit-screens-with-a-swarm.md).
+- Plays that use it: [Explore directions with an arena](../../plays/explore-directions-with-an-arena.md), [Review concepts before handoff](../../plays/review-concepts-before-handoff.md), and [Review screens with a swarm](../../plays/review-screens-with-a-swarm.md).
 
 ## Review modes
 
@@ -99,7 +99,7 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 
 ## Other hosts
 
-Install this folder in your host's skills folder; see [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root and include the entire references directory; its relative links are part of the workflow. Verify that the host finds the skill.
+Install this folder in your host's skills folder; see [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root and include the entire references directory; its relative links are part of the workflow. The folder also carries `FIGMA-SKILL.md`; hosts that read `SKILL.md` ignore it. Verify that the host finds the skill.
 
 ## Files
 
@@ -110,9 +110,9 @@ Install this folder in your host's skills folder; see [installing skills](../REA
 | [references/technical-checks.md](references/technical-checks.md) | Architecture, security, concurrency, and operations checks |
 | [references/scoring.md](references/scoring.md) | Optional numerical scoring |
 | [examples/review-request.md](examples/review-request.md) | Requests and seven behavioral acceptance fixtures |
-| [Figma edition](../../editions/figma/adversarial-design-review/SKILL.md) | Self-contained adaptation maintained alongside this source |
+| [FIGMA-SKILL.md](FIGMA-SKILL.md) | The Figma edition: a self-contained adaptation maintained alongside `SKILL.md` |
 
-The Figma edition lives at `editions/figma/adversarial-design-review/SKILL.md`, mirroring this folder's name. The rules for keeping an edition in step with its canonical skill are in [AGENTS.md](../../AGENTS.md#skills).
+The rules for keeping an edition in step with its `SKILL.md` are in [AGENTS.md](../../AGENTS.md#skills).
 
 ## Evidence and limitations
 
@@ -129,7 +129,7 @@ These choices preserve the evidence-first review contract while supporting modul
 | Decision | Reason and tradeoff |
 |---|---|
 | Keep the canonical filename and evidence-first base | Existing installation and product examples depend on it. Retaining its safeguards is safer than replacing it with a shorter but weaker contract. |
-| Shorten discovery to distinct trigger branches | Assessment, comparison, stress testing, expansion, and synthesis are different tasks. Repeated review synonyms and output summaries add little routing value. |
+| Shorten discovery to distinct trigger branches | Assessment, comparison, stress testing, expansion, and synthesis are different tasks. Repeated review synonyms and summaries of the report add little routing value. |
 | Use seven ordered steps with explicit Done conditions | Each step has an observable stopping rule without forcing exhaustive narration. |
 | Permit clean coverage outcomes | No issue found records inspected evidence and residual uncertainty without requiring an invented defect. |
 | Co-locate statuses, severity, confidence, citations, and the finding schema | One evidence contract is easier to maintain; severity remains separate from confidence. |
@@ -137,7 +137,7 @@ These choices preserve the evidence-first review contract while supporting modul
 | Ask only for decision-changing missing context | Missing criteria alone does not block review: labeled derived criteria support a provisional judgment. |
 | Load product and technical references conditionally | Mixed designs load both; installation must retain the references. |
 | Keep scoring outside the default path | Numbers are optional summaries, not evidence or gate overrides. |
-| Use compact output with conditional expansions | Comparison, synthesis, detailed matrices, and expansion earn space only when relevant. |
+| Use a compact report with conditional expansions | Comparison, synthesis, detailed matrices, and expansion earn space only when relevant. |
 | Preserve evidenced strengths and steelman contested interpretations | Revisions retain what works without a fixed strength quota or invented details. |
 | Add prompts with expected results | Fixtures support repeated agent runs but do not prove runtime reliability merely by existing. |
 | Inline references in the Figma edition | A single-file host cannot follow repository companion files; bundling is a packaging tradeoff, not a new review contract. |
@@ -147,11 +147,11 @@ These choices apply the [writing-for-agents guidance](https://github.com/mattpoc
 
 ## Validation
 
-Structural checks should verify entry metadata, bounded steps, evidence states, and local links. The bundled edition must have no companion-file dependencies, preserve the canonical Decision rules, and contain all product, technical, and scoring tables.
+Structural checks should verify entry metadata, bounded steps, evidence states, and local links. `scripts/check.py` checks the metadata, local links, and that the edition has no companion-file links. The bundled edition must have no companion-file dependencies, preserve the canonical Decision rules, and contain all product, technical, and scoring tables.
 
-When the maintenance source changes, update the corresponding inline content in the [Figma edition](../../editions/figma/adversarial-design-review/SKILL.md) and rerun those parity checks. Keep Figma-specific artifact guidance intact.
+When the maintenance source changes, update the corresponding inline content in [FIGMA-SKILL.md](FIGMA-SKILL.md) and rerun those parity checks. Keep Figma-specific artifact guidance intact.
 
-Behavioral adoption requires running the example fixtures with the chosen edition loaded in the intended host, preferably repeatedly. Record invented findings, missing coverage, unsupported dispositions, and unnecessary sections against the expected results. Live user research, implementation tests, and accessibility tests remain separate evidence requirements.
+Behavioral adoption requires running the example fixtures with the chosen file loaded in the intended host, preferably repeatedly. Record invented findings, missing coverage, unsupported dispositions, and unnecessary sections against the expected results. Live user research, implementation tests, and accessibility tests remain separate evidence requirements.
 
 ## Credit and license
 

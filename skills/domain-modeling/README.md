@@ -35,7 +35,8 @@ The skill works best when:
 
 ## How it fits with patterns and plays
 
-- This playbook's [GLOSSARY.md](../../GLOSSARY.md) and [docs/adr/](../../docs/adr/) were written with it.
+- This playbook's [GLOSSARY.md](../../GLOSSARY.md) was written with it.
+- It also offers decision records (ADRs). This playbook doesn't keep them, so decline the offer unless the designer asks for one.
 - Settling the words before a [fan-out](../../patterns/fan-out.md) or an [arena](../../patterns/arena.md) keeps every seat's brief unambiguous.
 
 ## Pitfalls
@@ -58,7 +59,7 @@ Keep the whole folder together when you install it. `SKILL.md` links to the two 
 
 ## Credit and license
 
-Written by Matt Pocock in [mattpocock/skills](https://github.com/mattpocock/skills), under the MIT license in [LICENSE](LICENSE). Copied here unchanged.
+Written by Matt Pocock in [mattpocock/skills](https://github.com/mattpocock/skills), under the MIT license in [LICENSE](LICENSE). Changed here only to match this playbook's glossary: "the user" became "the designer".
 
 ## Sources
 

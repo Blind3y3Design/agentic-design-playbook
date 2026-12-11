@@ -12,16 +12,16 @@ The readers are designers. Assume they know design well and engineering less wel
 
 1. [GLOSSARY.md](GLOSSARY.md), every time. The playbook's words are settled there.
 2. This file.
-3. [docs/adr/](docs/adr/) before you restructure folders or change how skills are kept.
-4. The template in [templates/](templates/) for the page type you are writing.
+3. The template in [templates/](templates/) for the page type you are writing.
 
 ## Vocabulary
 
-- Use the glossary's terms. Never use a word listed under `_Avoid_` in playbook prose. The one exception is quoting a host's own label: write `Copilot calls this a "fleet"`, then use the glossary term.
+- Use the glossary's terms. Never use a word listed under `_Avoid_` in playbook prose. The one exception is quoting a host's own name for a command or feature: write it in quotes or code, as in `Copilot calls it a "fleet"` or `` run `/fleet` ``, then use the glossary term.
+- When a host's command or feature name uses an `_Avoid_` word, or uses a playbook term with a different meaning, add it to "Host commands and labels" in the glossary with the playbook term it maps to.
 - "User" means the end user of the product being designed. The person directing agents is the designer.
 - "Tool" means an action a host lets an agent take. The app an agent runs in is a host.
 - When a new term comes up, or someone uses a term in a way that conflicts with the glossary, load [skills/domain-modeling/SKILL.md](skills/domain-modeling/SKILL.md) and follow it. Settle the term with the designer before you write it down, and write it to `GLOSSARY.md` the moment it is settled. Don't invent vocabulary the designer hasn't agreed to.
-- `GLOSSARY.md` holds definitions and nothing else: no host details, no steps, no history. A good edit leaves it shorter as often as longer.
+- `GLOSSARY.md` holds definitions and nothing else: no steps, no history, and no host details outside "Host commands and labels". A good edit leaves it shorter as often as longer.
 - General AI terms (context window, token, MCP) stay out of the glossary. Explain them where they are used.
 
 ## Where content goes
@@ -39,7 +39,7 @@ If an existing page already covers the subject, extend it. Split a page when it 
 
 ## Page conventions
 
-Every page in `fundamentals/`, `patterns/`, `plays/`, `hosts/`, and `inbox/`, and every `README.md` in `skills/`, starts with this frontmatter. Root files, `templates/`, `editions/`, `docs/adr/`, and a skill's `SKILL.md` and companion files don't.
+Every page in `fundamentals/`, `patterns/`, `plays/`, and `hosts/`, plus `inbox/README.md` and every `README.md` in `skills/`, starts with this frontmatter. Root files, `templates/`, findings in `inbox/`, and a skill's `SKILL.md`, `FIGMA-SKILL.md`, and companion files don't.
 
 | Field | Values |
 | --- | --- |
@@ -96,33 +96,60 @@ Follow the rules in [skills/unslop/SKILL.md](skills/unslop/SKILL.md) for every p
 
 ## Skills
 
-- Each skill lives in `skills/<name>/`. `SKILL.md` and its companion files are the instructions. `README.md` is the playbook's page about the skill. Skills by other authors keep a `LICENSE` file.
-- The frontmatter `name` in `SKILL.md` matches the folder name.
-- Skills are owned copies ([ADR 0002](docs/adr/0002-skills-are-owned-copies.md)). Edit a `SKILL.md` only when the designer asks. Keep credit lines and license files intact.
-- The glossary governs `README.md` pages. A `SKILL.md` keeps its own wording until the designer decides to change it.
-- An edition lives at `editions/<host>/<name>/SKILL.md`. It is one self-contained file with the same frontmatter `name` and a line naming its canonical skill. Update an edition in the same change as its canonical skill.
-- For the adversarial-design-review edition, keep the decision rules, criterion statuses, severity and confidence definitions, finding schema, and all reference tables in step with the canonical skill and its `references/` folder.
-- A designer installs a skill or its edition in a host, never both.
-- To add a skill: create the folder and `SKILL.md`, write `README.md` from [templates/skill-page.md](templates/skill-page.md), add a row to [skills/README.md](skills/README.md) and the root README, add a CHANGELOG entry, then run `npx skills add . --list` to confirm the skill is found.
+Each skill lives in `skills/<name>/`:
+
+| File | What it is |
+| --- | --- |
+| `SKILL.md` | The skill, for hosts that read skill folders. The source of truth. |
+| Companion files, such as `references/` | Files `SKILL.md` links to |
+| `FIGMA-SKILL.md` | The Figma edition: the same skill in one self-contained file, for Figma, which accepts one file per skill. Only when `SKILL.md` has companion files or needs Figma-specific guidance. |
+| `README.md` | The playbook's page about the skill |
+| `LICENSE` or `LICENSE.txt` | The original license, when someone else wrote the skill |
+
+- The frontmatter `name` in `SKILL.md` and `FIGMA-SKILL.md` matches the folder name. That name becomes the skill's slash command.
+- Skills are copies this playbook owns. Nothing syncs them from their original authors. Edit a skill only when the designer asks.
+- Skill files follow the glossary too, wherever a word carries the glossary's meaning. Keep a word that means something else: "user" for the end user of a design stays "user".
+- Keep credit lines and license files intact. When you change a skill someone else wrote, say so in the "Credit and license" section of its `README.md`. `frontend-design` is Apache 2.0, which requires a notice in each changed file: keep the notice at the end of its `SKILL.md`.
+- `FIGMA-SKILL.md` has no links to companion files; inline what it needs. When `SKILL.md` or a companion file changes, update `FIGMA-SKILL.md` in the same change. For adversarial-design-review, keep the decision rules, criterion statuses, severity and confidence definitions, finding schema, and all reference tables in step with `SKILL.md` and its `references/` folder.
+- If another host ever needs its own single-file edition, name it the same way: `<HOST>-SKILL.md`, beside `SKILL.md`.
+- A designer installs `SKILL.md` or `FIGMA-SKILL.md` in a host, never both. Hosts that read skill folders ignore `FIGMA-SKILL.md`.
+- To add a skill: create the folder and `SKILL.md`, write `README.md` from [templates/skill-page.md](templates/skill-page.md), add a row to [skills/README.md](skills/README.md) and the root README, add a CHANGELOG entry, then run `python3 scripts/check.py --skills` to confirm the skills CLI finds it.
 
 ## Decisions
 
-Record a decision in `docs/adr/` only when it is hard to reverse, surprising without context, and the result of a real trade-off. Use the format in [skills/domain-modeling/ADR-FORMAT.md](skills/domain-modeling/ADR-FORMAT.md). Offer an ADR to the designer; don't write one on your own.
+The playbook doesn't keep decision records (ADRs). When the domain-modeling skill offers one, decline unless the designer asks for it. Record lasting rules in this file instead.
 
 ## Verification
 
-Apply [skills/principle-prove-it-works/SKILL.md](skills/principle-prove-it-works/SKILL.md): check the real files, not your memory of writing them. Before you report a change as done, confirm:
+Apply [skills/principle-prove-it-works/SKILL.md](skills/principle-prove-it-works/SKILL.md): check the real files, not your memory of writing them. Before you report a change as done, run:
 
-- Every relative link you added resolves to a file that exists.
-- Every page you touched has complete frontmatter.
-- Prose outside `skills/*/SKILL.md`, companion files, and `editions/` has no em dashes and no `_Avoid_` words, apart from quoted host labels.
-- Folder indexes, the root README catalog, and CHANGELOG reflect the change.
+```bash
+python3 scripts/check.py
+```
 
-Report anything you couldn't check.
+It checks, and lists each problem it finds:
+
+- Every relative link and `#anchor` resolves.
+- Every page that needs frontmatter has all the fields, with allowed values, a title that matches its H1, and known host slugs and skills. Stubs have only "Outline" and "Open questions".
+- Pages designers read have no em dashes, en dashes, or curly quotes.
+- Prose uses no `_Avoid_` word from the glossary. It skips code, links, quoted host names, host notes, and `hosts/` pages, and words with an ordinary second meaning, listed in the script.
+- Every host note has a date, and a source or "unverified".
+- Folder indexes and the root README list every page, with its current level and status.
+- Every skill has `SKILL.md` and `README.md` with matching names, a license when someone else wrote it, and catalog entries; every `FIGMA-SKILL.md` has a matching name, no links to companion files, and a catalog entry.
+- Glossary terms are defined once, each with a definition.
+
+Add flags when they apply. Both need Node:
+
+- `--mermaid` when you add or change a diagram. It renders every diagram.
+- `--skills` when you add, rename, or remove a skill. It confirms the skills CLI finds exactly the skill folders.
+
+The same checks run before each commit once the hook is enabled (`git config core.hooksPath .githooks`), and in [.github/workflows/check.yml](.github/workflows/check.yml) when the repository has a GitHub remote. If you change `scripts/check.py`, add or update a test in `scripts/test_check.py` and run `python3 -m unittest discover -s scripts`.
+
+Check by hand what the script can't: whether CHANGELOG reflects the change, whether each word in the "ordinary second meaning" list is used correctly, and whether host notes are still current. Report anything you couldn't check.
 
 ## Don't
 
-- Don't add build tools, site generators, or CI without the designer asking.
+- Don't add build tools, site generators, or dependencies without the designer asking. Keep `scripts/` to the Python standard library. When you add a convention a script can check, add the check and a test for it.
 - Don't set `status: reviewed`.
 - Don't copy host documentation wholesale. Summarize it and link to it.
 - Don't put host-specific detail in the main text of a page.

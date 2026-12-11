@@ -29,7 +29,7 @@ GitHub Copilot in VS Code runs agents in the editor's chat view. Designers use i
 ## Setup
 
 - Open the project folder. Put skills in `.github/skills/<name>/` and project guidance in `AGENTS.md` at the root.
-- VS Code can run agents from Copilot, Claude, or Codex, and each reads a different instructions file: Copilot and Codex read `AGENTS.md`, and Claude reads `CLAUDE.md`. VS Code calls these "harnesses". This playbook's `CLAUDE.md` points to `AGENTS.md`, so all three get the same instructions.
+- VS Code can run agents from Copilot, Claude, or Codex, and each reads a different instructions file: Copilot and Codex read `AGENTS.md`, and Claude reads `CLAUDE.md`. VS Code calls these "harnesses" (see [host commands and labels](../GLOSSARY.md#host-commands-and-labels)). This playbook's `CLAUDE.md` points to `AGENTS.md`, so all three get the same instructions.
 - To define roles for an [agent team](../patterns/agent-team.md), add a custom agent file per role in `.github/agents/`, each with its own model and tools.
 
 ## Tips
