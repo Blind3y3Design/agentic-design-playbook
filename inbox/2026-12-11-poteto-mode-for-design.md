@@ -6,12 +6,13 @@ Source read: `cursor/plugins` at commit `69cc683`, on 2026-12-11. poteto-mode's 
 
 ## Recommendation
 
-Don't adapt poteto-mode whole. Adapt the four sections you flagged, plus its rules for subagents, as one single-file skill.
+Don't adapt poteto-mode whole. Adapt the four sections you flagged, plus its rules for subagents, as one skill.
 
 - **Keep the four sections.** Non-negotiables, Principles, Autonomy, and Writing the reply keep their structure. About half of their rules need design examples in place of code ones.
 - **Drop the rest.** The router, its 22 procedures, the model table, and the scripts are built for one engineer shipping code in one host. This playbook's plays already do the router's job for design.
 - **Reuse what's here.** Five pstack skills are already in this playbook: arena, unslop, technical-writing, principle-prove-it-works, and prototype. Prototype came from poteto-mode's own prototype procedure. The new skill routes to all five.
-- **Keep it to one file.** The [draft below](#draft-skill-text) is about 90 lines. It needs no Figma edition, because it has no companion files.
+- **Keep it to one file.** The [draft below](#draft-skill-text) is about 90 lines. The principles are short enough to inline, so one read loads the whole style.
+- **Run it outside Figma.** The skill needs a host that reads skill folders and starts subagents. See [Hosts](#hosts).
 
 ## What poteto-mode is
 
@@ -176,11 +177,16 @@ poteto-mode calls its 22 procedures "playbooks". Most are about code.
 | Covered elsewhere | Authoring a skill | The [Skills section of AGENTS.md](../AGENTS.md#skills) |
 | Code only | Bug fix, Perf issue, Runtime forensics, Trace forensics, Feature, Multi-phase plan, Babysit, Shipping, Opening a PR, "Autopilot-full", "Autopilot-stack", Worktree cleanup | Drop |
 
-## Where hosts differ
+## Hosts
 
-- **A host that takes one file per skill.** The draft is one file, so you can upload it as it is. It's unverified whether such a host loads the other skills the draft routes to by name. In Figma, only the first skill named in a prompt is invoked. See the [Figma host page](../hosts/figma.md).
+This skill is for hosts that read skill folders and can start subagents. In the [capability matrix](../hosts/README.md#capability-matrix), those are VS Code, the GitHub Copilot app, and Claude Desktop.
+
+The skill isn't for Figma. You decided this on 2026-12-11. The skill routes to other skills, starts subagents, and runs long unattended loops, so it needs a host built for that kind of work. It gets no Figma edition, and its pages don't explain how to run it in Figma.
+
+Two things still differ between the target hosts.
+
 - **Subagents.** Whether a subagent sees a skill that the main session loaded is unverified for this playbook's hosts. The draft puts its rules for subagents in a section that each brief pastes in, so the rules reach the subagent either way.
-- **Approval modes.** The Autonomy section tells the agent when to stop. The host's permission settings decide what the agent can do at all. The section can't loosen them. Compare the "Works without per-step approval" row of the [capability matrix](../hosts/README.md#capability-matrix).
+- **Approval modes.** The Autonomy section tells the agent when to stop. The host's permission settings decide what the agent can do at all. The section can't loosen them. Compare the "Works without per-step approval" row of the capability matrix.
 
 ## Draft skill text
 
@@ -294,11 +300,11 @@ These sit outside poteto-mode's `SKILL.md`, in pstack's guide and its smaller sk
 
 ## Open questions
 
-1. **Scope.** Is the single-file skill the right scope, or do you want the full router with design plays behind it?
+1. **Scope.** Is the four-section skill the right scope, or do you want the full router with design plays behind it?
 2. **Team or personal.** poteto-mode is one person's style. Should the playbook ship one team skill, or a team skill that each designer copies and edits under their own name?
 3. **Terms to settle.** "Mode", "principle", "non-negotiable", and "decision log" have no glossary entries. Settle them with [domain-modeling](../skills/domain-modeling/README.md) before anything lands. "Standing rule" is one option for "non-negotiable".
 4. **Principle names.** Keep pstack's names, so designers can read pstack's guide? Or rename four to fit the glossary and plain words: Smallest Change, Separate Before Sharing, Never Block on the Designer, and "Swap Instances, Then Delete the Old Component" for the later Migrate Callers principle?
-5. **Inline or separate.** The draft inlines the principles. Inline principles load in one read and work in a host that takes one file per skill. Separate principle skills can each be invoked alone and can grow. principle-prove-it-works stays separate either way, because it already exists.
+5. **Inline or separate.** The draft inlines the principles. Inline principles load in one read and keep the style in one place. Separate principle skills can each be invoked alone, can grow, and match pstack's layout. Because the skill doesn't run in Figma, either layout works in its hosts. principle-prove-it-works stays separate either way, because it already exists.
 6. **Skill or instructions file.** A skill loads when you invoke it. An instructions file loads in every session. Autonomy and Writing the reply might belong in the starter instructions file that [Anatomy of a setup](../fundamentals/anatomy-of-a-setup.md) asks about.
 7. **What an agent may do that others see.** Should agents post comments in shared files, post in team chat, update tickets, or call third-party MCP servers without asking? The draft says no to all four. The [Permissions and safety](../fundamentals/permissions-and-safety.md) stub already raises client data.
 8. **How to test it.** Run two real design tasks with the skill and two without, from the same brief. Compare the artifacts without knowing which run produced which.
@@ -307,9 +313,10 @@ These sit outside poteto-mode's `SKILL.md`, in pstack's guide and its smaller sk
 
 1. Settle the terms and principle names with domain-modeling.
 2. Create `skills/design-mode/` from the draft: `SKILL.md`, a `README.md` from the [skill page template](../templates/skill-page.md), and pstack's MIT license. Add the catalog rows and a CHANGELOG entry. Run `python3 scripts/check.py --skills`.
-3. Run the test in question 8 before you recommend the skill to the team.
-4. Write the autonomy split into Permissions and safety, and the prompt guidance into Context and prompting.
-5. Delete this file in the same change as step 2.
+3. Keep the skill out of Figma, as [Hosts](#hosts) records. Set the README's `hosts` field to `vs-code`, `github-copilot-app`, and `claude-desktop`, not `all`. Add no `FIGMA-SKILL.md` and no Figma host note. Leave the skill off the list of single-file skills that upload to Figma in [skills/README.md](../skills/README.md#hosts-that-take-uploads).
+4. Run the test in question 8 before you recommend the skill to the team.
+5. Write the autonomy split into Permissions and safety, and the prompt guidance into Context and prompting.
+6. Delete this file in the same change as step 2.
 
 ## Sources
 
