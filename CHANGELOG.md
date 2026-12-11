@@ -4,6 +4,7 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Added the [prototype](skills/prototype/README.md) skill, adapted from the prototype playbook in pstack's poteto-mode. It builds a throwaway prototype to settle one design decision, compares variants side by side, and recommends a direction.
 - Added a "Host commands and labels" section to the [glossary](GLOSSARY.md#host-commands-and-labels) that maps host names such as Copilot's `/fleet`, `/autopilot`, and `/goal` to playbook terms. "Fleet" moved from Agent team to Swarm.
 - Changed the [Goal](GLOSSARY.md) definition: a goal can be checked by a separate judge or by the agent doing the work. The [goal pattern](patterns/goal.md) now shows which hosts do which, with new notes for Codex and GitHub Copilot.
 - Added a [host note on Copilot's `/fleet`](patterns/swarm.md#host-notes) to the swarm pattern.

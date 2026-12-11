@@ -67,3 +67,4 @@ A fan-out ends when you compare the candidates. If you want a judge to score the
 - Glossary: [Fan-out, Swarm, Arena](../GLOSSARY.md)
 - Patterns: [Arena](arena.md), [Swarm](swarm.md)
 - Plays: [Explore directions with an arena](../plays/explore-directions-with-an-arena.md)
+- Skills: [prototype](../skills/prototype/README.md), for quick variants from one agent when independence matters less than speed

@@ -76,6 +76,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
 | [frontend-design](skills/frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host |
 | [principle-prove-it-works](skills/principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host |
+| [prototype](skills/prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host |
 | [unslop](skills/unslop/README.md) | Remove AI writing patterns from text | By name only |
 
 To install them, see [Install the skills](skills/README.md#install-the-skills).
@@ -105,7 +106,7 @@ Compare them in the [capability matrix](hosts/README.md#capability-matrix).
 Some skills are written by other people and kept here as owned copies, each with its original license:
 
 - `domain-modeling` by Matt Pocock, MIT.
-- `arena` and `principle-prove-it-works`, adapted from pstack by Lauren Tan, MIT.
+- `arena`, `principle-prove-it-works`, and `prototype`, adapted from pstack by Lauren Tan, MIT.
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 
