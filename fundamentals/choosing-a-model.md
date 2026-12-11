@@ -16,7 +16,7 @@ How to pick a model, or a mix of models, for a design task.
 
 - Model families (the provider behind a model) and why mixing families gives a wider range of candidates.
 - Reasoning effort settings, and when the slower setting is worth it.
-- Fast, cheap models for swarms and mechanical work; strong models for framing, judging, and synthesis.
+- Fast, cheap models for swarms and mechanical work, and strong models for framing, judging, and synthesis.
 - Picking a judge from a different family than the agent that did the work.
 - Recording a standing choice in the instructions file, such as the `arena runners:` lines the [arena](../patterns/arena.md) skill reads.
 

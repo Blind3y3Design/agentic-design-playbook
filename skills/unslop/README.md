@@ -14,8 +14,9 @@ Makes an agent edit text to remove common AI writing patterns, such as filler, i
 
 ## When to use it
 
-- Before anyone reads agent-written text: UI copy, research summaries, design rationale, handoff notes, and pull request descriptions.
-- On every page of this playbook. [AGENTS.md](../../AGENTS.md#writing-style) makes its rules the house style.
+- On any writing before anyone reads it. It is the general pass, for interface writing and other non-technical prose: UI copy, design rationale, moodboard summaries, and messages to the team.
+- For UI copy, pair it with the writing guidance in [frontend-design](../frontend-design/README.md).
+- For guidance and documentation, use [technical-writing](../technical-writing/README.md) instead. It applies unslop as one of its layers. [AGENTS.md](../../AGENTS.md#writing-style) sets this split for the playbook's own pages.
 
 It runs only when you invoke it by name. Hosts don't load it on their own.
 

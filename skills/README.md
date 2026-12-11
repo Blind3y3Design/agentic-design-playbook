@@ -27,8 +27,8 @@ Each folder here holds:
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
 | [prototype](prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host | None |
-| [technical-writing](technical-writing/README.md) | Write and edit documents to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only | None |
-| [unslop](unslop/README.md) | Remove AI writing patterns from text | By name only | None |
+| [technical-writing](technical-writing/README.md) | Write and edit guidance and documentation to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only | None |
+| [unslop](unslop/README.md) | Remove AI writing patterns from any writing, including UI copy and other non-technical prose | By name only | None |
 
 "By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts do this unevenly, so invoke a skill by name when it matters.
 
@@ -38,7 +38,7 @@ Skills run with the agent's full permissions. Read a skill before you install it
 
 ### Hosts that read skills from a project folder
 
-Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder, and commit it so the team shares it. A `FIGMA-SKILL.md` in the folder comes along; these hosts read only `SKILL.md` and ignore it.
+Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder, and commit it so the team shares it. A `FIGMA-SKILL.md` in the folder comes along. These hosts read only `SKILL.md` and ignore it.
 
 | Host | Project skills folder | Personal skills folder |
 | --- | --- | --- |

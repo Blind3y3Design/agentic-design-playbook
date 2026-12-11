@@ -18,11 +18,11 @@ Claude Desktop has two places where agents work. Cowork carries out tasks across
 | --- | --- | --- | --- |
 | Starts subagents | Yes, it splits work into parallel parts | Yes | 2026-12, [Get started with Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork), [Claude Code Desktop](https://code.claude.com/docs/en/desktop) |
 | Model choice per subagent | Unverified | No setting in the app. Agent files in `.claude/agents/` set a model in Claude Code | 2026-12, same sources and [Subagents](https://code.claude.com/docs/en/sub-agents) |
-| Loads skills from | Uploads and skills synced to your Claude account; not `~/.claude/` | `.claude/skills/` in the project, `~/.claude/skills/` | 2026-12, [Use skills](https://claude.com/docs/skills/how-to.md), [Claude Code Desktop](https://code.claude.com/docs/en/desktop) |
+| Loads skills from | Uploads and skills synced to your Claude account. It doesn't read `~/.claude/` | `.claude/skills/` in the project, `~/.claude/skills/` | 2026-12, [Use skills](https://claude.com/docs/skills/how-to.md), [Claude Code Desktop](https://code.claude.com/docs/en/desktop) |
 | One file per skill | No. A ZIP, a `.skill` file, or a single `.md` | No | 2026-12, same sources |
 | Instructions file it reads | `CLAUDE.md` in the working folder | `CLAUDE.md` | 2026-12, same sources |
 | Goal feature | Unverified | `/goal`, judged by a separate model | 2026-12, [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) |
-| Plans before acting | Shows a plan for you to review; Manual mode asks before actions | Plan mode | 2026-12, same sources |
+| Plans before acting | Shows a plan for you to review. Manual mode asks before actions | Plan mode | 2026-12, same sources |
 | Works without per-step approval | Auto, or Skip all approvals | Auto, or Bypass permissions | 2026-12, [Cowork safety](https://claude.com/docs/cowork/safety.md), [Claude Code Desktop](https://code.claude.com/docs/en/desktop) |
 | Agent sees rendered UI | Yes, a built-in browser | Yes, a Preview pane that checks changes automatically | 2026-12, [Built-in browser](https://claude.com/docs/cowork/built-in-browser.md), [Claude Code Desktop](https://code.claude.com/docs/en/desktop) |
 

@@ -224,6 +224,16 @@ def check_frontmatter(root: Path) -> list[str]:
     return problems
 
 
+# Marks the technical-writing skill rules out, checked in prose only.
+TECHNICAL_WRITING_MARKS = (
+    (re.compile(r";"), "semicolon (use a period)"),
+    (re.compile(r"\betc\b", re.I), "'etc.'"),
+    (re.compile(r"\b(e\.g|i\.e|viz|cf)\.", re.I), "Latin abbreviation"),
+    (re.compile(r"\w\(s\)"), "'(s)'"),
+    (re.compile(r"\bplease\b", re.I), "'please'"),
+)
+
+
 def check_style(root: Path) -> list[str]:
     """Writing style for pages designers read. Skill instruction files keep their authors' style."""
     problems = []
@@ -231,12 +241,17 @@ def check_style(root: Path) -> list[str]:
         if is_skill_instruction_file(root, path):
             continue
         for i, line in enumerate(strip_fences(path.read_text()).splitlines(), 1):
+            where = f"{rel(root, path)}:{i}"
             if "\u2014" in line:
-                problems.append(f"{rel(root, path)}:{i}: em dash")
+                problems.append(f"{where}: em dash")
             if "\u2013" in line:
-                problems.append(f"{rel(root, path)}:{i}: en dash")
+                problems.append(f"{where}: en dash")
             if re.search("[\u2018\u2019\u201c\u201d]", line):
-                problems.append(f"{rel(root, path)}:{i}: curly quote")
+                problems.append(f"{where}: curly quote")
+            prose = re.sub(r"&#?\w+;", "", prose_only(line))
+            for pattern, label in TECHNICAL_WRITING_MARKS:
+                if pattern.search(prose):
+                    problems.append(f"{where}: {label}")
     return problems
 
 

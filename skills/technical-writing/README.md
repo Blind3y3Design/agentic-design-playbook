@@ -14,12 +14,12 @@ Makes an agent write or edit documents to a layered standard: one Diátaxis mode
 
 ## When to use it
 
-- Writing or reviewing documents people need to act on: design specs, handoff notes, research summaries, readmes, RFCs, PR descriptions, and commit messages.
-- Pages in this playbook, alongside [unslop](../unslop/README.md), when you want a stricter edit.
+- Writing or reviewing guidance and documentation: design specs, handoff notes, research summaries, readmes, RFCs, PR descriptions, and commit messages.
+- Every page in this playbook. [AGENTS.md](../../AGENTS.md#writing-style) requires it for guidance and documentation.
 
 It runs only when you invoke it by name. Hosts don't load it on their own.
 
-It isn't for UI strings. For those, use your product's copy guidelines or the writing guidance in [frontend-design](../frontend-design/README.md).
+It isn't for interface writing or other non-technical prose. Use [unslop](../unslop/README.md) for those, and for UI strings add your product's copy guidelines or the writing guidance in [frontend-design](../frontend-design/README.md).
 
 ## How to invoke it
 

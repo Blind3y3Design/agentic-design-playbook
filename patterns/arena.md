@@ -45,7 +45,7 @@ flowchart LR
 Every seat gets the same brief, so the brief is the contract. Write down four things before anything runs:
 
 - **The artifact** each seat produces.
-- **The rubric**: three to six gradeable criteria. The judge and the designer use it; the seats see only the brief.
+- **The rubric**: three to six gradeable criteria. The judge and the designer use it. The seats see only the brief.
 - **The seats**: how many, and which model fills each one.
 - **A separate location for every seat**, such as a folder, a page, or a frame, so no two candidates write to the same place.
 

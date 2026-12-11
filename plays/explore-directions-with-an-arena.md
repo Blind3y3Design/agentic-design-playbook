@@ -70,13 +70,13 @@ Share the combined direction alongside the synthesis note and the review's decis
 
 ## Host notes
 
-> **Host note: Figma.** Only the first skill named in a prompt is invoked, so frontend-design won't load alongside `/arena`. Invoke `/frontend-design` in its own prompt first, then `/arena` in the next. The arena runs in sequential mode there; see [Arena](../patterns/arena.md#host-notes). _Checked 2026-12. Source: [Custom skills](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma). The two-prompt workaround is unverified._
+> **Host note: Figma.** Only the first skill named in a prompt is invoked, so frontend-design won't load alongside `/arena`. Invoke `/frontend-design` in its own prompt first, then `/arena` in the next. The arena runs in sequential mode there. See [Arena](../patterns/arena.md#host-notes). _Checked 2026-12. Source: [Custom skills](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma). The two-prompt workaround is unverified._
 
 ## Pitfalls
 
 - **Writing the criteria after seeing the candidates.**
 - **Letting the judge decide.** Read the candidates yourself.
-- **Skipping the review because the arena already judged.** The arena's judge compares candidates with each other; the review tests the result against your gates.
+- **Skipping the review because the arena already judged.** The arena's judge compares candidates with each other. The review tests the result against your gates.
 
 ## Related
 

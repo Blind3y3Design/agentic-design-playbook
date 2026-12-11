@@ -40,7 +40,7 @@ The agent:
 
 ## How it fits with patterns and plays
 
-- Step 5 is [verification](../../patterns/verification.md) on the real surface. It needs a host where the agent can see rendered UI; see the [capability matrix](../../hosts/README.md#capability-matrix).
+- Step 5 is [verification](../../patterns/verification.md) on the real surface. It needs a host where the agent can see rendered UI. See the [capability matrix](../../hosts/README.md#capability-matrix).
 - One agent builds every variant, in one context, so the variants aren't independent. For independent directions, run a [fan-out](../../patterns/fan-out.md) or an [arena](../../patterns/arena.md), with each seat applying this skill to build its own candidate.
 - The prototype settles the decision. The real build is separate work that starts from the chosen direction.
 

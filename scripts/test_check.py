@@ -119,6 +119,16 @@ class StyleAndHostNoteTests(PlaybookFixture):
         self.write("skills/x/SKILL.md", "One \u2014 two.\n")
         self.assertEqual(check.check_style(self.root), ["patterns/swarm.md:13: em dash"])
 
+    def test_technical_writing_marks_in_prose_but_not_code_or_quotes(self):
+        self.page("patterns/swarm.md", body=(
+            "One; two, etc.\n"
+            "Use `a; b` and \"one; two\" freely."
+        ))
+        self.assertEqual(check.check_style(self.root), [
+            "patterns/swarm.md:13: semicolon (use a period)",
+            "patterns/swarm.md:13: 'etc.'",
+        ])
+
     def test_host_note_needs_date_and_source(self):
         self.page("patterns/swarm.md", body=(
             "> **Host note: Figma.** No date or source.\n"

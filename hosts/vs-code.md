@@ -18,7 +18,7 @@ GitHub Copilot in VS Code runs agents in the editor's chat view. Designers use i
 | --- | --- | --- |
 | Starts subagents | Yes | 2026-12, [Subagents](https://code.visualstudio.com/docs/agents/run/subagents) |
 | Model choice per subagent | Yes. The `model` field in a custom agent file (`.github/agents/*.agent.md`) sets it | 2026-12, [Custom agent file reference](https://code.visualstudio.com/docs/agents/reference/custom-agent-file-reference) |
-| Loads skills from | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` in the project; `~/.copilot/skills/` for personal skills | 2026-12, [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
+| Loads skills from | Project skills in `.github/skills/`, `.claude/skills/`, or `.agents/skills/`. Personal skills in `~/.copilot/skills/` | 2026-12, [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference) |
 | One file per skill | No | 2026-12, same source |
 | Instructions file it reads | `AGENTS.md` or `.github/copilot-instructions.md`, plus `.github/instructions/*.instructions.md` scoped to matching files | 2026-12, [Custom instructions reference](https://code.visualstudio.com/docs/agents/reference/custom-instructions-reference) |
 | Goal feature | Advanced Autopilot, experimental. A separate model checks progress against the original request after each turn | 2026-12, [Approvals](https://code.visualstudio.com/docs/agents/run/approvals) |
@@ -40,7 +40,7 @@ GitHub Copilot in VS Code runs agents in the editor's chat view. Designers use i
 
 ## Host notes collected from other pages
 
-- [Goal](../patterns/goal.md): no `/goal`; Advanced Autopilot is the closest feature.
+- [Goal](../patterns/goal.md): no `/goal`. Advanced Autopilot is the closest feature.
 - [Agent team](../patterns/agent-team.md): custom agent files set each role's model and tools.
 - [Verification](../patterns/verification.md): built-in browser tools let the agent check rendered UI.
 

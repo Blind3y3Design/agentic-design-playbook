@@ -31,8 +31,8 @@ Checked 2026-12. Hosts change fast, so each host page has the sources and the da
 | One file per skill | No | No | No | No | Yes | Yes |
 | Instructions file it reads | `AGENTS.md`, `.github/copilot-instructions.md` | `AGENTS.md`, `CLAUDE.md` | `CLAUDE.md` in the working folder | `CLAUDE.md` | Unverified | `guidelines/Guidelines.md` |
 | Goal feature | Advanced Autopilot (experimental), checked by a separate judge | `/goal`, checked by the agent doing the work | Unverified | `/goal`, checked by a separate judge | Unverified | Unverified |
-| Plans before acting | `/plan` | Plan mode, `/plan` | Shows a plan; Manual mode asks first | Plan mode | Unverified | Plan mode, `/plan` |
-| Works without per-step approval | Autopilot | Autopilot | Auto, Skip | Auto, Bypass permissions | Runs until done; Stop or Undo | Runs until done; Apply keeps edits |
+| Plans before acting | `/plan` | Plan mode, `/plan` | Shows a plan. Manual mode asks first | Plan mode | Unverified | Plan mode, `/plan` |
+| Works without per-step approval | Autopilot | Autopilot | Auto, Skip | Auto, Bypass permissions | Runs until done. You can Stop or Undo | Runs until done. Apply keeps edits |
 | Agent sees rendered UI | Built-in browser tools | Integrated browser | Built-in browser | Preview pane with auto-verify | Unverified | Unverified |
 
 Where skills go in each host is in [Install the skills](../skills/README.md#install-the-skills). When a host's own name for a command or feature collides with a playbook term, see [host commands and labels](../GLOSSARY.md#host-commands-and-labels).

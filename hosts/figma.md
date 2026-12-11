@@ -23,7 +23,7 @@ Figma has two agents. The Figma agent works on the canvas in design files. Figma
 | Instructions file it reads | Unverified | `guidelines/Guidelines.md`, read on every prompt | 2026-12, [Guidelines in Make](https://help.figma.com/hc/en-us/articles/33665861260823-Add-guidelines-to-Figma-Make) |
 | Goal feature | Unverified | Unverified | 2026-12 |
 | Plans before acting | Unverified | Plan mode, from Add context > Plan or `/plan` | 2026-12, [Plan mode in Make](https://help.figma.com/hc/en-us/articles/40830441709719-Use-plan-mode-in-Figma-Make) |
-| Works without per-step approval | Runs until done; you can Stop or Undo | Runs until done; edits from the Edit tool wait for Apply | 2026-12, [Figma agent](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files), [Edit a Make file](https://help.figma.com/hc/en-us/articles/42009840449175-Edit-a-Figma-Make-file) |
+| Works without per-step approval | Runs until done. You can Stop or Undo | Runs until done. Edits from the Edit tool wait for Apply | 2026-12, [Figma agent](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files), [Edit a Make file](https://help.figma.com/hc/en-us/articles/42009840449175-Edit-a-Figma-Make-file) |
 | Agent sees rendered UI | Unverified | Unverified. You see a live preview | 2026-12, same sources |
 
 ## Setup

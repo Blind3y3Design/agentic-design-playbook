@@ -36,7 +36,7 @@ The skill works best when:
 ## How it fits with patterns and plays
 
 - This playbook's [GLOSSARY.md](../../GLOSSARY.md) was written with it.
-- It also offers decision records (ADRs) for decisions that pass its three tests. Suggest one to the designer and write it only if they agree; see [AGENTS.md](../../AGENTS.md#decisions).
+- It also offers decision records (ADRs) for decisions that pass its three tests. Suggest one to the designer and write it only if they agree. See [AGENTS.md](../../AGENTS.md#decisions).
 - Settling the words before a [fan-out](../../patterns/fan-out.md) or an [arena](../../patterns/arena.md) keeps every seat's brief unambiguous.
 
 ## Pitfalls

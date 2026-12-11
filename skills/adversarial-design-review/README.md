@@ -22,7 +22,7 @@ A reusable agent skill for reviewing one or more designs against goals, acceptan
 - Relevant usability, accessibility, failure, security, and operational checks.
 - Prioritized repairs and validation actions that preserve demonstrated strengths.
 
-Mandatory criteria control the decision. An unmet gate prevents advancement; an undemonstrated gate requires testing before approval. Scores cannot override either outcome.
+Mandatory criteria control the decision. An unmet gate prevents advancement. An undemonstrated gate requires testing before approval. Scores cannot override either outcome.
 
 ## Choose a file
 
@@ -31,16 +31,16 @@ Mandatory criteria control the decision. An unmet gate prevents advancement; an 
 | [FIGMA-SKILL.md](FIGMA-SKILL.md), the Figma edition | Your host accepts only a single skill file | This file only |
 | [SKILL.md](SKILL.md) | Your agent supports skills with conditionally loaded companion references | The entry file and the complete references directory |
 
-Both files use the same review contract. Install one of them per host, not both. The Figma edition is a bundled adaptation; `SKILL.md` and its references remain the maintenance source.
+Both files use the same review contract. Install one of them per host, not both. The Figma edition is a bundled adaptation. `SKILL.md` and its references remain the maintenance source.
 
 ## Figma setup
 
 1. Download the raw Markdown for [FIGMA-SKILL.md](FIGMA-SKILL.md).
-2. Import that single file through the skill-upload flow available in Figma. Follow Figma's filename and metadata requirements; this playbook does not assume a particular UI or product version.
+2. Import that single file through the skill-upload flow available in Figma. Follow Figma's filename and metadata requirements. This playbook does not assume a particular UI or product version.
 3. Make the relevant frames, components, prototype flows, or descriptions accessible to the agent. Supply the goal, acceptance criteria, and decision stage.
 4. Request a review using the example below. Check that findings cite artifacts the agent could actually inspect.
 
-The review is read-only unless you explicitly request design changes. An inaccessible Figma link does not count as inspected evidence; the agent should request accessible artifacts rather than invent their contents.
+The review is read-only unless you explicitly request design changes. An inaccessible Figma link does not count as inspected evidence. The agent should request accessible artifacts rather than invent their contents.
 
 ## Example request
 
@@ -68,7 +68,7 @@ criterion matrix, ranked findings, and prioritized repair/validation actions.
 Propose a synthesis only if it improves the criteria coherently.
 ```
 
-Replace the example frame names with your actual artifacts. More prompts and expected behaviors are in [examples/review-request.md](examples/review-request.md). Those fixtures work with either edition; expected results are not claims of completed agent testing.
+Replace the example frame names with your actual artifacts. More prompts and expected behaviors are in [examples/review-request.md](examples/review-request.md). Those fixtures work with either edition. Expected results are not claims of completed agent testing.
 
 ## How it fits with patterns and plays
 
@@ -85,7 +85,7 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 | `red-team` | Stress failure, abuse, boundary, and recovery scenarios |
 | `expansion` | Assess the baseline before exploring adjacent scope |
 | `synthesis` | Assess components before proposing a coherent combination |
-| `full` | Apply criteria plus relevant product and technical dimensions; the default |
+| `full` | Apply criteria plus relevant product and technical dimensions. The default mode |
 
 ## Recommended inputs
 
@@ -99,7 +99,7 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 
 ## Other hosts
 
-Install this folder in your host's skills folder; see [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root and include the entire references directory; its relative links are part of the workflow. The folder also carries `FIGMA-SKILL.md`; hosts that read `SKILL.md` ignore it. Verify that the host finds the skill.
+Install this folder in your host's skills folder. See [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root and include the entire references directory. Its relative links are part of the workflow. The folder also carries `FIGMA-SKILL.md`. Hosts that read `SKILL.md` ignore it. Verify that the host finds the skill.
 
 ## Files
 
@@ -132,18 +132,18 @@ These choices preserve the evidence-first review contract while supporting modul
 | Shorten discovery to distinct trigger branches | Assessment, comparison, stress testing, expansion, and synthesis are different tasks. Repeated review synonyms and summaries of the report add little routing value. |
 | Use seven ordered steps with explicit Done conditions | Each step has an observable stopping rule without forcing exhaustive narration. |
 | Permit clean coverage outcomes | No issue found records inspected evidence and residual uncertainty without requiring an invented defect. |
-| Co-locate statuses, severity, confidence, citations, and the finding schema | One evidence contract is easier to maintain; severity remains separate from confidence. |
-| Define gate-to-disposition rules | Partial or failed mandatory criteria block advancement; undemonstrated gates require validation. Scores cannot bypass either rule. Combine describes a proposal, not release approval. |
+| Co-locate statuses, severity, confidence, citations, and the finding schema | One evidence contract is easier to maintain. Severity remains separate from confidence. |
+| Define gate-to-disposition rules | Partial or failed mandatory criteria block advancement. Undemonstrated gates require validation. Scores cannot bypass either rule. Combine describes a proposal, not release approval. |
 | Ask only for decision-changing missing context | Missing criteria alone does not block review: labeled derived criteria support a provisional judgment. |
-| Load product and technical references conditionally | Mixed designs load both; installation must retain the references. |
+| Load product and technical references conditionally | Mixed designs load both. Installation must retain the references. |
 | Keep scoring outside the default path | Numbers are optional summaries, not evidence or gate overrides. |
 | Use a compact report with conditional expansions | Comparison, synthesis, detailed matrices, and expansion earn space only when relevant. |
 | Preserve evidenced strengths and steelman contested interpretations | Revisions retain what works without a fixed strength quota or invented details. |
 | Add prompts with expected results | Fixtures support repeated agent runs but do not prove runtime reliability merely by existing. |
-| Inline references in the Figma edition | A single-file host cannot follow repository companion files; bundling is a packaging tradeoff, not a new review contract. |
+| Inline references in the Figma edition | A single-file host cannot follow repository companion files. Bundling is a packaging tradeoff, not a new review contract. |
 | Add Figma artifact and access rules | Inaccessible links and static screens cannot prove interaction or backend behavior. A read-only default separates review from implementation. |
 
-These choices apply the [writing-for-agents guidance](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md): explicit completion bounds, conditional disclosure, co-location, concise pointers, and one source of truth. Invocation behavior differs by host; see its [skill mechanics](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL-MECHANICS.md).
+These choices apply the [writing-for-agents guidance](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md): explicit completion bounds, conditional disclosure, co-location, concise pointers, and one source of truth. Invocation behavior differs by host. See its [skill mechanics](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL-MECHANICS.md).
 
 ## Validation
 

@@ -81,7 +81,17 @@ The main text of a page names a capability ("a host that can start subagents"), 
 
 ## Writing style
 
-Follow the rules in [skills/unslop/SKILL.md](skills/unslop/SKILL.md) for every page you write or edit. In short: sentence-case headings, no em dashes, no decorative emoji, straight quotes, plain words, active voice, and no filler or generic conclusions. Name the mechanism or the number instead of describing a feeling.
+Pick the skill by the kind of writing:
+
+| Writing | Skills |
+| --- | --- |
+| Guidance and documentation: every playbook page, skill pages, templates, the glossary, and the CHANGELOG | [technical-writing](skills/technical-writing/SKILL.md), which also applies [unslop](skills/unslop/SKILL.md) |
+| Interface writing: UI copy in examples, such as labels, errors, and empty states | [unslop](skills/unslop/SKILL.md), plus the writing guidance in [frontend-design](skills/frontend-design/SKILL.md) |
+| Other non-technical prose, such as a moodboard summary or a message to the team | [unslop](skills/unslop/SKILL.md) |
+
+On playbook pages, the page template decides the structure. Keep each section to one Diátaxis mode rather than splitting the page.
+
+In short: one thought per sentence, sentence-case headings, "you" and the present tense, commands for steps, plain words, active voice, and real names for things. No em dashes, semicolons, "etc.", Latin abbreviations, "please", decorative emoji, filler, or generic conclusions. Name the mechanism or the number instead of describing a feeling.
 
 ## Adding or changing content
 
@@ -111,7 +121,7 @@ Each skill lives in `skills/<name>/`:
 - Skills are copies this playbook owns. Nothing syncs them from their original authors. Edit a skill only when the designer asks.
 - Skill files follow the glossary too, wherever a word carries the glossary's meaning. Keep a word that means something else: "user" for the end user of a design stays "user".
 - Keep credit lines and license files intact. When you change a skill someone else wrote, say so in the "Credit and license" section of its `README.md`. `frontend-design` is Apache 2.0, which requires a notice in each changed file: keep the notice at the end of its `SKILL.md`.
-- `FIGMA-SKILL.md` has no links to companion files; inline what it needs. When `SKILL.md` or a companion file changes, update `FIGMA-SKILL.md` in the same change. For adversarial-design-review, keep the decision rules, criterion statuses, severity and confidence definitions, finding schema, and all reference tables in step with `SKILL.md` and its `references/` folder.
+- `FIGMA-SKILL.md` has no links to companion files. Inline what it needs. When `SKILL.md` or a companion file changes, update `FIGMA-SKILL.md` in the same change. For adversarial-design-review, keep the decision rules, criterion statuses, severity and confidence definitions, finding schema, and all reference tables in step with `SKILL.md` and its `references/` folder.
 - If another host ever needs its own single-file edition, name it the same way: `<HOST>-SKILL.md`, beside `SKILL.md`.
 - A designer installs `SKILL.md` or `FIGMA-SKILL.md` in a host, never both. Hosts that read skill folders ignore `FIGMA-SKILL.md`.
 - To add a skill: create the folder and `SKILL.md`, write `README.md` from [templates/skill-page.md](templates/skill-page.md), add a row to [skills/README.md](skills/README.md) and the root README, add a CHANGELOG entry, then run `python3 scripts/check.py --skills` to confirm the skills CLI finds it.
@@ -136,11 +146,11 @@ It checks, and lists each problem it finds:
 
 - Every relative link and `#anchor` resolves.
 - Every page that needs frontmatter has all the fields, with allowed values, a title that matches its H1, and known host slugs and skills. Stubs have only "Outline" and "Open questions".
-- Pages designers read have no em dashes, en dashes, or curly quotes.
+- Pages designers read have no em dashes, en dashes, curly quotes, semicolons, "etc.", Latin abbreviations, "(s)", or "please" in their prose.
 - Prose uses no `_Avoid_` word from the glossary. It skips code, links, quoted host names, host notes, and `hosts/` pages, and words with an ordinary second meaning, listed in the script.
 - Every host note has a date, and a source or "unverified".
 - Folder indexes and the root README list every page, with its current level and status.
-- Every skill has `SKILL.md` and `README.md` with matching names, a license when someone else wrote it, and catalog entries; every `FIGMA-SKILL.md` has a matching name, no links to companion files, and a catalog entry.
+- Every skill has `SKILL.md` and `README.md` with matching names, a license when someone else wrote it, and catalog entries. Every `FIGMA-SKILL.md` has a matching name, no links to companion files, and a catalog entry.
 - Glossary terms are defined once, each with a definition.
 
 Add flags when they apply. Both need Node:

@@ -134,7 +134,7 @@ A mode in which the agent keeps working without being prompted at each step.
 _Playbook term_: Loop
 
 **`/goal`** (Claude Code, GitHub Copilot, Codex):
-A command that sets a goal. Claude Code has a separate judge check it; in GitHub Copilot and Codex the agent doing the work checks it. GitHub Copilot calls the goal an "objective".
+A command that sets a goal. Claude Code has a separate judge check it. In GitHub Copilot and Codex the agent doing the work checks it. GitHub Copilot calls the goal an "objective".
 _Playbook term_: Goal
 
 **`/loop`** (Claude Code):
