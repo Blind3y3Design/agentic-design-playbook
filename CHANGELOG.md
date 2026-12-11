@@ -10,7 +10,7 @@ What's new in the playbook, newest first. Add an entry for every change a design
 - Reworded the copied skills to match the glossary, for example "designer" for the person directing agents and "host" for the app an agent runs in.
 - Moved the Figma edition of adversarial-design-review into its skill folder as [FIGMA-SKILL.md](skills/adversarial-design-review/FIGMA-SKILL.md). Every Figma edition now lives beside the `SKILL.md` it adapts; see [Figma editions](skills/README.md#figma-editions).
 - Renamed the "Audit screens with a swarm" play to [Review screens with a swarm](plays/review-screens-with-a-swarm.md), to match the glossary.
-- Removed the decision records. The playbook doesn't keep them.
+- Removed the two decision records about the playbook's initial setup. Agents can still suggest new ones for decisions that shape the playbook from here on; see [Decisions in AGENTS.md](AGENTS.md#decisions).
 - Added automated checks: `python3 scripts/check.py`, its tests, a pre-commit hook, and a GitHub workflow for when the playbook has a remote. See [Verification in AGENTS.md](AGENTS.md#verification).
 - Started the playbook: [README](README.md), [AGENTS.md](AGENTS.md), [GLOSSARY.md](GLOSSARY.md), page [templates](templates/), and an [inbox](inbox/README.md) for new findings.
 - Settled the glossary's first terms with the domain-modeling skill, and recorded two decisions.

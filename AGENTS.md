@@ -12,7 +12,8 @@ The readers are designers. Assume they know design well and engineering less wel
 
 1. [GLOSSARY.md](GLOSSARY.md), every time. The playbook's words are settled there.
 2. This file.
-3. The template in [templates/](templates/) for the page type you are writing.
+3. `docs/adr/`, if it exists, before you change something a recorded decision covers.
+4. The template in [templates/](templates/) for the page type you are writing.
 
 ## Vocabulary
 
@@ -117,7 +118,11 @@ Each skill lives in `skills/<name>/`:
 
 ## Decisions
 
-The playbook doesn't keep decision records (ADRs). When the domain-modeling skill offers one, decline unless the designer asks for it. Record lasting rules in this file instead.
+You can suggest a decision record (ADR) when you think one would help a future reader. Suggest one only when the decision passes all three tests in [skills/domain-modeling/ADR-FORMAT.md](skills/domain-modeling/ADR-FORMAT.md): it is hard to reverse, it would surprise a reader without the context, and it came from a real trade-off. Say which decision you'd record and why it passes, then write it only if the designer agrees.
+
+- ADRs live in `docs/adr/`, numbered `0001-slug.md`, `0002-slug.md`, and so on, in the format in ADR-FORMAT.md. Create the folder with the first one.
+- Record decisions that shape the playbook from here on. Don't record how the playbook was first set up.
+- A rule agents follow every time belongs in this file, not in an ADR. An ADR records why a decision went the way it did.
 
 ## Verification
 
