@@ -10,37 +10,37 @@ updated: 2026-12-11
 
 # adversarial-design-review
 
-A reusable agent skill for reviewing one or more designs against goals, acceptance criteria, and evidence. Use it to compare Figma concepts, stress-test flows, identify missing states, and recommend a direction without confusing a polished screen with a validated outcome.
+Makes an agent review one or more designs against goals, acceptance criteria, and evidence. Use it to compare Figma concepts, stress-test flows, identify missing states, and recommend a direction. The review never treats a polished screen as a validated outcome.
 
-**For Figma, use the single-file Figma edition, [FIGMA-SKILL.md](FIGMA-SKILL.md).** It contains the workflow, product checks, technical checks, and optional scoring in one file. No companion files are needed for the skill's instructions.
+**For Figma, use the single-file Figma edition, [FIGMA-SKILL.md](FIGMA-SKILL.md).** It contains the review steps, product checks, technical checks, and optional scoring in one file. The skill's instructions need no companion files.
 
 ## What the skill produces
 
 - A scoped recommendation with confidence and explicit conditions.
-- Criterion outcomes separating confirmed failures from missing evidence.
-- Severity-ranked findings tied to frames, components, states, or supplied specifications.
+- Criterion outcomes that separate confirmed failures from missing evidence.
+- Findings ranked by severity and tied to frames, components, states, or supplied specifications.
 - Relevant usability, accessibility, failure, security, and operational checks.
 - Prioritized repairs and validation actions that preserve demonstrated strengths.
 
-Mandatory criteria control the decision. An unmet gate prevents advancement. An undemonstrated gate requires testing before approval. Scores cannot override either outcome.
+Mandatory criteria, called gates, control the decision. An unmet gate prevents advancement. An undemonstrated gate requires a test before approval. Scores can't override either outcome.
 
 ## Choose a file
 
 | File | Use when | Files needed |
 |---|---|---|
-| [FIGMA-SKILL.md](FIGMA-SKILL.md), the Figma edition | Your host accepts only a single skill file | This file only |
-| [SKILL.md](SKILL.md) | Your agent supports skills with conditionally loaded companion references | The entry file and the complete references directory |
+| [FIGMA-SKILL.md](FIGMA-SKILL.md), the Figma edition | Your host accepts only one file per skill | This file only |
+| [SKILL.md](SKILL.md) | Your host supports skills whose companion references load only when needed | `SKILL.md` and the whole `references/` folder |
 
-Both files use the same review contract. Install one of them per host, not both. The Figma edition is a bundled adaptation. `SKILL.md` and its references remain the maintenance source.
+Both files use the same review contract. Install one of them per host, not both. The Figma edition is a bundled adaptation. `SKILL.md` and its references stay the source of truth.
 
 ## Figma setup
 
 1. Download the raw Markdown for [FIGMA-SKILL.md](FIGMA-SKILL.md).
-2. Import that single file through the skill-upload flow available in Figma. Follow Figma's filename and metadata requirements. This playbook does not assume a particular UI or product version.
-3. Make the relevant frames, components, prototype flows, or descriptions accessible to the agent. Supply the goal, acceptance criteria, and decision stage.
-4. Request a review using the example below. Check that findings cite artifacts the agent could actually inspect.
+2. Import the file through Figma's flow for uploading skills. Follow Figma's requirements for the filename and metadata. This playbook doesn't assume a particular UI or product version.
+3. Give the agent access to the relevant frames, components, prototype flows, or descriptions. Supply the goal, the acceptance criteria, and the decision stage.
+4. Request a review based on the example below. Check that each finding cites an artifact the agent could inspect.
 
-The review is read-only unless you explicitly request design changes. An inaccessible Figma link does not count as inspected evidence. The agent should request accessible artifacts rather than invent their contents.
+The review is read-only unless you explicitly request design changes. An inaccessible Figma link doesn't count as inspected evidence. The skill tells the agent to request accessible artifacts instead of inventing their contents.
 
 ## Example request
 
@@ -68,7 +68,7 @@ criterion matrix, ranked findings, and prioritized repair/validation actions.
 Propose a synthesis only if it improves the criteria coherently.
 ```
 
-Replace the example frame names with your actual artifacts. More prompts and expected behaviors are in [examples/review-request.md](examples/review-request.md). Those fixtures work with either edition. Expected results are not claims of completed agent testing.
+Replace the example frame names with your own artifacts. [examples/review-request.md](examples/review-request.md) has more requests and expected behaviors. Those fixtures work with either file. The expected results don't claim that agent testing is complete.
 
 ## How it fits with patterns and plays
 
@@ -80,12 +80,12 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 
 | Mode | Purpose |
 |---|---|
-| `criteria` | Assess supplied acceptance criteria |
+| `criteria` | Assess the supplied acceptance criteria |
 | `comparative` | Inspect alternatives independently, then compare |
 | `red-team` | Stress failure, abuse, boundary, and recovery scenarios |
-| `expansion` | Assess the baseline before exploring adjacent scope |
-| `synthesis` | Assess components before proposing a coherent combination |
-| `full` | Apply criteria plus relevant product and technical dimensions. The default mode |
+| `expansion` | Assess the baseline, then explore adjacent scope |
+| `synthesis` | Assess the components, then propose a coherent combination |
+| `full` | Apply the criteria plus relevant product and technical dimensions. This mode is the default |
 
 ## Recommended inputs
 
@@ -99,59 +99,59 @@ Replace the example frame names with your actual artifacts. More prompts and exp
 
 ## Other hosts
 
-Install this folder in your host's skills folder. See [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root and include the entire references directory. Its relative links are part of the workflow. The folder also carries `FIGMA-SKILL.md`. Hosts that read `SKILL.md` ignore it. Verify that the host finds the skill.
+Install this folder in your host's skills folder. See [installing skills](../README.md#install-the-skills). Keep [SKILL.md](SKILL.md) at the root of the folder. Include the whole `references/` folder, because the steps in `SKILL.md` follow relative links into it. The folder also has `FIGMA-SKILL.md`, which hosts that read `SKILL.md` ignore. Verify that the host finds the skill.
 
 ## Files
 
 | File | Purpose |
 |---|---|
-| [SKILL.md](SKILL.md) | Canonical modular workflow and evidence contract |
+| [SKILL.md](SKILL.md) | The source of truth: the modular review steps and evidence contract |
 | [references/product-checks.md](references/product-checks.md) | Product, interaction, and accessibility checks |
 | [references/technical-checks.md](references/technical-checks.md) | Architecture, security, concurrency, and operations checks |
 | [references/scoring.md](references/scoring.md) | Optional numerical scoring |
 | [examples/review-request.md](examples/review-request.md) | Requests and seven behavioral acceptance fixtures |
-| [FIGMA-SKILL.md](FIGMA-SKILL.md) | The Figma edition: a self-contained adaptation maintained alongside `SKILL.md` |
+| [FIGMA-SKILL.md](FIGMA-SKILL.md) | The Figma edition: a self-contained adaptation kept in step with `SKILL.md` |
 
 The rules for keeping an edition in step with its `SKILL.md` are in [AGENTS.md](../../AGENTS.md#skills).
 
 ## Evidence and limitations
 
-Expert review is not user validation. Static frames cannot establish runtime keyboard behavior, screen-reader behavior, backend correctness, or WCAG conformance. An inspected prototype demonstrates only the interactions actually inspected, not production behavior.
+Expert review is not user validation. Static frames can't establish runtime keyboard behavior, screen-reader behavior, backend correctness, or WCAG conformance. A prototype demonstrates only the interactions the review inspected, not production behavior.
 
-External standards are optional evidence sources, not companion-file dependencies. If an external source cannot be verified, the review must disclose that limitation and use available evidence. Technical dimensions apply only when relevant to the supplied design and scope.
+External standards are optional evidence sources, not companion-file dependencies. If the agent can't verify an external source, the review must state that limitation and use the evidence available. Technical dimensions apply only when they're relevant to the supplied design and scope.
 
-The Figma packaging targets the supplied single-file constraint. Successful import and runtime behavior still need verification in your own Figma setup.
+The Figma packaging targets the supplied single-file constraint. You still need to verify, in your own Figma setup, that the file imports and behaves correctly at runtime.
 
 ## Design decisions
 
-These choices preserve the evidence-first review contract while supporting modular and single-file hosts.
+These choices keep the evidence-first review contract and support both modular and single-file hosts.
 
 | Decision | Reason and tradeoff |
 |---|---|
-| Keep the canonical filename and evidence-first base | Existing installation and product examples depend on it. Retaining its safeguards is safer than replacing it with a shorter but weaker contract. |
-| Shorten discovery to distinct trigger branches | Assessment, comparison, stress testing, expansion, and synthesis are different tasks. Repeated review synonyms and summaries of the report add little routing value. |
-| Use seven ordered steps with explicit Done conditions | Each step has an observable stopping rule without forcing exhaustive narration. |
-| Permit clean coverage outcomes | No issue found records inspected evidence and residual uncertainty without requiring an invented defect. |
-| Co-locate statuses, severity, confidence, citations, and the finding schema | One evidence contract is easier to maintain. Severity remains separate from confidence. |
-| Define gate-to-disposition rules | Partial or failed mandatory criteria block advancement. Undemonstrated gates require validation. Scores cannot bypass either rule. Combine describes a proposal, not release approval. |
-| Ask only for decision-changing missing context | Missing criteria alone does not block review: labeled derived criteria support a provisional judgment. |
-| Load product and technical references conditionally | Mixed designs load both. Installation must retain the references. |
+| Keep the canonical filename and evidence-first base | Existing installation and product examples depend on them. Keeping the base's safeguards is safer than replacing the base with a shorter but weaker contract. |
+| Shorten discovery to distinct trigger branches | Assessment, comparison, stress testing, expansion, and synthesis are different tasks. Repeated synonyms for review, and summaries of the report, add little routing value. |
+| Use seven ordered steps with explicit Done conditions | Each step has an observable stopping rule. The rule doesn't force exhaustive narration. |
+| Permit clean coverage outcomes | A `No issue found` outcome records the inspected evidence and residual uncertainty. It doesn't require an invented defect. |
+| Keep statuses, severity, confidence, citations, and the finding schema together | One evidence contract is easier to maintain. Severity stays separate from confidence. |
+| Define gate-to-disposition rules | Partial or failed mandatory criteria block advancement. Undemonstrated gates require validation. Scores can't bypass either rule. The `Combine` disposition describes a proposal, not release approval. |
+| Ask only for missing context that would change the decision | Missing criteria alone don't block a review. Labeled derived criteria support a provisional judgment. |
+| Load product and technical references conditionally | The agent loads both for a mixed design. An installation must keep the references. |
 | Keep scoring outside the default path | Numbers are optional summaries, not evidence or gate overrides. |
-| Use a compact report with conditional expansions | Comparison, synthesis, detailed matrices, and expansion earn space only when relevant. |
-| Preserve evidenced strengths and steelman contested interpretations | Revisions retain what works without a fixed strength quota or invented details. |
-| Add prompts with expected results | Fixtures support repeated agent runs but do not prove runtime reliability merely by existing. |
-| Inline references in the Figma edition | A single-file host cannot follow repository companion files. Bundling is a packaging tradeoff, not a new review contract. |
-| Add Figma artifact and access rules | Inaccessible links and static screens cannot prove interaction or backend behavior. A read-only default separates review from implementation. |
+| Use a compact report with conditional expansions | Comparison, synthesis, detailed matrices, and expansion get space in the report only when they're relevant. |
+| Preserve evidenced strengths, and state contested interpretations in their strongest form | Revisions keep what works, without a fixed quota of strengths or invented details. |
+| Add requests with expected results | The fixtures support repeated agent runs. Their existence alone doesn't prove runtime reliability. |
+| Inline references in the Figma edition | A single-file host can't follow companion files in the repository. Bundling is a packaging tradeoff, not a new review contract. |
+| Add rules for Figma artifacts and access | Inaccessible links and static screens can't prove interaction or backend behavior. A read-only default separates review from implementation. |
 
-These choices apply the [writing-for-agents guidance](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md): explicit completion bounds, conditional disclosure, co-location, concise pointers, and one source of truth. Invocation behavior differs by host. See its [skill mechanics](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL-MECHANICS.md).
+These choices apply the [writing-for-agents guidance](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL.md): explicit completion bounds, conditional disclosure, co-location, concise pointers, and one source of truth. Invocation behavior differs by host. See [skill mechanics](https://github.com/mattpocock/skills/blob/main/skills/productivity/writing-for-agents/SKILL-MECHANICS.md) in the same guidance.
 
 ## Validation
 
-Structural checks should verify entry metadata, bounded steps, evidence states, and local links. `scripts/check.py` checks the metadata, local links, and that the edition has no companion-file links. The bundled edition must have no companion-file dependencies, preserve the canonical Decision rules, and contain all product, technical, and scoring tables.
+Structural checks should verify the entry metadata, bounded steps, evidence states, and local links. The `scripts/check.py` script checks the metadata and the local links. It also checks that the edition has no links to companion files. The Figma edition must have no companion-file dependencies, must keep the Decision rules from `SKILL.md`, and must contain all product, technical, and scoring tables.
 
-When the maintenance source changes, update the corresponding inline content in [FIGMA-SKILL.md](FIGMA-SKILL.md) and rerun those parity checks. Keep Figma-specific artifact guidance intact.
+When `SKILL.md` or its references change, update the matching inline content in [FIGMA-SKILL.md](FIGMA-SKILL.md). Then rerun those parity checks. Keep the Figma-specific artifact guidance intact.
 
-Behavioral adoption requires running the example fixtures with the chosen file loaded in the intended host, preferably repeatedly. Record invented findings, missing coverage, unsupported dispositions, and unnecessary sections against the expected results. Live user research, implementation tests, and accessibility tests remain separate evidence requirements.
+Before you adopt the skill, test its behavior. Run the example fixtures in the intended host, with the chosen file loaded. Repeat the runs if you can. Record invented findings, missing coverage, unsupported dispositions, and unnecessary sections against the expected results. Live user research, implementation tests, and accessibility tests remain separate evidence requirements.
 
 ## Credit and license
 

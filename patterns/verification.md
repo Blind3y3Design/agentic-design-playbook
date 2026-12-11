@@ -14,13 +14,15 @@ Verification is checking the real artifact directly, by rendering it, running it
 
 ## When to use it
 
-Every time an agent says it has finished. Agents report success with confidence, and that report is a [proxy](../GLOSSARY.md), not evidence.
+Verify the artifact every time an agent says it has finished. Agents report success with confidence. That report is a [proxy](../GLOSSARY.md), not evidence.
 
 ## When not to use it
 
-There is no case where you skip it. Scale it to the stakes instead: a quick look for a rough exploration, and a scripted or repeatable check for anything that ships.
+Never skip verification. Scale it to the risk instead. A rough exploration needs a quick look. Anything that ships needs a scripted or repeatable check.
 
 ## How it works
+
+Each proxy below has a direct check that replaces it.
 
 | Proxy | Check the real artifact instead |
 | --- | --- |
@@ -34,10 +36,10 @@ When a check fails, suspect the check first. A stale screenshot or the wrong fra
 
 ## How to run it
 
-1. **Decide how you'll check before the work starts**, and put the check in the task.
-2. **Prefer checks you can run again**: a script, a contrast tool, a fresh screenshot, a property read on the live node. A check someone else can repeat is stronger than one person's look.
-3. **Ask the agent to verify and show its evidence** in its report.
-4. **Look at the real thing yourself** for anything that matters.
+1. **Before the work starts, decide how you'll check.** Put the check in the task.
+2. **Prefer checks you can run again.** Examples include a script, a contrast tool, a fresh screenshot, and a property read on the live node. A check that someone else can repeat is stronger than one person's look.
+3. **Ask the agent to verify and to show its evidence in its report.**
+4. **For anything that matters, look at the real thing yourself.**
 5. **When nothing can reach the real artifact, say so.** Mark the result as unverified, and name the step that would verify it.
 
 ## Host notes
@@ -46,15 +48,15 @@ When a check fails, suspect the check first. A stale screenshot or the wrong fra
 
 > **Host note: GitHub Copilot app.** The agent can drive an integrated browser to click, type, and take screenshots. _Checked 2026-12. Source: [Browser use](https://docs.github.com/en/copilot/how-tos/github-copilot-app/browser-use)._
 
-> **Host note: Claude Desktop.** The Code tab's Preview pane runs the prototype, and the agent checks its changes there automatically. Cowork has a built-in browser. _Checked 2026-12. Sources: [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop), [Built-in browser](https://claude.com/docs/cowork/built-in-browser.md)._
+> **Host note: Claude Desktop.** The **Code** tab's **Preview** pane runs the prototype, and the agent checks its changes there automatically. Cowork has a built-in browser. _Checked 2026-12. Sources: [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop), [Built-in browser](https://claude.com/docs/cowork/built-in-browser.md)._
 
-> **Host note: Figma.** An agent in another host can take a screenshot of the canvas through Figma's MCP server and check its own changes. Whether the Figma agent and Figma Make look at their own results is unverified, so check the canvas or preview yourself. _Checked 2026-12. Source: [The Figma canvas is now open to agents](https://www.figma.com/blog/the-figma-canvas-is-now-open-to-agents/)._
+> **Host note: Figma.** An agent in another host can take a screenshot of the canvas through Figma's MCP server and check its own changes. Whether the Figma agent and Figma Make look at their own results is unverified. Check the canvas or the preview yourself. _Checked 2026-12. Source: [The Figma canvas is now open to agents](https://www.figma.com/blog/the-figma-canvas-is-now-open-to-agents/)._
 
 ## Pitfalls
 
-- **Static frames can't prove behavior.** A frame can't show keyboard order, screen reader output, or what happens on a slow network. Test a prototype or a build for those.
-- **Accessibility claims from a screenshot.** Contrast can be measured from a frame. Focus order and announcements can't.
-- **Trusting cached output.** File timestamps and earlier screenshots look current when they aren't.
+- **Static frames can't prove behavior.** A frame can't show keyboard order, what a screen reader announces, or what happens on a slow network. Test a prototype or a build for those.
+- **Accessibility claims from a screenshot.** You can measure contrast from a frame. You can't measure focus order or announcements from one.
+- **Trusting cached results.** File timestamps and earlier screenshots look current when they aren't.
 
 ## Related
 

@@ -4,6 +4,7 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Edited every draft page to the [technical-writing](skills/technical-writing/README.md) standard: one thought per sentence, steps as commands with the condition first, "you" and the present tense, clear pronouns, and UI labels in bold. Sentences over the length limits dropped from 52 to 1, a quoted example. No facts, sources, headings, or examples changed.
 - Playbook pages now follow [technical-writing](skills/technical-writing/README.md) for guidance and documentation, and [unslop](skills/unslop/README.md) for interface writing and other non-technical prose. See [Writing style in AGENTS.md](AGENTS.md#writing-style). The automated checks now also catch semicolons, "etc.", Latin abbreviations, "(s)", and "please", and existing pages were fixed to match.
 - Added the [technical-writing](skills/technical-writing/README.md) skill, adapted from pstack. It writes and edits documents to a layered standard and applies unslop to each one.
 - Added the [prototype](skills/prototype/README.md) skill, adapted from the prototype playbook in pstack's poteto-mode. It builds a throwaway prototype to settle one design decision, compares variants side by side, and recommends a direction.

@@ -10,7 +10,7 @@ updated: 2026-12-11
 
 # Plays
 
-A play is one design job done from start to finish, combining patterns, skills, and hosts. Start from [templates/play.md](../templates/play.md) to add one.
+A play is one design job done from start to finish. It combines patterns, skills, and hosts. To add a play, start from [`templates/play.md`](../templates/play.md).
 
 | Play | Level | Status | Patterns | Skills |
 | --- | --- | --- | --- | --- |

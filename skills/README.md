@@ -10,9 +10,9 @@ updated: 2026-12-11
 
 # Skills
 
-A skill is a folder containing a `SKILL.md` in the [Agent Skills](https://agentskills.io/specification) format, which a host loads when it's relevant or when invoked by name.
+A skill is a folder that contains a `SKILL.md` in the [Agent Skills](https://agentskills.io/specification) format. A host loads a skill when it's relevant or when you invoke it by name.
 
-Each folder here holds:
+Each folder here holds these files:
 
 - `SKILL.md`, the skill for hosts that read skill folders, plus any companion files it links to.
 - `FIGMA-SKILL.md`, when the skill needs a single-file [Figma edition](#figma-editions).
@@ -21,7 +21,7 @@ Each folder here holds:
 
 | Skill | What it makes an agent do | Invoked | Files beyond `SKILL.md` |
 | --- | --- | --- | --- |
-| [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, separating confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
+| [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
 | [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | None |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
@@ -30,7 +30,7 @@ Each folder here holds:
 | [technical-writing](technical-writing/README.md) | Write and edit guidance and documentation to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only | None |
 | [unslop](unslop/README.md) | Remove AI writing patterns from any writing, including UI copy and other non-technical prose | By name only | None |
 
-"By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts do this unevenly, so invoke a skill by name when it matters.
+"By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts differ in how reliably they load skills on their own. When a skill matters, invoke it by name.
 
 ## Install the skills
 
@@ -38,7 +38,7 @@ Skills run with the agent's full permissions. Read a skill before you install it
 
 ### Hosts that read skills from a project folder
 
-Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder, and commit it so the team shares it. A `FIGMA-SKILL.md` in the folder comes along. These hosts read only `SKILL.md` and ignore it.
+Copy the skill's whole folder, not only `SKILL.md`, into the project's skills folder. Commit the folder so the team shares the skill. The copy includes any `FIGMA-SKILL.md` in the folder. These hosts read only `SKILL.md` and ignore `FIGMA-SKILL.md`.
 
 | Host | Project skills folder | Personal skills folder |
 | --- | --- | --- |
@@ -46,22 +46,22 @@ Copy the skill's whole folder, not only `SKILL.md`, into the project's skills fo
 | GitHub Copilot app | `.agents/skills/` or `.claude/skills/` | `~/.agents/skills/` |
 | Claude Desktop, Code tab | `.claude/skills/` | `~/.claude/skills/` |
 
-Or use the [skills CLI](https://github.com/vercel-labs/skills) from the root of the project you want the skills in. It lists the skills, asks which to install, detects your hosts, and copies them into each host's folder:
+Or run the [skills CLI](https://github.com/vercel-labs/skills) from the root of the project you want the skills in. The CLI lists the skills, asks which to install, detects your hosts, and copies the skills you chose into each host's folder:
 
 ```bash
 npx skills add "<path to this playbook>"
 ```
 
-Add `--list` to see what it finds without installing anything. Run from this folder, it finds every skill above.
+To see what the CLI finds without installing anything, add `--list`. When you run the CLI from this folder, it finds every skill above.
 
 ### Hosts that take uploads
 
 | Host | How | Limit |
 | --- | --- | --- |
-| Claude Desktop, Cowork | Customize > Skills > Upload skill | A ZIP, a `.skill` file, or a single `.md` file. "Code execution and file creation" must be on. |
-| Figma agent and Figma Make | In the prompt box, Skills > Add skill > Upload a file | One `.md` file per skill, with no companion folders |
+| Claude Desktop, Cowork | **Customize > Skills > Upload skill** | A ZIP, a `.skill` file, or a single `.md` file. **Code execution and file creation** must be on. |
+| Figma agent and Figma Make | In the prompt box, **Skills > Add skill > Upload a file** | One `.md` file per skill, with no companion folders |
 
-For Figma, upload the skill's `FIGMA-SKILL.md` if it has one. Otherwise upload `SKILL.md` as it is, which works for single-file skills: arena, frontend-design, principle-prove-it-works, prototype, technical-writing, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
+For Figma, if a skill has a `FIGMA-SKILL.md`, upload that file. Otherwise, upload `SKILL.md` as it is. Single-file skills work as they are: arena, frontend-design, principle-prove-it-works, prototype, technical-writing, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
 
 ## Figma editions
 

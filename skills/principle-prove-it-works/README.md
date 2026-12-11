@@ -10,11 +10,11 @@ updated: 2026-12-11
 
 # principle-prove-it-works
 
-Makes an agent check the real artifact before it says the work is done, by running it, rendering it, or reading the actual value, rather than trusting a proxy.
+Makes an agent check the real artifact before it says the work is done. The agent runs the artifact, renders it, or reads the live value, instead of trusting a proxy.
 
 ## When to use it
 
-Use it on every task. Its description tells the host to apply it after a task is complete and before the agent reports success, so most hosts that load skills will pick it up without being asked. You can also invoke it by name when you want a stricter check.
+Use it on every task. Its description tells the host to apply it after a task is complete and before the agent reports success. As a result, most hosts that load skills apply it without being asked. When you want a stricter check, you can also invoke it by name.
 
 ## How to invoke it
 
@@ -39,4 +39,4 @@ If you can't reach something, mark it unverified and say what would verify it.
 
 ## Credit and license
 
-Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version covers rendered designs and hosts with no shell, where the strongest check may be a fresh screenshot or a property read on the live node. Its wording follows this playbook's glossary.
+Adapted from [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). This version covers rendered designs and hosts with no shell. In those cases, the strongest check may be a fresh screenshot or a property read on the live node. Its wording follows this playbook's glossary.

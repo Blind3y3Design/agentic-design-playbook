@@ -71,7 +71,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 
 | Skill | What it makes an agent do | Invoked |
 | --- | --- | --- |
-| [adversarial-design-review](skills/adversarial-design-review/README.md) | Review designs against goals and criteria, separating confirmed failures from missing evidence | By name or by the host |
+| [adversarial-design-review](skills/adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host |
 | [arena](skills/arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only |
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
 | [frontend-design](skills/frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host |

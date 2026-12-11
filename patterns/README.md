@@ -14,7 +14,7 @@ A pattern is a reusable arrangement of agents and checks that works for any desi
 
 | Pattern | Level | Status | Use it when |
 | --- | --- | --- | --- |
-| [Loop](loop.md) | 101 | draft | The result can be checked and getting there takes several rounds |
+| [Loop](loop.md) | 101 | draft | You can check the result, and the agent needs several rounds to reach it |
 | [Verification](verification.md) | 101 | draft | An agent says it has finished |
 | [Goal](goal.md) | intermediate | draft | A loop should run until a stated condition holds |
 | [Fan-out](fan-out.md) | intermediate | draft | You want several independent attempts at the same task |
@@ -34,4 +34,4 @@ flowchart TB
   Q -->|A distinct job| T[Agent team]
 ```
 
-Any of these can run inside a [loop](loop.md) ended by a [goal](goal.md), and every one of them ends with [verification](verification.md).
+Any of these can run inside a [loop](loop.md) that a [goal](goal.md) ends. Every one of them ends with [verification](verification.md).
