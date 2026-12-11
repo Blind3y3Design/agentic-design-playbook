@@ -29,6 +29,7 @@ Keep each string under its character limit.
 ## How it fits with patterns and plays
 
 - Plays that use it: [Edit UI copy](../../plays/edit-ui-copy.md).
+- [technical-writing](../technical-writing/README.md) applies it to every document it touches.
 - Its rules are numbered so other skills and pages can cite them, for example "unslop rule 13" for em dashes.
 
 ## Files

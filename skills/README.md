@@ -27,6 +27,7 @@ Each folder here holds:
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
 | [prototype](prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host | None |
+| [technical-writing](technical-writing/README.md) | Write and edit documents to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only | None |
 | [unslop](unslop/README.md) | Remove AI writing patterns from text | By name only | None |
 
 "By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts do this unevenly, so invoke a skill by name when it matters.
@@ -60,7 +61,7 @@ Add `--list` to see what it finds without installing anything. Run from this fol
 | Claude Desktop, Cowork | Customize > Skills > Upload skill | A ZIP, a `.skill` file, or a single `.md` file. "Code execution and file creation" must be on. |
 | Figma agent and Figma Make | In the prompt box, Skills > Add skill > Upload a file | One `.md` file per skill, with no companion folders |
 
-For Figma, upload the skill's `FIGMA-SKILL.md` if it has one. Otherwise upload `SKILL.md` as it is, which works for single-file skills: arena, frontend-design, principle-prove-it-works, prototype, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
+For Figma, upload the skill's `FIGMA-SKILL.md` if it has one. Otherwise upload `SKILL.md` as it is, which works for single-file skills: arena, frontend-design, principle-prove-it-works, prototype, technical-writing, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
 
 ## Figma editions
 

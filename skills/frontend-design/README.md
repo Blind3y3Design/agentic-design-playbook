@@ -31,7 +31,7 @@ then build. Use only components from <library>.
 ## How it fits with patterns and plays
 
 - Ask every seat in a [fan-out](../../patterns/fan-out.md) or [arena](../../patterns/arena.md) to apply it, so the candidates differ in deliberate ways.
-- Its "More on writing in design" section is the starting point for the [Edit UI copy](../../plays/edit-ui-copy.md) play.
+- Its "More on writing in design" section is the starting point for the [Edit UI copy](../../plays/edit-ui-copy.md) play, and where [technical-writing](../technical-writing/README.md) sends UI strings.
 - Plays that use it: [Explore directions with an arena](../../plays/explore-directions-with-an-arena.md).
 
 ## Pitfalls
