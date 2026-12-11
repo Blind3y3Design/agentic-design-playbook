@@ -1,0 +1,74 @@
+---
+title: Swarm
+type: pattern
+level: intermediate
+status: draft
+hosts: all
+skills: []
+updated: 2026-12-11
+---
+
+# Swarm
+
+A swarm is several agents splitting one large task into parts and working on them in parallel to finish faster. The agents all do the same kind of job, even when an orchestrator splits the work.
+
+## When to use it
+
+Use a swarm for large jobs that divide into independent parts of the same kind:
+
+- Auditing 40 screens for accessibility issues, 5 screens per agent.
+- Writing alt text for 200 images in a content library.
+- Applying a token rename across 30 component files.
+- Documenting every variant of every component in a library.
+
+## When not to use it
+
+- **The parts depend on each other.** For example, when screen 3 can't be designed until screen 2 is settled.
+- **The job is small.** Splitting work and merging results costs time.
+- **The parts must look like one designer made them.** Each agent makes its own small choices. If you need a coherent result, give every agent a shared spec and examples, or do it in one session.
+- **The agents need different jobs.** That's an [agent team](agent-team.md).
+
+## How it works
+
+The work is split into batches. Each agent gets the same instructions and one batch, and returns its results in an agreed format. Then the results are merged. The designer can do the splitting, or an [orchestrator](../GLOSSARY.md) agent can.
+
+```mermaid
+flowchart TB
+  J[Large task] --> O[Split into batches]
+  O --> S1[Agent: screens 1-5]
+  O --> S2[Agent: screens 6-10]
+  O --> S3[Agent: screens 11-15]
+  S1 & S2 & S3 --> M[Merge in one format]
+  M --> V[Spot-check across batches]
+```
+
+### Swarm or agent team?
+
+Ask whether the agents have distinct jobs. If every agent does the same job on a different part, it's a swarm, even with an orchestrator. If each agent has its own role, such as researcher, layout designer, and copywriter, it's an agent team.
+
+## How to run it
+
+1. **Confirm the parts are independent.**
+2. **Write one shared set of instructions and an output format**, so merging is mechanical. Include two or three worked examples, so every agent makes the same judgment calls.
+3. **Size the batches** so each one fits comfortably in a single agent's context.
+4. **Start one subagent per batch** in a host that supports subagents, or run the batches one after another.
+5. **Merge, then spot-check** a few items from every batch for consistency.
+
+## Host notes
+
+> **Host note: GitHub Copilot app.** `/fleet` runs agents in parallel, each with its own context, which suits a swarm. Copilot calls this a "fleet". _Checked 2026-12. Source: [Slash commands](https://docs.github.com/en/copilot/reference/github-copilot-app-reference/slash-commands)._
+
+> **Host note: Figma.** Neither Figma agent documents subagents, so a swarm runs as one batch after another in separate chats. _Checked 2026-12. Source: [Figma agent](https://help.figma.com/hc/en-us/articles/37998629035799-Work-with-the-Figma-agent-in-design-files)._
+
+## Pitfalls
+
+- **Uneven judgment.** One agent flags something another lets pass. Calibrate with worked examples.
+- **Two agents editing one file.** Give each agent files or pages nobody else touches.
+- **Missing batches.** Check that every batch reported back before you merge.
+- **Cost and rate limits.** Many agents at once can hit a host's limits.
+
+## Related
+
+- Glossary: [Swarm, Agent team, Orchestrator, Subagent](../GLOSSARY.md)
+- Patterns: [Agent team](agent-team.md), [Fan-out](fan-out.md)
+- Plays: [Audit screens with a swarm](../plays/audit-screens-with-a-swarm.md)

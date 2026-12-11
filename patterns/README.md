@@ -1,0 +1,37 @@
+---
+title: Patterns
+type: index
+level: 101
+status: draft
+hosts: all
+skills: []
+updated: 2026-12-11
+---
+
+# Patterns
+
+A pattern is a reusable arrangement of agents and checks that works for any design job. Plays combine patterns to get a specific design job done.
+
+| Pattern | Level | Status | Use it when |
+| --- | --- | --- | --- |
+| [Loop](loop.md) | 101 | draft | The result can be checked and getting there takes several rounds |
+| [Verification](verification.md) | 101 | draft | An agent says it has finished |
+| [Goal](goal.md) | intermediate | draft | A loop should run until a stated condition holds, judged by a separate model |
+| [Fan-out](fan-out.md) | intermediate | draft | You want several independent attempts at the same task |
+| [Swarm](swarm.md) | intermediate | draft | A large task divides into independent parts of the same kind |
+| [Agent team](agent-team.md) | intermediate | draft | A job needs several distinct roles under one orchestrator |
+| [Review](review.md) | intermediate | stub | A design needs judging against its goal and criteria |
+| [Arena](arena.md) | deep-dive | draft | The right approach is unclear and the artifact justifies several attempts plus a judge |
+
+## Choosing a multi-agent pattern
+
+```mermaid
+flowchart TB
+  Q{What does each agent do?}
+  Q -->|The same whole task| F[Fan-out]
+  F -->|Add a judge, a base, and grafts| A[Arena]
+  Q -->|The same kind of job on a different part| S[Swarm]
+  Q -->|A distinct job| T[Agent team]
+```
+
+Any of these can run inside a [loop](loop.md) ended by a [goal](goal.md), and every one of them ends with [verification](verification.md).
