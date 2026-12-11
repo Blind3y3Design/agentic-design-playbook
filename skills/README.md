@@ -32,6 +32,8 @@ Each folder here holds these files:
 
 "By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts differ in how reliably they load skills on their own. When a skill matters, invoke it by name.
 
+> **Host note: Codex.** Codex ignores `disable-model-invocation`, the frontmatter field that makes a skill "by name only". It may load those skills on its own. To keep a skill to by-name only in Codex, add `agents/openai.yaml` to its folder, with `allow_implicit_invocation: false` under `policy`. _Checked 2026-12. Sources: [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex skill model](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/model.rs)._
+
 ## Install the skills
 
 Skills run with the agent's full permissions. Read a skill before you install it.
@@ -45,6 +47,7 @@ Copy the skill's whole folder, not only `SKILL.md`, into the project's skills fo
 | VS Code with Copilot | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` | `~/.copilot/skills/` |
 | GitHub Copilot app | `.agents/skills/` or `.claude/skills/` | `~/.agents/skills/` |
 | Claude Desktop, Code tab | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
 
 Or run the [skills CLI](https://github.com/vercel-labs/skills) from the root of the project you want the skills in. The CLI lists the skills, asks which to install, detects your hosts, and copies the skills you chose into each host's folder:
 
@@ -91,4 +94,5 @@ Follow the steps in [AGENTS.md](../AGENTS.md#skills).
 - [Customize the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app), GitHub Docs, checked 2026-12.
 - [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop), Claude Code docs, checked 2026-12.
 - [Use skills in Claude](https://claude.com/docs/skills/how-to.md), Claude docs, checked 2026-12.
+- [Build skills](https://learn.chatgpt.com/docs/build-skills), OpenAI's Codex documentation, checked 2026-12.
 - [Create and manage custom skills in Figma](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma), Figma Help Center, checked 2026-12.

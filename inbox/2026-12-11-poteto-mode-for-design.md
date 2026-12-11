@@ -179,13 +179,14 @@ poteto-mode calls its 22 procedures "playbooks". Most are about code.
 
 ## Hosts
 
-This skill is for hosts that read skill folders and can start subagents. In the [capability matrix](../hosts/README.md#capability-matrix), those are VS Code, the GitHub Copilot app, and Claude Desktop.
+This skill is for hosts that read skill folders and can start subagents. In the [capability matrix](../hosts/README.md#capability-matrix), those are VS Code, the GitHub Copilot app, Claude Desktop, and [Codex](../hosts/codex.md).
 
 The skill isn't for Figma. You decided this on 2026-12-11. The skill routes to other skills, starts subagents, and runs long unattended loops, so it needs a host built for that kind of work. It gets no Figma edition, and its pages don't explain how to run it in Figma.
 
-Two things still differ between the target hosts.
+Three things still differ between the target hosts.
 
-- **Subagents.** Whether a subagent sees a skill that the main session loaded is unverified for this playbook's hosts. The draft puts its rules for subagents in a section that each brief pastes in, so the rules reach the subagent either way.
+- **Subagents.** Whether a subagent sees a skill that the main session loaded is unverified for this playbook's hosts. The draft puts its rules for subagents in a section that each brief pastes in, so the rules reach the subagent either way. Codex starts subagents only when a prompt or a skill asks for them. The draft's rules ask for them, so they count as that request.
+- **Loading only by name.** The draft sets `disable-model-invocation: true`, so it loads only when invoked. Codex ignores that field and may load the skill on its own. In Codex, the skill folder also needs `agents/openai.yaml`, with `allow_implicit_invocation: false` under `policy`. See the [Codex limits](../hosts/codex.md#limits-and-workarounds).
 - **Approval modes.** The Autonomy section tells the agent when to stop. The host's permission settings decide what the agent can do at all. The section can't loosen them. Compare the "Works without per-step approval" row of the capability matrix.
 
 ## Draft skill text
@@ -312,8 +313,8 @@ These sit outside poteto-mode's `SKILL.md`, in pstack's guide and its smaller sk
 ## If you approve it
 
 1. Settle the terms and principle names with domain-modeling.
-2. Create `skills/design-mode/` from the draft: `SKILL.md`, a `README.md` from the [skill page template](../templates/skill-page.md), and pstack's MIT license. Add the catalog rows and a CHANGELOG entry. Run `python3 scripts/check.py --skills`.
-3. Keep the skill out of Figma, as [Hosts](#hosts) records. Set the README's `hosts` field to `vs-code`, `github-copilot-app`, and `claude-desktop`, not `all`. Add no `FIGMA-SKILL.md` and no Figma host note. Leave the skill off the list of single-file skills that upload to Figma in [skills/README.md](../skills/README.md#hosts-that-take-uploads).
+2. Create `skills/design-mode/` from the draft: `SKILL.md`, `agents/openai.yaml` with `allow_implicit_invocation: false` for Codex, a `README.md` from the [skill page template](../templates/skill-page.md), and pstack's MIT license. Add the catalog rows and a CHANGELOG entry. Run `python3 scripts/check.py --skills`.
+3. Keep the skill out of Figma, as [Hosts](#hosts) records. Set the README's `hosts` field to `vs-code`, `github-copilot-app`, `claude-desktop`, and `codex`, not `all`. Add no `FIGMA-SKILL.md` and no Figma host note. Leave the skill off the list of single-file skills that upload to Figma in [skills/README.md](../skills/README.md#hosts-that-take-uploads).
 4. Run the test in question 8 before you recommend the skill to the team.
 5. Write the autonomy split into Permissions and safety, and the prompt guidance into Context and prompting.
 6. Delete this file in the same change as step 2.

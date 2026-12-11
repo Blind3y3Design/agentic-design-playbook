@@ -4,6 +4,7 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Drafted the [Codex](hosts/codex.md) host page, and added Codex to the [capability matrix](hosts/README.md#capability-matrix) and to [Install the skills](skills/README.md#install-the-skills). The Codex desktop app is now the ChatGPT desktop app, with Codex as its own view. Codex ignores `disable-model-invocation`, so a by-name-only skill needs an `agents/openai.yaml` there. See the [host note in Skills](skills/README.md).
 - Edited every draft page to the [technical-writing](skills/technical-writing/README.md) standard: one thought per sentence, steps as commands with the condition first, "you" and the present tense, clear pronouns, and UI labels in bold. Sentences over the length limits dropped from 52 to 1, a quoted example. No facts, sources, headings, or examples changed.
 - Playbook pages now follow [technical-writing](skills/technical-writing/README.md) for guidance and documentation, and [unslop](skills/unslop/README.md) for interface writing and other non-technical prose. See [Writing style in AGENTS.md](AGENTS.md#writing-style). The automated checks now also catch semicolons, "etc.", Latin abbreviations, "(s)", and "please", and existing pages were fixed to match.
 - Added the [technical-writing](skills/technical-writing/README.md) skill, adapted from pstack. It writes and edits documents to a layered standard and applies unslop to each one.

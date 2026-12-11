@@ -90,7 +90,7 @@ To install them, see [Install the skills](skills/README.md#install-the-skills).
 | [GitHub Copilot app](hosts/github-copilot-app.md) | draft |
 | [Claude Desktop](hosts/claude-desktop.md) | draft |
 | [Figma](hosts/figma.md) | draft |
-| [Codex](hosts/codex.md) | stub |
+| [Codex](hosts/codex.md) | draft |
 
 Compare them in the [capability matrix](hosts/README.md#capability-matrix).
 
