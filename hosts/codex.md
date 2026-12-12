@@ -46,6 +46,9 @@ Codex is OpenAI's coding agent. It runs in the ChatGPT desktop app, in the Codex
 
 - [Goal](../patterns/goal.md): `/goal` works toward a goal within a token budget. The agent doing the work checks it with a "completion audit".
 - [Skills](../skills/README.md): Codex ignores `disable-model-invocation`, so a skill marked "by name only" needs an `agents/openai.yaml` to stay that way.
+- [agent-flow](../skills/agent-flow/README.md): its `agents/openai.yaml`, and each principle's, keep them to by-name only. Invoke it as `$agent-flow`.
+- [Choosing a model](../fundamentals/choosing-a-model.md): custom agent files set a model per role.
+- [Authoring a skill](../fundamentals/authoring-a-skill.md): `agents/openai.yaml` with `allow_implicit_invocation: false`, and `$name` to invoke a skill.
 
 ## Limits and workarounds
 

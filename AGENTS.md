@@ -107,6 +107,8 @@ In short: one thought per sentence, sentence-case headings, "you" and the presen
 
 ## Skills
 
+For when to create a skill, and how to write and test one, see [Authoring a skill](fundamentals/authoring-a-skill.md). This section covers the files and steps specific to this playbook.
+
 Each skill lives in `skills/<name>/`:
 
 | File | What it is |

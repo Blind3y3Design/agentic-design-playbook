@@ -1,0 +1,5 @@
+interface:
+  display_name: "Make lessons stick"
+  short_description: "Turn a repeated correction into structure"
+policy:
+  allow_implicit_invocation: false

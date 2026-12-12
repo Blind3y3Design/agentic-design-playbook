@@ -48,6 +48,9 @@ Figma has two agents. The Figma agent works on the canvas in design files. Figma
 - [Explore directions with an arena](../plays/explore-directions-with-an-arena.md): only the first skill named in a prompt is invoked.
 - [Swarm](../patterns/swarm.md): no documented subagents, so batches run one after another.
 - [Verification](../patterns/verification.md): agents outside Figma can take screenshots of the canvas through Figma's MCP server.
+- [Restructure components without visual changes](../plays/restructure-components-without-visual-changes.md): the same MCP screenshots capture the baseline and the comparison.
+- [Choosing a model](../fundamentals/choosing-a-model.md): the Figma agent chooses its model, and Figma Make uses one model per prompt.
+- [Authoring a skill](../fundamentals/authoring-a-skill.md): one file per skill, only the first skill named in a prompt runs, and triggers work best as requirements.
 
 ## Limits and workarounds
 

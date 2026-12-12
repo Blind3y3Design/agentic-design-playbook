@@ -22,6 +22,7 @@ Each folder here holds these files:
 | Skill | What it makes an agent do | Invoked | Files beyond `SKILL.md` |
 | --- | --- | --- | --- |
 | [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
+| [agent-flow](agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only | `agents/`. Needs the principle skills beside it |
 | [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | None |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
@@ -31,6 +32,25 @@ Each folder here holds these files:
 | [unslop](unslop/README.md) | Remove AI writing patterns from any writing, including UI copy and other non-technical prose | By name only | None |
 
 "By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts differ in how reliably they load skills on their own. When a skill matters, invoke it by name.
+
+### Principles
+
+A [principle](../GLOSSARY.md#working-styles) is a skill that states one rule of judgment and the situation it applies to. The [agent-flow](agent-flow/README.md) working style reads each one when its situation comes up. You can also invoke one on its own. Each loads by name only, and each folder has an `agents/` folder for Codex. [principle-prove-it-works](principle-prove-it-works/README.md), in the table above, is also one of agent-flow's principles.
+
+| Principle | Applies when |
+| --- | --- |
+| [principle-experience-first](principle-experience-first/README.md) | Scope or product tradeoffs |
+| [principle-exhaust-the-design-space](principle-exhaust-the-design-space/README.md) | A new interaction with no precedent in the product |
+| [principle-smallest-change](principle-smallest-change/README.md) | Sizing a change, or tempted to add a component, variant, or property |
+| [principle-subtract-before-you-add](principle-subtract-before-you-add/README.md) | Adding to a file, flow, or library |
+| [principle-redesign-from-first-principles](principle-redesign-from-first-principles/README.md) | A new requirement for an existing flow |
+| [principle-question-the-premise](principle-question-the-premise/README.md) | Two or more fixes for the same problem have failed |
+| [principle-automate-repeated-work](principle-automate-repeated-work/README.md) | Work you would otherwise repeat by hand |
+| [principle-model-the-domain](principle-model-the-domain/README.md) | The same decision shows up in many places |
+| [principle-separate-before-sharing](principle-separate-before-sharing/README.md) | Several agents work in one file |
+| [principle-check-as-you-go](principle-check-as-you-go/README.md) | A sweep across many screens or components |
+| [principle-show-dont-ask](principle-show-dont-ask/README.md) | Tempted to ask about work you can undo |
+| [principle-make-lessons-stick](principle-make-lessons-stick/README.md) | The same correction comes up a second time |
 
 > **Host note: Codex.** Codex ignores `disable-model-invocation`, the frontmatter field that makes a skill "by name only". It may load those skills on its own. To keep a skill to by-name only in Codex, add `agents/openai.yaml` to its folder, with `allow_implicit_invocation: false` under `policy`. _Checked 2026-12. Sources: [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex skill model](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/model.rs)._
 

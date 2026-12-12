@@ -1,14 +1,38 @@
 # Adapting poteto-mode for design work
 
-This is a proposal for you to decide on. It reads [poteto-mode](https://github.com/cursor/plugins/blob/69cc6836c79e0fe9ec02748f638d76b2caf0f554/pstack/skills/poteto-mode/SKILL.md), a skill in Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/69cc6836c79e0fe9ec02748f638d76b2caf0f554/pstack), and sets out what a design team could take from it. Nothing here is installed. None of its new terms are in the glossary yet.
+This is a proposal for you to decide on. It reads [poteto-mode](https://github.com/cursor/plugins/blob/69cc6836c79e0fe9ec02748f638d76b2caf0f554/pstack/skills/poteto-mode/SKILL.md), a skill in Lauren Tan's [pstack](https://github.com/cursor/plugins/tree/69cc6836c79e0fe9ec02748f638d76b2caf0f554/pstack), and sets out what a design team could take from it. The designer decided on it on 2026-12-11. See [Decisions](#decisions).
 
 Source read: `cursor/plugins` at commit `69cc683`, on 2026-12-11. poteto-mode's `SKILL.md` last changed on 2026-11-19.
+
+## Decisions
+
+The designer answered open questions 1 to 7 on 2026-12-11. The skill is drafted in [skills/agent-flow/](../skills/agent-flow/README.md). This proposal stays in the inbox as the record of the reasoning. The sections after this one are the original proposal. Its draft skill text uses the placeholder name `design-mode` and inlines the principles. The decisions below replaced both.
+
+| Question | Decision | What changed |
+| --- | --- | --- |
+| 1. Scope | No full router. Refer to the design plays | agent-flow has a "Plays" section that points to the play that fits a task |
+| 2. Team or personal | One team skill, for designers who already work with agents | A beginner skill that suggests next steps is planned in [issue #1](https://github.com/Blind3y3Design/agentic-design-playbook/issues/1) |
+| 3. Terms to settle | Settled with domain-modeling | Working style, standing rule, principle, and decision log are in the [glossary](../GLOSSARY.md#working-styles). The skill is named `agent-flow` |
+| 4. Principle names | Rename them for designers. Keep Exhaust the design space, Redesign from first principles, and Model the domain | See the principle table in [agent-flow](../skills/agent-flow/README.md#principles) |
+| 5. Inline or separate | Separate | Each principle is its own `principle-` skill, read by agent-flow from the same skills folder |
+| 6. Skill or instructions file | A skill. It shouldn't run in every session | Autonomy and Writing the reply stay in the skill, which loads by name only |
+| 7. What an agent may do that others see | Posting comments, updating tickets, and calling MCP servers proceed once the designer has invoked the skill | Posting in team chat and sending anything outside the team still pause |
+| 8. How to test it | Open | [Test a skill before the team adopts it](../plays/test-a-skill-before-the-team-adopts-it.md) describes the method |
+
+The rest of the proposal went to these pages:
+
+- The four procedures marked "Could become a play" are now plays: [Restructure components without visual changes](../plays/restructure-components-without-visual-changes.md), [Explain how a flow or library works](../plays/explain-how-a-flow-or-library-works.md), [Pause and resume long work](../plays/pause-and-resume-long-work.md), and [Test a skill before the team adopts it](../plays/test-a-skill-before-the-team-adopts-it.md).
+- "Authoring a skill" is now a fundamental: [Authoring a skill](../fundamentals/authoring-a-skill.md).
+- What a prompt carries, steering with principle names, and `reframe` and `sharpen` are in the outline of [Context and prompting](../fundamentals/context-and-prompting.md).
+- `show-me-your-work` became agent-flow's decision log, and step 5 of the [Loop](../patterns/loop.md) pattern.
+- `reflect` and `correct` became "Grow it from real corrections" in [Authoring a skill](../fundamentals/authoring-a-skill.md), and [principle-make-lessons-stick](../skills/principle-make-lessons-stick/README.md).
+- The autonomy split is in the outline of [Permissions and safety](../fundamentals/permissions-and-safety.md). Model advice is in [Choosing a model](../fundamentals/choosing-a-model.md).
 
 ## Recommendation
 
 Don't adapt poteto-mode whole. Adapt the four sections you flagged, plus its rules for subagents, as one skill.
 
-- **Keep the four sections.** Non-negotiables, Principles, Autonomy, and Writing the reply keep their structure. About half of their rules need design examples in place of code ones.
+- **Keep the four sections.** "Non-negotiables", Principles, Autonomy, and Writing the reply keep their structure. About half of their rules need design examples in place of code ones.
 - **Drop the rest.** The router, its 22 procedures, the model table, and the scripts are built for one engineer shipping code in one host. This playbook's plays already do the router's job for design.
 - **Reuse what's here.** Five pstack skills are already in this playbook: arena, unslop, technical-writing, principle-prove-it-works, and prototype. Prototype came from poteto-mode's own prototype procedure. The new skill routes to all five.
 - **Keep it to one file.** The [draft below](#draft-skill-text) is about 90 lines. The principles are short enough to inline, so one read loads the whole style.
@@ -22,7 +46,7 @@ It has seven parts.
 
 | Part | What it does | Size |
 | --- | --- | --- |
-| Non-negotiables | Rules in the form "situation → action", such as "Prose → unslop" | 11 bullets |
+| "Non-negotiables" | Rules in the form "situation → action", such as "Prose → unslop" | 11 bullets |
 | Principles | An index of 24 principles. Each principle is its own skill and says when it applies | 9 to 21 lines per principle |
 | Autonomy | What the agent does without asking, and what it always stops for | 4 rules |
 | Subagents | Which model runs each role, and when to start a fresh subagent | 6 paragraphs and 3 bullets, with model IDs specific to Cursor |
@@ -56,13 +80,13 @@ poteto-mode doesn't follow this playbook's glossary. Read its terms this way.
 | "exit condition", "predicate" | Goal |
 | The `swarm` skill | Both fan-out and swarm. It covers parallel coverage, races, and exploration |
 | The `interrogate` skill | Close to review, and to adversarial-design-review. It keeps only findings that a run proves |
-| "mode", "principle", "non-negotiable" | No term yet. See [open questions](#open-questions) |
+| "mode", "principle", "non-negotiable" | Working style, principle, and standing rule, settled on 2026-12-11. See [Decisions](#decisions) |
 
 ## What to keep, adapt, or drop
 
 | Section | Verdict | Why |
 | --- | --- | --- |
-| Non-negotiables | Adapt | The format carries over. Rules about code and pull requests drop, and design rules take their place |
+| "Non-negotiables" | Adapt | The format carries over. Rules about code and pull requests drop, and design rules take their place |
 | Principles | Adapt | 10 keep their meaning, 10 need design examples, and 4 are about code only. The draft starts with 13 |
 | Autonomy | Keep, with edits | The four rules and the split between work you can undo and work you can't carry over. The examples change, two permissions move behind a pause, and one new test is added |
 | Writing the reply | Keep, with edits | Two of the four sentences change: lead with what changed in the design, and use the playbook's evidence words |
@@ -71,7 +95,7 @@ poteto-mode doesn't follow this playbook's glossary. Read its terms this way.
 | `worker.md` | Adapt | Fold it into the skill as a "Rules for subagents" section |
 | Scripts | Drop | They watch pull requests and clean up git worktrees |
 
-### Non-negotiables
+### "Non-negotiables"
 
 | poteto-mode rule | Design version | Verdict |
 | --- | --- | --- |
@@ -90,11 +114,11 @@ poteto-mode doesn't follow this playbook's glossary. Read its terms this way.
 | "Long or unattended work → show-me-your-work" | Long or unattended work → keep a decision log, one row per decision | Adapt |
 | None | A new term, or a term used two ways → domain-modeling | New |
 
-The draft also moves the rule about naming principles from Non-negotiables to Writing the reply, because it describes the reply.
+The draft also moves the rule about naming principles from "Non-negotiables" to Writing the reply, because it describes the reply.
 
 ### Principles
 
-pstack has 24 principles. The draft inlines 13 of them as two or three lines each, and turns one more into a non-negotiable. Six wait until a failure shows they're needed. Four are about code only.
+pstack has 24 principles. The draft inlines 13 of them as two or three lines each, and turns one more into a standing rule. Six wait until a failure shows they're needed. Four are about code only.
 
 **In the draft**
 
@@ -114,7 +138,7 @@ pstack has 24 principles. The draft inlines 13 of them as two or three lines eac
 | Never Block on the Human | Keep, renamed Never Block on the Designer | Tempted to ask "should I do X?" about work you can undo |
 | Encode Lessons in Structure | Keep | The second time you correct the same thing |
 
-Foundational Thinking becomes the "states and content first" non-negotiable.
+Foundational Thinking becomes the "states and content first" standing rule.
 
 **Later, when a failure shows they're needed**
 

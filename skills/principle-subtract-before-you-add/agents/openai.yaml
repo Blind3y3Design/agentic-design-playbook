@@ -1,0 +1,5 @@
+interface:
+  display_name: "Subtract before you add"
+  short_description: "Remove what's unused before you build"
+policy:
+  allow_implicit_invocation: false

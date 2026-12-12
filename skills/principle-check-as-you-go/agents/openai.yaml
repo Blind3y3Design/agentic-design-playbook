@@ -1,0 +1,5 @@
+interface:
+  display_name: "Check as you go"
+  short_description: "Change one unit, check it, then move on"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Separate before sharing"
+  short_description: "Give each agent its own space before it starts"
+policy:
+  allow_implicit_invocation: false

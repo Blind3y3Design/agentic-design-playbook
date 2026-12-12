@@ -121,6 +121,24 @@ The candidate chosen as the starting point for the final artifact.
 **Graft**:
 An idea from a losing candidate, reworked into the base.
 
+### Working styles
+
+**Working style**:
+A skill, invoked by name at the start of a task, that holds an agent to standing rules, principles, and limits on acting alone until the task ends.
+_Avoid_: mode (meaning a skill), persona
+
+**Standing rule**:
+A rule in a working style, written as a situation and an action, that the agent applies every time the situation comes up.
+_Avoid_: non-negotiable, hard rule
+
+**Principle**:
+A skill that states one rule of judgment and the situation it applies to.
+_Avoid_: tenet
+
+**Decision log**:
+A file an agent keeps during long or unattended work, with one row per decision: what it decided, why, the evidence, and the result.
+_Avoid_: audit trail, work log
+
 ### Host commands and labels
 
 Names hosts give their own commands and features. Several of them use a word this glossary avoids, or use a playbook term with a different meaning. Quote the host's name as written, then use the playbook term.

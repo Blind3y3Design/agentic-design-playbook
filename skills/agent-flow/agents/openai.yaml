@@ -1,0 +1,6 @@
+interface:
+  display_name: "Agent flow"
+  short_description: "The team's working style for design work"
+  default_prompt: "Use $agent-flow to work on this design task in the team's working style."
+policy:
+  allow_implicit_invocation: false

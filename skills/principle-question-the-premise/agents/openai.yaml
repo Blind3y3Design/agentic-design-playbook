@@ -1,0 +1,5 @@
+interface:
+  display_name: "Question the premise"
+  short_description: "Test the shared assumption after two failed fixes"
+policy:
+  allow_implicit_invocation: false

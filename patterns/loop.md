@@ -48,8 +48,9 @@ Who runs the check matters. If the agent that does the work also decides when th
 2. **Give the agent a way to run the check itself.** Provide a tool it can use, such as a browser, a screenshot, a contrast checker, or a script.
 3. **State the constraints.** Say what the agent must not change, for example "don't change layout or copy".
 4. **Set a limit.** Give a maximum number of rounds. Say what the agent should report if it gets blocked.
-5. **Start the loop.** If the host can set a goal, set one. Otherwise, put the check, the constraints, and the limit in the task.
-6. **Verify the final artifact yourself.** See [verification](verification.md).
+5. **Ask for a decision log on long or unattended loops.** A [decision log](../GLOSSARY.md#working-styles) has one row per round: what the agent changed, why, the evidence, and the check result. When you come back, read the log instead of the whole conversation.
+6. **Start the loop.** If the host can set a goal, set one. Otherwise, put the check, the constraints, and the limit in the task.
+7. **Verify the final artifact yourself.** See [verification](verification.md).
 
 ## Host notes
 
@@ -64,9 +65,9 @@ Who runs the check matters. If the agent that does the work also decides when th
 
 ## Related
 
-- Glossary: [Loop, Goal, Verification](../GLOSSARY.md)
+- Glossary: [Loop, Goal, Verification, Decision log](../GLOSSARY.md)
 - Patterns: [Goal](goal.md), [Verification](verification.md)
-- Skills: [principle-prove-it-works](../skills/principle-prove-it-works/README.md)
+- Skills: [principle-prove-it-works](../skills/principle-prove-it-works/README.md), [agent-flow](../skills/agent-flow/README.md), which keeps a decision log for long or unattended work
 
 ## Sources
 
