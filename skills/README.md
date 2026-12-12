@@ -23,7 +23,7 @@ Each folder here holds these files:
 | --- | --- | --- | --- |
 | [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
 | [agent-flow](agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only | `agents/`. Needs the principle skills beside it |
-| [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | None |
+| [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | `agents/` |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
@@ -52,7 +52,7 @@ A [principle](../GLOSSARY.md#working-styles) is a skill that states one rule of 
 | [principle-show-dont-ask](principle-show-dont-ask/README.md) | Tempted to ask about work you can undo |
 | [principle-make-lessons-stick](principle-make-lessons-stick/README.md) | The same correction comes up a second time |
 
-> **Host note: Codex.** Codex ignores `disable-model-invocation`, the frontmatter field that makes a skill "by name only". It may load those skills on its own. To keep a skill to by-name only in Codex, add `agents/openai.yaml` to its folder, with `allow_implicit_invocation: false` under `policy`. _Checked 2026-12. Sources: [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex skill model](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/model.rs)._
+> **Host note: Codex.** Codex ignores `disable-model-invocation`, the frontmatter field that makes a skill "by name only". It may load those skills on its own. To keep a skill to by-name only in Codex, add `agents/openai.yaml` to its folder, with `allow_implicit_invocation: false` under `policy`. arena, agent-flow, and the principle skills have one. technical-writing and unslop don't, so Codex may load them on its own, which is fine for those two. _Checked 2026-12. Sources: [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex skill model](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/model.rs)._
 
 ## Install the skills
 

@@ -59,7 +59,20 @@ When the team settles on a choice, write it down, so nobody chooses again on eve
 - In the [instructions file](../GLOSSARY.md). The [arena](../skills/arena/README.md) skill reads its `arena runners:` and `arena cross-judge pool:` lines from there.
 - In a host's agent files, which set a model for each role, where the host supports them. See the host notes.
 
-Model names change within months. Write the date beside any model you name. In shared guidance, name the family and the tier rather than a version.
+Model names change within months. Keep named versions in the dated list in the next section, and name the family and the tier everywhere else.
+
+### Preferred models
+
+As of 2026-12-11, the team prefers these models. Check the list before you choose a model, and update it, with the new date, when the team's choice changes.
+
+| Model | Family |
+| --- | --- |
+| Claude Opus 5.5 | Anthropic's Claude |
+| Claude Fable 5.2 | Anthropic's Claude |
+| Gemini 4 Neon | Google's Gemini |
+| GPT-6.3 Astra | OpenAI's GPT |
+
+The list spans three families. An arena can put a different family in each seat, and a judge can come from a family that the agent doing the work doesn't use. Not every host offers every model. Check the host's model picker.
 
 ## In practice
 

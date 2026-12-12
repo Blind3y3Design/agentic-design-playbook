@@ -87,7 +87,7 @@ Each principle is a separate skill. You can invoke one on its own, and each can 
 | [agents/openai.yaml](agents/openai.yaml) | Keeps the skill to by-name only in Codex |
 | [LICENSE](LICENSE) | MIT license from the original author |
 
-Install agent-flow in the same skills folder as the skills it reads. It looks for each principle at `../<principle-name>/SKILL.md`, so a principle installed anywhere else is invisible to it. Install these together:
+Install agent-flow in the same skills folder as the skills it names. It looks for each one at `../<name>/SKILL.md` from its own `SKILL.md`, and gives subagents absolute paths, because their working folder differs. A skill installed anywhere else is invisible to it. Install these together:
 
 - agent-flow and the 13 principle skills in the table above
 - the skills it hands work to: prototype, arena, adversarial-design-review, unslop, frontend-design, technical-writing, and domain-modeling

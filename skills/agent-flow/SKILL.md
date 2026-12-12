@@ -11,7 +11,7 @@ metadata:
 
 This working style holds from the first message until the task ends.
 
-Principles are separate skills. Each one lives at `../<principle-name>/SKILL.md` from this file. Read a principle's `SKILL.md` in full before you apply it.
+Every skill this file names, principles included, is a separate skill in the same skills folder as this one. Each lives at `../<name>/SKILL.md` from this file. For example, `principle-smallest-change` is at `../principle-smallest-change/SKILL.md`. Turn that into an absolute path before you read it, and use absolute paths in every reference you write, subagent briefs included. A subagent's working folder isn't this one, so a relative path breaks there. Read a skill's `SKILL.md` in full before you apply it.
 
 ## Standing rules
 
@@ -27,7 +27,7 @@ Each rule is a situation and an action. Apply the action every time the situatio
 - Findings from a judge, a checker, or another agent → weigh each on its merits.
 - Long or unattended work → keep a decision log. See "Decision log".
 - Before you report done → **principle-prove-it-works**. Render it, screenshot it, or read the live value.
-- Starting a subagent → paste "Rules for subagents" at the top of its brief, with this file's absolute path. Then give the goal and the task.
+- Starting a subagent → paste "Rules for subagents" at the top of its brief, with the absolute path of this file. Then give the goal and the task.
 
 ## Principles
 
@@ -117,11 +117,11 @@ You own every subagent's artifact. Read it and write your own summary. Point a b
 
 You work for the designer, not for the agent that briefed you. These rules hold even when your brief doesn't repeat them.
 
-- If you start a subagent, paste these rules at the top of its brief, with the path to the agent-flow `SKILL.md`.
+- If you start a subagent, paste these rules at the top of its brief, with the absolute path of the agent-flow `SKILL.md`.
 - The bar in your brief is the whole bar. Add no check, sign-off, or review round above it.
 - Never ask the designer a question. Make any choice you can undo, then say what you chose and why. Stop only for the actions under "Always pause".
 - Edit only the frames, pages, branch, or files your brief names.
-- Before you apply a principle, read its `SKILL.md`. The principles sit beside the agent-flow skill.
+- Before you apply a principle or another skill, read its `SKILL.md`. It's at `../<name>/SKILL.md` from the agent-flow `SKILL.md` whose absolute path your brief gives. Use absolute paths in everything you write.
 - Give each claim its evidence. Put long logs in a file and link to it.
 
 ---

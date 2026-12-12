@@ -4,6 +4,9 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Added a dated list of the team's [preferred models](fundamentals/choosing-a-model.md#preferred-models): Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon, and GPT-6.3 Astra.
+- The [arena](skills/arena/README.md) skill now has an `agents/openai.yaml`, so Codex loads it only by name. technical-writing and unslop stay without one, so Codex may load them on its own.
+- [agent-flow](skills/agent-flow/README.md) now says that every skill it names sits at `../<name>/SKILL.md` from its own file, and that agents use absolute paths in every reference, subagent briefs included.
 - Added the [agent-flow](skills/agent-flow/README.md) skill, the team's [working style](GLOSSARY.md#working-styles) for designers who already work with agents. It holds an agent to standing rules and principles, follows a play when one fits, says when to act without asking, and asks for evidence in every reply. It loads by name only, and it isn't for Figma. It's adapted from poteto-mode in pstack. Test it with the new play before the team adopts it. A simpler skill for beginners is planned in [issue #1](https://github.com/Blind3y3Design/agentic-design-playbook/issues/1).
 - Added 12 [principle skills](skills/README.md#principles) that agent-flow reads, each invoked by name only: experience first, exhaust the design space, smallest change, subtract before you add, redesign from first principles, question the premise, automate repeated work, model the domain, separate before sharing, check as you go, show, don't ask, and make lessons stick.
 - Added four terms to the [glossary](GLOSSARY.md#working-styles): working style, standing rule, principle, and decision log.
