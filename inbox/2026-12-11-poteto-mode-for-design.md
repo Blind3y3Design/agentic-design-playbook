@@ -17,7 +17,7 @@ The designer answered open questions 1 to 7 on 2026-12-11. The skill is drafted 
 | 5. Inline or separate | Separate | Each principle is its own `principle-` skill, read by agent-flow from the same skills folder |
 | 6. Skill or instructions file | A skill. It shouldn't run in every session | Autonomy and Writing the reply stay in the skill, which loads by name only |
 | 7. What an agent may do that others see | Posting comments, updating tickets, and calling MCP servers proceed once the designer has invoked the skill | Posting in team chat and sending anything outside the team still pause |
-| 8. How to test it | Open | [Test a skill before the team adopts it](../plays/test-a-skill-before-the-team-adopts-it.md) describes the method |
+| 8. How to test it | Run on 2026-12-11 with [Test a skill before the team adopts it](../plays/test-a-skill-before-the-team-adopts-it.md) | The result is "reject as written". See the [test results](../skills/agent-flow/README.md#test-results) |
 
 The rest of the proposal went to these pages:
 

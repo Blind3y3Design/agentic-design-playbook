@@ -20,7 +20,7 @@ Makes an agent work in the team's [working style](../../GLOSSARY.md#working-styl
 
 The skill loads only when you invoke it by name. It never runs in a session that didn't ask for it, so designers who don't want it never see it.
 
-This skill is a draft. Before the team adopts it, run [Test a skill before the team adopts it](../../plays/test-a-skill-before-the-team-adopts-it.md) on it.
+This skill is a draft. Its first test recommends against adopting it as written. See [Test results](#test-results).
 
 ## How to invoke it
 
@@ -74,6 +74,39 @@ Each principle is a separate skill. You can invoke one on its own, and each can 
 | Check as you go | A sweep across many screens or components | [principle-check-as-you-go](../principle-check-as-you-go/README.md) |
 | Show, don't ask | Tempted to ask about work you can undo | [principle-show-dont-ask](../principle-show-dont-ask/README.md) |
 | Make lessons stick | The same correction comes up a second time | [principle-make-lessons-stick](../principle-make-lessons-stick/README.md) |
+
+## Test results
+
+On 2026-12-11, a subagent ran [Test a skill before the team adopts it](../../plays/test-a-skill-before-the-team-adopts-it.md) on this skill. Under the rule written before the runs, the result is **reject as written**. The team hasn't decided whether to drop the skill, or to trim it and test it again.
+
+The setup:
+
+- **Three tasks.** An upload card for a Documents page, with no states listed in the brief. A "pending" variant for an existing status badge. A typo and casing fix in a list of button labels, which the skill shouldn't change.
+- **Ten runs.** Each design task ran twice with agent-flow and twice without it. The copy fix ran once each way. Every run used Claude Opus 5.5, in a fresh session and its own folder.
+- **A blind judge.** Gemini 4 Neon scored the design artifacts against a rubric, in two passes with the labels shuffled.
+
+What it found:
+
+- **Design quality tied.** On states, use of tokens and components, and hierarchy and copy, the two sets of runs scored within their own run-to-run spread. All four badge runs shipped the same design.
+- **The judge preferred the runs without the skill on both design tasks, because of scope.** Runs with agent-flow left decision logs, scratch prototypes, scripts, and 68 to 80 screenshots in the project folder. On the upload card, they also built a second layout nobody asked for.
+- **Runs with the skill took longer.** They took 1.75 times as long on the upload card, 3.2 times on the badge, and 1.4 times on the copy fix.
+- **Two sections had a measurable benefit.** Every run with the skill rendered and checked its work, against one of four runs without it, and that caught four small defects. Their replies backed every claim with a file or a measured value, scoring 5.0 against 4.0 on a five-point scale.
+- **The copy fix came out byte-identical** with and without the skill.
+
+The limits:
+
+- Two runs per arm on each design task, one model doing the work, and one judge model. On the upload card, the judge's gap between the arms was only just larger than the spread between runs.
+- The judge saw screenshots of each state, not the live prototypes.
+- Every run started in this playbook's folder, so it also loaded the playbook's AGENTS.md. That narrows the difference between the two sets of runs.
+- The links in "Plays" returned 404, because they point to `main` before this skill is merged.
+
+The trims the evidence points to, each needing a new test:
+
+1. Keep "Prove it works" and "Writing the reply". Put evidence files outside the artifact the designer receives, or delete them once the reply quotes them.
+2. Narrow prototyping and "Exhaust the design space", so they don't fire on a variant of an existing component. Keep extra layouts out of the delivered file unless the designer asked for options.
+3. Make the decision log opt-in, or limit it to work that will be paused and resumed.
+4. Cut or fix "Plays" until its links resolve.
+5. Drop "List states before drawing", or merge it into frontend-design. Runs without it covered as many states.
 
 ## Host notes
 

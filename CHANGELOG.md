@@ -4,6 +4,7 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on agent-flow. Under the rule written before the runs, the result is "reject as written". Design quality tied with and without the skill. Runs with it took 1.75 to 3.2 times as long and left extra files in the project, but they checked their work and backed every claim with evidence. See the [test results](skills/agent-flow/README.md#test-results) and the trims to test next.
 - Added a dated list of the team's [preferred models](fundamentals/choosing-a-model.md#preferred-models): Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon, and GPT-6.3 Astra.
 - The [arena](skills/arena/README.md) skill now has an `agents/openai.yaml`, so Codex loads it only by name. technical-writing and unslop stay without one, so Codex may load them on its own.
 - [agent-flow](skills/agent-flow/README.md) now says that every skill it names sits at `../<name>/SKILL.md` from its own file, and that agents use absolute paths in every reference, subagent briefs included.
