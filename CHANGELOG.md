@@ -4,6 +4,9 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-11
 
+- Added the [Autonomous run](patterns/autonomous-run.md) pattern and glossary term: design work an agent carries out on its own while you do something else, ending in the result, a decision log, and a reply you can pick up from. [agent-flow](skills/agent-flow/README.md) now runs this pattern.
+- Changed agent-flow after its first test. It now ends every task with clean-up: it removes the scratch and evidence files it made, after putting what they showed into the reply or the decision log. It says when to keep a decision log, puts its list of states into the reply and any spec, and ends an autonomous run with a reply you can pick up from. See [What changed after the first test](skills/agent-flow/README.md#what-changed-after-the-first-test).
+- [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) now tests a skill against what it's for. A skill built to leave a trail is checked on the trail, not only on its artifact.
 - Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on agent-flow. Under the rule written before the runs, the result is "reject as written". Design quality tied with and without the skill. Runs with it took 1.75 to 3.2 times as long and left extra files in the project, but they checked their work and backed every claim with evidence. See the [test results](skills/agent-flow/README.md#test-results) and the trims to test next.
 - Added a dated list of the team's [preferred models](fundamentals/choosing-a-model.md#preferred-models): Claude Opus 5.5, Claude Fable 5.2, Gemini 4 Neon, and GPT-6.3 Astra.
 - The [arena](skills/arena/README.md) skill now has an `agents/openai.yaml`, so Codex loads it only by name. technical-writing and unslop stay without one, so Codex may load them on its own.

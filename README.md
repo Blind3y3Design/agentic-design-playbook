@@ -53,6 +53,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Loop](patterns/loop.md) | 101 | draft |
 | [Verification](patterns/verification.md) | 101 | draft |
 | [Goal](patterns/goal.md) | intermediate | draft |
+| [Autonomous run](patterns/autonomous-run.md) | intermediate | draft |
 | [Fan-out](patterns/fan-out.md) | intermediate | draft |
 | [Swarm](patterns/swarm.md) | intermediate | draft |
 | [Agent team](patterns/agent-team.md) | intermediate | draft |

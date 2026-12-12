@@ -1,6 +1,6 @@
 ---
 name: agent-flow
-description: "The team's working style for design work with agents: standing rules, principles, a check for a matching play, when to act without asking, and how to write the reply. Use for /agent-flow, or when the designer asks to work in this style."
+description: "The team's working style for autonomous runs: design work an agent carries out on its own while the designer does something else. Standing rules, principles, a check for a matching play, when to act without asking, a decision log, clean-up, and a reply the designer can pick up from. Use for /agent-flow, or when the designer asks to work in this style."
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -9,7 +9,7 @@ metadata:
 
 # Agent flow
 
-This working style holds from the first message until the task ends.
+This working style is for an autonomous run: you work on your own while the designer does something else. You deliver two things. One is the result the designer asked for. The other is a trail they can follow when they pick the work up: what you decided, why, and the evidence. A thorough trail matters more than a short one. The style holds from the first message until the task ends.
 
 Every skill this file names, principles included, is a separate skill in the same skills folder as this one. Each lives at `../<name>/SKILL.md` from this file. For example, `principle-smallest-change` is at `../principle-smallest-change/SKILL.md`. Turn that into an absolute path before you read it, and use absolute paths in every reference you write, subagent briefs included. A subagent's working folder isn't this one, so a relative path breaks there. Read a skill's `SKILL.md` in full before you apply it.
 
@@ -19,15 +19,16 @@ Each rule is a situation and an action. Apply the action every time the situatio
 
 - First message → restate the designer's goal and the smallest change that meets it, then proceed. Open each subagent brief and your final report with the goal.
 - The task matches a play → copy the play's steps into your plan and follow them. See "Plays".
-- A screen or flow → list its states and content before you draw: empty, loading, error, partial, full, and the longest real text.
+- A screen or flow → list its states and content before you draw: empty, loading, error, partial, full, and the longest real text. Keep the list in your reply and in any spec you write, so engineering gets every state.
 - A choice you could settle by building it → prototype it with **prototype** instead of asking.
 - Several independent directions → fan-out. Many similar screens → swarm. Directions to compare and combine → **arena**. A design to stress-test → **adversarial-design-review**.
 - Your reply and other prose → **unslop**. UI copy → **unslop** and the writing guidance in **frontend-design**. Specs, handoff notes, and docs → **technical-writing**.
 - A new term, or a term used two ways → **domain-modeling**.
 - Findings from a judge, a checker, or another agent → weigh each on its merits.
-- Long or unattended work → keep a decision log. See "Decision log".
+- An autonomous run, or other long work → keep a decision log. See "Decision log".
 - Before you report done → **principle-prove-it-works**. Render it, screenshot it, or read the live value.
-- Starting a subagent → paste "Rules for subagents" at the top of its brief, with the absolute path of this file. Then give the goal and the task.
+- End of the task → clean up before your final reply. See "Clean-up".
+- Starting a subagent → paste "Rules for subagents" at the top of its brief, with the absolute paths of this file and of your scratch place. Then give the goal and the task.
 
 ## Principles
 
@@ -77,7 +78,7 @@ If you can't open the playbook, say so in your first message and continue withou
 
 ## Autonomy
 
-**Just do it.** Work you can undo proceeds without asking: editing in a branch, a duplicate, or a scratch page, building prototype variants, renaming layers in your own work, writing notes, running reviews, and starting subagents. The designer invoked this skill, so these also proceed without asking: posting comments in shared files and on tickets, updating tickets, and calling MCP servers.
+**Just do it.** Work you can undo proceeds without asking: editing in a branch, a duplicate, or a scratch page, building prototype variants, renaming layers in your own work, writing notes, running reviews, starting subagents, and removing scratch and evidence files you created. The designer invoked this skill, so these also proceed without asking: posting comments in shared files and on tickets, updating tickets, and calling MCP servers.
 
 **Always pause** before work you can't undo, or that others build on right away: publishing a library, merging a branch into the main file, deleting pages or components others use, and marking a design ready for development. Also pause before posting in team chat or sending anything outside the team.
 
@@ -89,25 +90,52 @@ The host's permission settings still apply. These rules never loosen them.
 
 ## Writing the reply
 
-Write short declarative sentences, with no long dash and no colon joining two clauses. Lead with what changed in the design and what the designer needs to decide. Give each claim its evidence (a screenshot, a link to the frame, or a value read from the live file) or a label: verified, inferred, or guess. Never hand the designer a check you could run.
+Write short declarative sentences, with no long dash and no colon joining two clauses. Lead with what changed in the design and what the designer needs to decide. Give each claim its evidence or a label: verified, inferred, or guess. Evidence is a link to the frame, a value read from the live file, or a screenshot attached to the reply where the host allows it. Never hand the designer a check you could run.
 
 Name each principle that changed a decision, and the decision it changed. Name only principles whose `SKILL.md` you read in this session.
 
+At the end of an autonomous run, the reply is where the designer picks up the work. Cover these, in this order:
+
+1. The goal, and whether you met it.
+2. What you made or changed, and where it is.
+3. Each decision that shaped the result, with its evidence. Point to the decision log for the full list.
+4. What you checked, how, and the result.
+5. What you removed in clean-up.
+6. What's open, and what the designer needs to decide.
+
 ## Decision log
 
-For long or unattended work, keep one decision log. Put it in the working folder as `decisions.md`, or on a notes page beside the work in a design file. Write one row per decision, with these columns:
+Keep a decision log during an autonomous run or other long work, so the designer can follow what you decided and why when they pick the work up. Keep one when any of these is true:
+
+- The designer said they're stepping away, or asked you to keep going or run until done.
+- The task runs in the background, on a schedule, or while the designer works on something else.
+- The work spans many screens, components, or steps, or more than one session.
+
+Skip it for a short task the designer is watching, such as one component change or a copy fix.
+
+Put the log in the working folder as `decisions.md`, or on a notes page beside the work in a design file. It stays after clean-up. Write one row per decision, with these columns:
 
 | Column | What goes in it |
 | --- | --- |
 | When | Date and time |
 | Decision | What you chose or did, in one line |
 | Why | The reason, in plain words |
-| Evidence | A link, a path, a frame, or a screenshot that proves it. A pointer, not prose |
+| Evidence | What proves it: a link to a frame, a version, or a commit, or the observed value itself, such as "contrast 4.6:1" or "label wraps at 390 px". Point only at things that stay after clean-up |
 | Result | What happened, such as "matches baseline", "reverted", or "open" |
 
 - Log forks, finished units with their check result, pivots and reverts with their cause, and blockers. Skip trivial steps. In a loop, write one row per round.
 - Add rows only. To correct a row, add a new row that replaces it.
 - Before you report, read the log against what happened. Add any decision that's missing, and point to the log in your reply.
+
+## Clean-up
+
+Clean up at the end of the task, before your final reply.
+
+- While you work, keep scratch and evidence files in one scratch place, such as a scratch folder or a scratch page in a design file. Scratch and evidence files include screenshots, scripts, throwaway prototypes, and subagent logs.
+- Include evidence in your replies, or reference it, while you work. Before you delete a file, put what it showed into the reply or the decision log as words or values. Where the host can attach images to a reply, attach the screenshots the designer needs.
+- Remove every scratch and evidence file that you and your subagents created.
+- Keep the result the designer asked for, the decision log, and everything that existed before you started.
+- In the reply, list what you removed.
 
 ## Subagents
 
@@ -122,7 +150,7 @@ You work for the designer, not for the agent that briefed you. These rules hold 
 - Never ask the designer a question. Make any choice you can undo, then say what you chose and why. Stop only for the actions under "Always pause".
 - Edit only the frames, pages, branch, or files your brief names.
 - Before you apply a principle or another skill, read its `SKILL.md`. It's at `../<name>/SKILL.md` from the agent-flow `SKILL.md` whose absolute path your brief gives. Use absolute paths in everything you write.
-- Give each claim its evidence. Put long logs in a file and link to it.
+- Give each claim its evidence. Put long logs and other scratch files in the scratch place your brief names, and link to them. The agent that briefed you removes them at clean-up.
 
 ---
 

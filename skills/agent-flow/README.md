@@ -10,17 +10,19 @@ updated: 2026-12-11
 
 # agent-flow
 
-Makes an agent work in the team's [working style](../../GLOSSARY.md#working-styles) for a whole task. The agent follows [standing rules](../../GLOSSARY.md#working-styles), applies [principles](#principles) when their situations come up, follows a matching [play](../../plays/README.md), and knows when to act without asking. Its reply leads with what changed and gives evidence for each claim.
+Makes an agent carry out an [autonomous run](../../patterns/autonomous-run.md) in the team's [working style](../../GLOSSARY.md#working-styles). You hand off a task and work on something else. The agent follows [standing rules](../../GLOSSARY.md#working-styles), applies [principles](#principles) when their situations come up, follows a matching [play](../../plays/README.md), and acts without asking on work it can undo. It records each decision and its evidence, cleans up after itself, and ends with a reply you can pick the work up from.
 
 ## When to use it
 
-- You already run agents on longer work, such as a sweep across a library, a [fan-out](../../patterns/fan-out.md), or a [loop](../../patterns/loop.md) you leave unattended. If you're new to agents, start with [Agentic workflows 101](../../fundamentals/agentic-workflows-101.md). A skill for beginners is planned in [issue #1](https://github.com/Blind3y3Design/agentic-design-playbook/issues/1).
-- You want the same standards on every task: states listed before drawing, a check on the real artifact before "done", and a reply you can verify.
+- You want to hand an agent a task and do other work in the meantime, such as a sweep across a library, the states of a whole flow, or a set of prototype directions. When you come back, you want a trail of what the agent decided, why, and the evidence.
+- You already run agents on longer work. If you're new to agents, start with [Agentic workflows 101](../../fundamentals/agentic-workflows-101.md). A skill for beginners is planned in [issue #1](https://github.com/Blind3y3Design/agentic-design-playbook/issues/1).
 - Your host reads skill folders and can start subagents. The skill routes to other skills, starts subagents, and runs long loops. The [capability matrix](../../hosts/README.md#capability-matrix) shows which hosts can.
+
+It isn't meant to make a better artifact than a session you watch. It's thorough on purpose, because its value is the time you get back and the trail you come back to.
 
 The skill loads only when you invoke it by name. It never runs in a session that didn't ask for it, so designers who don't want it never see it.
 
-This skill is a draft. Its first test recommends against adopting it as written. See [Test results](#test-results).
+This skill is a draft. Its first test measured the wrong aim, and the skill changed after it. See [Test results](#test-results).
 
 ## How to invoke it
 
@@ -37,9 +39,10 @@ The agent takes these steps:
 1. Restates the goal and the smallest change that meets it.
 2. Checks for a matching play. For this request, it follows [Restructure components without visual changes](../../plays/restructure-components-without-visual-changes.md).
 3. Applies the standing rules as situations come up, and reads each principle's skill before it applies it.
-4. Keeps a [decision log](../../GLOSSARY.md#working-styles), because the work runs unattended.
+4. Keeps a [decision log](../../GLOSSARY.md#working-styles), because you've stepped away.
 5. Pauses only before work it can't undo, or that others build on right away, such as publishing the library.
-6. Replies with what changed, the evidence for each claim, and each principle that changed a decision.
+6. Cleans up. It removes the screenshots, scripts, and scratch files it made, after putting what they showed into the reply or the log.
+7. Replies with the goal, what changed, each decision and its evidence, what it checked, what it removed, and what's open.
 
 ### Steer with principle names
 
@@ -51,7 +54,7 @@ Once the skill is loaded, a principle's name is a short way to steer. The agent 
 
 ## How it fits with patterns and plays
 
-- **Patterns.** Its standing rules route work to patterns: several directions to a [fan-out](../../patterns/fan-out.md), many similar screens to a [swarm](../../patterns/swarm.md), and directions to compare and combine to an [arena](../../patterns/arena.md). A design to stress-test goes to a [review](../../patterns/review.md). Every task ends in [verification](../../patterns/verification.md).
+- **Patterns.** It runs the [autonomous run](../../patterns/autonomous-run.md) pattern from hand-off to pick-up. Its standing rules route work to other patterns: several directions to a [fan-out](../../patterns/fan-out.md), many similar screens to a [swarm](../../patterns/swarm.md), and directions to compare and combine to an [arena](../../patterns/arena.md). A design to stress-test goes to a [review](../../patterns/review.md). Every task ends in [verification](../../patterns/verification.md).
 - **Plays.** Before it plans, the agent checks for a play that fits the task. It doesn't route every task to a play. When none fits, the standing rules and principles are enough.
 - **Other skills.** It hands work to [prototype](../prototype/README.md), [arena](../arena/README.md), [adversarial-design-review](../adversarial-design-review/README.md), [unslop](../unslop/README.md), [frontend-design](../frontend-design/README.md), [technical-writing](../technical-writing/README.md), and [domain-modeling](../domain-modeling/README.md).
 
@@ -77,7 +80,9 @@ Each principle is a separate skill. You can invoke one on its own, and each can 
 
 ## Test results
 
-On 2026-12-11, a subagent ran [Test a skill before the team adopts it](../../plays/test-a-skill-before-the-team-adopts-it.md) on this skill. Under the rule written before the runs, the result is **reject as written**. The team hasn't decided whether to drop the skill, or to trim it and test it again.
+### First test
+
+On 2026-12-11, a subagent ran [Test a skill before the team adopts it](../../plays/test-a-skill-before-the-team-adopts-it.md) on this skill. Under the rule written before the runs, the result was **reject as written**. The test asked whether runs with the skill made better designs than runs without it. That isn't what the skill is for, so the designer kept it and changed it. See [What changed after the first test](#what-changed-after-the-first-test).
 
 The setup:
 
@@ -100,13 +105,23 @@ The limits:
 - Every run started in this playbook's folder, so it also loaded the playbook's AGENTS.md. That narrows the difference between the two sets of runs.
 - The links in "Plays" returned 404, because they point to `main` before this skill is merged.
 
-The trims the evidence points to, each needing a new test:
+The test suggested five trims:
 
 1. Keep "Prove it works" and "Writing the reply". Put evidence files outside the artifact the designer receives, or delete them once the reply quotes them.
 2. Narrow prototyping and "Exhaust the design space", so they don't fire on a variant of an existing component. Keep extra layouts out of the delivered file unless the designer asked for options.
 3. Make the decision log opt-in, or limit it to work that will be paused and resumed.
 4. Cut or fix "Plays" until its links resolve.
 5. Drop "List states before drawing", or merge it into frontend-design. Runs without it covered as many states.
+
+### What changed after the first test
+
+The skill is for [autonomous runs](../../patterns/autonomous-run.md): you hand off a task, work on something else, and pick up the result with a trail of what the agent did. It's thorough on purpose. The designer decided on each trim:
+
+1. **Evidence files: applied.** The skill now ends with clean-up. Evidence can go in a reply or be referenced while the agent works. At the end, the agent removes the scratch and evidence files it made, after putting what they showed into the reply or the decision log.
+2. **Narrower prototyping: skipped.** Clean-up removes scratch options. During an autonomous run, exploring options is a fair use of time the designer isn't spending.
+3. **Decision log: kept** for autonomous runs and other long work. The skill now says when that applies, and that the log stays after clean-up.
+4. **Plays links: no change.** They resolve once this skill merges to `main`.
+5. **States before drawing: kept.** It's how a run covers every state, and how engineering gets the states in a spec. The list now goes into the reply and any spec too.
 
 ## Host notes
 
@@ -134,7 +149,8 @@ Adapted from poteto-mode, part of [pstack](https://github.com/cursor/plugins/tre
 - Its principles are renamed for designers, with design examples. Four principles about code only are left out, and six wait until a failure shows they're needed.
 - It names no models. Model advice is in [Choosing a model](../../fundamentals/choosing-a-model.md).
 - Posting comments, updating tickets, and calling MCP servers proceed without asking, because the designer invoked the skill. Publishing, merging, deleting what others use, marking a design ready for development, team chat, and anything sent outside the team still need a pause.
-- It keeps its own decision log format, in place of pstack's show-me-your-work skill.
+- It keeps its own decision log format, in place of pstack's show-me-your-work skill, and adds a clean-up step at the end of every task.
+- It states its purpose: autonomous runs, as in pstack's "Autonomous run" procedure, with a reply the designer can pick up from.
 - Its wording follows this playbook's glossary, for example "designer", "standing rule", and "decision log".
 
 The reasoning behind each change is in the proposal in [inbox/](../../inbox/2026-12-11-poteto-mode-for-design.md).

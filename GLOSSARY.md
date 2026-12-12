@@ -66,6 +66,10 @@ _Avoid_: iteration, autopilot
 The completion condition that ends a loop, checked after each turn by a judge or by the agent doing the work.
 _Avoid_: objective, stop condition
 
+**Autonomous run**:
+Design work an agent carries out on its own while the designer does something else, ending in the result, a decision log, and a reply the designer can pick up from.
+_Avoid_: unattended run, background run
+
 **Fan-out**:
 Several agents attempt the same task independently to go broad.
 _Avoid_: parallel attempts, best-of-N
@@ -136,7 +140,7 @@ A skill that states one rule of judgment and the situation it applies to.
 _Avoid_: tenet
 
 **Decision log**:
-A file an agent keeps during long or unattended work, with one row per decision: what it decided, why, the evidence, and the result.
+A file an agent keeps during an autonomous run or other long work, with one row per decision: what it decided, why, the evidence, and the result.
 _Avoid_: audit trail, work log
 
 ### Host commands and labels

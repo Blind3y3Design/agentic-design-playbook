@@ -10,7 +10,7 @@ updated: 2026-12-11
 
 # Test a skill before the team adopts it
 
-Find out whether a new or changed skill makes real design work better before the whole team installs it. You end up with a decision to adopt, trim, or reject the skill, backed by blind comparisons of real artifacts.
+Find out whether a new or changed skill does what it's for on real design work, before the whole team installs it. You end up with a decision to adopt, trim, or reject the skill, backed by blind comparisons of real artifacts.
 
 ## Use this play when
 
@@ -32,6 +32,8 @@ Skip it for a typo fix. Run it for a new skill, or for a change to how a skill d
 
 ### 1. Freeze what you're comparing
 
+Name what the skill is for. Many skills aim at a better artifact. Some aim at something else, such as the same review format from every designer, or a trail you can follow after an [autonomous run](../patterns/autonomous-run.md). The checks and the rule for adopting the skill measure that aim. The comparison run shows what the aim costs, such as extra time.
+
 Name the version you're testing and the version you're comparing it with. Write down the tasks, the checks, and the result that would make you adopt the skill. Do this before you run anything. A rule decided after you see results lets you talk yourself into either answer.
 
 ### 2. Pick real tasks
@@ -40,7 +42,7 @@ Use two or more tasks the team really does, written the way a designer would ask
 
 ### 3. Write the checks first
 
-Start with checks that give the same answer every time, such as "uses only Core tokens", "every state exists", or "every button leads somewhere". Then write a [rubric](../GLOSSARY.md) of three to six criteria for what needs judgment, such as hierarchy and clarity. Keep both away from the agents doing the tasks.
+Start with checks that give the same answer every time, such as "uses only Core tokens", "every state exists", or "every button leads somewhere". Then write a [rubric](../GLOSSARY.md) of three to six criteria for what needs judgment, such as hierarchy and clarity. Include checks for what the skill is for. For a skill built for autonomous runs, check whether someone new to the work can say what the agent decided and why from the reply and the decision log alone, whether the folder is clean, and whether the agent paused only where it should. Keep the checks and the rubric away from the agents doing the tasks.
 
 ### 4. Hide the test from the agents
 
@@ -64,7 +66,7 @@ Adopt, trim, or reject the skill. Trim when part of the skill made no difference
 
 ## What good looks like
 
-- The rule for adopting the skill was written before any run.
+- The rule for adopting the skill was written before any run, and it measures what the skill is for.
 - No run could tell it was part of a test.
 - The fixed checks, the judge, and your own reading agree, or the report explains why they don't.
 - The unrelated task came out the same with and without the skill.
@@ -75,6 +77,7 @@ Adopt, trim, or reject the skill. Trim when part of the skill made no difference
 
 ## Pitfalls
 
+- **Testing the wrong aim.** A skill built to leave a trail won't make a better artifact than a run without it. Judged on the artifact alone, it loses on time.
 - **Testing on made-up tasks.** A skill that wins on toy tasks can lose on real ones.
 - **Prompts that give the test away.** An agent that knows it's being tested behaves differently.
 - **One run of each.** Two runs of the same brief can differ more than the two versions do. Call a gap inside that spread inconclusive.

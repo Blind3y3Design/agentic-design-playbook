@@ -23,7 +23,7 @@ Stop long agent work at a safe point, and pick it up later in a fresh session wi
 
 - A place where the work survives the session, such as a branch, a saved version of the design file, or files on disk.
 - A place for the resume note, beside the work.
-- The [decision log](../GLOSSARY.md#working-styles), if the work kept one. The [agent-flow](../skills/agent-flow/README.md) skill keeps one for long or unattended work.
+- The [decision log](../GLOSSARY.md#working-styles), if the work kept one. The [agent-flow](../skills/agent-flow/README.md) skill keeps one for [autonomous runs](../patterns/autonomous-run.md) and other long work.
 
 ## Steps
 
