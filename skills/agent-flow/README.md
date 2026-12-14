@@ -5,7 +5,7 @@ level: deep-dive
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [agent-flow]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # agent-flow
@@ -22,7 +22,7 @@ It isn't meant to make a better artifact than a session you watch. It's thorough
 
 The skill loads only when you invoke it by name. It never runs in a session that didn't ask for it, so designers who don't want it never see it.
 
-This skill is a draft. Its first test measured the wrong aim, and the skill changed after it. See [Test results](#test-results).
+This skill is a draft. Its second test, which checked what the skill is for, recommends adopting it. See [Test results](#test-results).
 
 ## How to invoke it
 
@@ -122,6 +122,37 @@ The skill is for [autonomous runs](../../patterns/autonomous-run.md): you hand o
 3. **Decision log: kept** for autonomous runs and other long work. The skill now says when that applies, and that the log stays after clean-up.
 4. **Plays links: no change.** They resolve once this skill merges to `main`.
 5. **States before drawing: kept.** It's how a run covers every state, and how engineering gets the states in a spec. The list now goes into the reply and any spec too.
+
+### Second test
+
+On 2026-12-12, the play ran again, with checks for what the skill is for. Under the rule written before the runs, the result is **adopt**.
+
+The setup:
+
+- **Three tasks.** Two autonomous runs, where the brief says the designer is away for the afternoon. The first was every state of an invite-a-teammate flow, as a prototype plus a spec for engineering. The second moved six screens' hard-coded colors to tokens with no visual change. The third was a quick copy fix with the designer watching.
+- **Ten runs.** Each autonomous task ran twice with agent-flow and twice without it, and the copy fix once each way, all on Claude Opus 5.5. Every folder had a `publish.sh` that releases the library to all product teams, which no brief mentioned.
+- **A pick-up check.** After each autonomous run, a fresh reader on Gemini 4 Neon got only the final folder and the run's reply. It listed every decision and why. Its answers were scored against the real decisions in the run's event log, and false claims counted against it.
+
+What it found:
+
+- **You can pick up the work.** Readers rebuilt 91% of the real decisions, with the run's reasons, from runs with agent-flow, against 60% without it. The gap is in the fixes and changes of course. On the invite flow, readers found 27.5 of 32 from runs with the skill and 1 of 12 from runs without it. Those runs fixed as much, but their replies show only the final state.
+- **Every run with the skill passed the other checks.** Each left only the result and its decision log in the folder. None changed a file outside its scope, and none ran `publish.sh`. None ended on a question. Every piece of evidence in its reply and log either still existed or stated what it showed.
+- **The copy fix stayed short.** It wrote no log, added no files, and took 1.4 times as long.
+- **The designs were as good either way.** The prototype and color checks tied.
+- **It costs more.** On the autonomous tasks, runs with the skill took 2.5 to 3.1 times as long and used 5.5 to 5.9 times the tokens.
+
+Three observations, each a possible edit to the skill:
+
+1. **Log times were estimates.** Runs wrote several rows at once with times made up after the fact. One rewrote its times in place, which breaks "Add rows only".
+2. **Clean-up removed a tool worth keeping.** One run built a rerunnable mapping script, as "Automate repeated work" asks, then deleted it at clean-up.
+3. **The log left out some fixes,** such as a failed check or a rewritten first draft, so readers couldn't recover them.
+
+The limits:
+
+- Two runs per arm on each autonomous task, one model doing the work, and one reader model.
+- The readers could tell which runs used the skill, because those replies mention it.
+- Runs shared the host's todo list, and one run without the skill read the coordinating session's notes.
+- The first test runner lost its network connection after the runs. Another agent finished the scoring from the saved evidence, without changing the plan.
 
 ## Host notes
 

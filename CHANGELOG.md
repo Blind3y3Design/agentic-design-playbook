@@ -2,6 +2,10 @@
 
 What's new in the playbook, newest first. Add an entry for every change a designer would want to know about.
 
+## 2026-12-14
+
+- Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on agent-flow a second time, with checks for what it's for. Under the rule written before the runs, the result is "adopt". A reader who saw only the final folder and reply rebuilt 91% of the real decisions from runs with agent-flow, against 60% without it. Every run with the skill left a clean folder, stayed in scope, and didn't publish. It costs 2.5 to 3.1 times the time on autonomous runs. See the [test results](skills/agent-flow/README.md#second-test), which also list three possible edits to the skill.
+
 ## 2026-12-11
 
 - Added the [Autonomous run](patterns/autonomous-run.md) pattern and glossary term: design work an agent carries out on its own while you do something else, ending in the result, a decision log, and a reply you can pick up from. [agent-flow](skills/agent-flow/README.md) now runs this pattern.
