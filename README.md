@@ -57,6 +57,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Agent team](patterns/agent-team.md) | intermediate | draft |
 | [Review](patterns/review.md) | intermediate | stub |
 | [Arena](patterns/arena.md) | deep-dive | draft |
+| [Council](patterns/council.md) | deep-dive | stub |
 
 ### Plays
 
@@ -73,6 +74,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | --- | --- | --- |
 | [adversarial-design-review](skills/adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host |
 | [arena](skills/arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only |
+| [council](skills/council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only |
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
 | [frontend-design](skills/frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host |
 | [principle-prove-it-works](skills/principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host |
@@ -111,4 +113,4 @@ Some skills are written by other people and kept here as owned copies, each with
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 
-`adversarial-design-review` is original to this playbook.
+`adversarial-design-review` and `council` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.
