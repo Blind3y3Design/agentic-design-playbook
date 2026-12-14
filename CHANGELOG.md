@@ -2,6 +2,12 @@
 
 What's new in the playbook, newest first. Add an entry for every change a designer would want to know about.
 
+## 2026-12-14
+
+- Added the [council](skills/council/README.md) skill, original to this playbook. It puts one design decision to five seats that each argue from a different lens. Judges score the candidates blind against a rubric, and the agent writes a verdict. It runs on one model or several, and in hosts that can't start subagents.
+- Added Council and Lens to the [glossary](GLOSSARY.md). A Seat is now a slot in an arena or a council. The glossary now lists "chair" and "chairman" as words to avoid for Orchestrator.
+- Added a stub for the [Council](patterns/council.md) pattern.
+
 ## 2026-12-11
 
 - Edited every draft page to the [technical-writing](skills/technical-writing/README.md) standard: one thought per sentence, steps as commands with the condition first, "you" and the present tense, clear pronouns, and UI labels in bold. Sentences over the length limits dropped from 52 to 1, a quoted example. No facts, sources, headings, or examples changed.
