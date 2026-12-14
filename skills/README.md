@@ -4,8 +4,8 @@ type: index
 level: 101
 status: draft
 hosts: all
-skills: [adversarial-design-review, arena, domain-modeling, frontend-design, principle-prove-it-works, unslop]
-updated: 2026-12-11
+skills: [adversarial-design-review, arena, council, domain-modeling, frontend-design, principle-prove-it-works, unslop]
+updated: 2026-12-14
 ---
 
 # Skills
@@ -24,6 +24,7 @@ Each folder here holds these files:
 | [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
 | [agent-flow](agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only | `agents/`. Needs the principle skills beside it |
 | [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | `agents/` |
+| [council](council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only | None |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
@@ -84,7 +85,7 @@ To see what the CLI finds without installing anything, add `--list`. When you ru
 | Claude Desktop, Cowork | **Customize > Skills > Upload skill** | A ZIP, a `.skill` file, or a single `.md` file. **Code execution and file creation** must be on. |
 | Figma agent and Figma Make | In the prompt box, **Skills > Add skill > Upload a file** | One `.md` file per skill, with no companion folders |
 
-For Figma, if a skill has a `FIGMA-SKILL.md`, upload that file. Otherwise, upload `SKILL.md` as it is. Single-file skills work as they are: arena, frontend-design, principle-prove-it-works, prototype, technical-writing, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
+For Figma, if a skill has a `FIGMA-SKILL.md`, upload that file. Otherwise, upload `SKILL.md` as it is. Single-file skills work as they are: arena, council, frontend-design, principle-prove-it-works, prototype, technical-writing, and unslop. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
 
 ## Figma editions
 

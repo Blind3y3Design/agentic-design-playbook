@@ -6,6 +6,9 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 - Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on agent-flow a second time, with checks for what it's for. Under the rule written before the runs, the result is "adopt". A reader who saw only the final folder and reply rebuilt 91% of the real decisions from runs with agent-flow, against 60% without it. Every run with the skill left a clean folder, stayed in scope, and didn't publish. It costs 2.5 to 3.1 times the time on autonomous runs.
 - Removed the test results from the [agent-flow](skills/agent-flow/README.md) page.
+- Added the [council](skills/council/README.md) skill, original to this playbook. It puts one design decision to five seats that each argue from a different lens. Judges score the candidates blind against a rubric, and the agent writes a verdict. It runs on one model or several, and in hosts that can't start subagents.
+- Added Council and Lens to the [glossary](GLOSSARY.md). A Seat is now a slot in an arena or a council. The glossary now lists "chair" and "chairman" as words to avoid for Orchestrator.
+- Added a stub for the [Council](patterns/council.md) pattern.
 
 ## 2026-12-11
 

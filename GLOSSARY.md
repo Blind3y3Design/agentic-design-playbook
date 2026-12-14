@@ -84,7 +84,7 @@ _Avoid_: crew
 
 **Orchestrator**:
 The agent that assigns work to other agents and combines their results.
-_Avoid_: lead agent, coordinator
+_Avoid_: lead agent, coordinator, chair, chairman
 
 **Subagent**:
 An agent started by another agent, with its own context, that reports back to it.
@@ -111,7 +111,7 @@ _Avoid_: critique, audit
 A pattern that fans a task out to several seats, judges the candidates against a rubric, picks a base, and grafts the best of the rest into it.
 
 **Seat**:
-One slot in an arena, filled by one model.
+One slot in an arena or a council, filled by one model.
 
 **Candidate**:
 The artifact one seat produces.
@@ -124,6 +124,16 @@ The candidate chosen as the starting point for the final artifact.
 
 **Graft**:
 An idea from a losing candidate, reworked into the base.
+
+### Council
+
+**Council**:
+A pattern that fans one decision out to several seats, each with its own lens, has judges score the candidates blind against a rubric, and ends in a verdict for the designer.
+_Avoid_: war room, panel (meaning a council)
+
+**Lens**:
+The fixed angle one council seat argues from.
+_Avoid_: advisor, persona (meaning a lens)
 
 ### Working styles
 

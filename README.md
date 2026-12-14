@@ -59,6 +59,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Agent team](patterns/agent-team.md) | intermediate | draft |
 | [Review](patterns/review.md) | intermediate | stub |
 | [Arena](patterns/arena.md) | deep-dive | draft |
+| [Council](patterns/council.md) | deep-dive | stub |
 
 ### Plays
 
@@ -81,6 +82,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [agent-flow](skills/agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only |
 | Principles: [experience first](skills/principle-experience-first/README.md), [exhaust the design space](skills/principle-exhaust-the-design-space/README.md), [smallest change](skills/principle-smallest-change/README.md), [subtract before you add](skills/principle-subtract-before-you-add/README.md), [redesign from first principles](skills/principle-redesign-from-first-principles/README.md), [question the premise](skills/principle-question-the-premise/README.md), [automate repeated work](skills/principle-automate-repeated-work/README.md), [model the domain](skills/principle-model-the-domain/README.md), [separate before sharing](skills/principle-separate-before-sharing/README.md), [check as you go](skills/principle-check-as-you-go/README.md), [show, don't ask](skills/principle-show-dont-ask/README.md), [make lessons stick](skills/principle-make-lessons-stick/README.md) | Apply one rule of judgment when its situation comes up. agent-flow reads them | By name only |
 | [arena](skills/arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only |
+| [council](skills/council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only |
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
 | [frontend-design](skills/frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host |
 | [principle-prove-it-works](skills/principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host |
@@ -120,4 +122,4 @@ Some skills are written by other people and kept here as owned copies, each with
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 
-`adversarial-design-review` is original to this playbook.
+`adversarial-design-review` and `council` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.

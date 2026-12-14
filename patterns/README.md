@@ -5,7 +5,7 @@ level: 101
 status: draft
 hosts: all
 skills: []
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Patterns
@@ -23,6 +23,7 @@ A pattern is a reusable arrangement of agents and checks that works for any desi
 | [Agent team](agent-team.md) | intermediate | draft | A job needs several distinct roles under one orchestrator |
 | [Review](review.md) | intermediate | stub | A design needs judging against its goal and criteria |
 | [Arena](arena.md) | deep-dive | draft | The right approach is unclear and the artifact justifies several attempts plus a judge |
+| [Council](council.md) | deep-dive | stub | A decision is open and costly to get wrong, and no artifact exists yet |
 
 ## Choosing a multi-agent pattern
 
