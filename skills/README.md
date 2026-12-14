@@ -22,8 +22,9 @@ Each folder here holds these files:
 | Skill | What it makes an agent do | Invoked | Files beyond `SKILL.md` |
 | --- | --- | --- | --- |
 | [adversarial-design-review](adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host | `references/`, `examples/`, `FIGMA-SKILL.md` |
-| [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | None |
-| [council](council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only | None |
+| [agent-flow](agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only | `agents/`. Needs the principle skills beside it |
+| [arena](arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only | `agents/` |
+| [council](council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only | `agents/` |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
@@ -32,6 +33,27 @@ Each folder here holds these files:
 | [unslop](unslop/README.md) | Remove AI writing patterns from any writing, including UI copy and other non-technical prose | By name only | None |
 
 "By the host" means the host may load the skill on its own when the task matches the skill's description. Hosts differ in how reliably they load skills on their own. When a skill matters, invoke it by name.
+
+### Principles
+
+A [principle](../GLOSSARY.md#working-styles) is a skill that states one rule of judgment and the situation it applies to. The [agent-flow](agent-flow/README.md) working style reads each one when its situation comes up. You can also invoke one on its own. The 12 principles below load by name only, and each folder has an `agents/` folder for Codex. [principle-prove-it-works](principle-prove-it-works/README.md), in the table above, is also one of agent-flow's principles. The host can load it on its own, so it has no `agents/` folder.
+
+| Principle | Applies when |
+| --- | --- |
+| [principle-experience-first](principle-experience-first/README.md) | Scope or product tradeoffs |
+| [principle-exhaust-the-design-space](principle-exhaust-the-design-space/README.md) | A new interaction with no precedent in the product |
+| [principle-smallest-change](principle-smallest-change/README.md) | Sizing a change, or tempted to add a component, variant, or property |
+| [principle-subtract-before-you-add](principle-subtract-before-you-add/README.md) | Adding to a file, flow, or library |
+| [principle-redesign-from-first-principles](principle-redesign-from-first-principles/README.md) | A new requirement for an existing flow |
+| [principle-question-the-premise](principle-question-the-premise/README.md) | Two or more fixes for the same problem have failed |
+| [principle-automate-repeated-work](principle-automate-repeated-work/README.md) | Work you would otherwise repeat by hand |
+| [principle-model-the-domain](principle-model-the-domain/README.md) | The same decision shows up in many places |
+| [principle-separate-before-sharing](principle-separate-before-sharing/README.md) | Several agents work in one file |
+| [principle-check-as-you-go](principle-check-as-you-go/README.md) | A sweep across many screens or components |
+| [principle-show-dont-ask](principle-show-dont-ask/README.md) | Tempted to ask about work you can undo |
+| [principle-make-lessons-stick](principle-make-lessons-stick/README.md) | The same correction comes up a second time |
+
+> **Host note: Codex.** Codex ignores `disable-model-invocation`, the frontmatter field that makes a skill "by name only". It may load those skills on its own. To keep a skill to by-name only in Codex, add `agents/openai.yaml` to its folder, with `allow_implicit_invocation: false` under `policy`. arena, agent-flow, council, and the 12 principle skills listed under Principles have one. technical-writing and unslop don't, so Codex may load them on its own, which is fine for those two. _Checked 2026-12. Sources: [Build skills](https://learn.chatgpt.com/docs/build-skills), [Codex skill model](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/model.rs)._
 
 ## Install the skills
 
@@ -46,6 +68,7 @@ Copy the skill's whole folder, not only `SKILL.md`, into the project's skills fo
 | VS Code with Copilot | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` | `~/.copilot/skills/` |
 | GitHub Copilot app | `.agents/skills/` or `.claude/skills/` | `~/.agents/skills/` |
 | Claude Desktop, Code tab | `.claude/skills/` | `~/.claude/skills/` |
+| Codex | `.agents/skills/` | `~/.agents/skills/` |
 
 Or run the [skills CLI](https://github.com/vercel-labs/skills) from the root of the project you want the skills in. The CLI lists the skills, asks which to install, detects your hosts, and copies the skills you chose into each host's folder:
 
@@ -92,4 +115,5 @@ Follow the steps in [AGENTS.md](../AGENTS.md#skills).
 - [Customize the GitHub Copilot app](https://docs.github.com/en/copilot/how-tos/github-copilot-app/customize-github-copilot-app), GitHub Docs, checked 2026-12.
 - [Use Claude Code Desktop](https://code.claude.com/docs/en/desktop), Claude Code docs, checked 2026-12.
 - [Use skills in Claude](https://claude.com/docs/skills/how-to.md), Claude docs, checked 2026-12.
+- [Build skills](https://learn.chatgpt.com/docs/build-skills), OpenAI's Codex documentation, checked 2026-12.
 - [Create and manage custom skills in Figma](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma), Figma Help Center, checked 2026-12.

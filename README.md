@@ -43,7 +43,8 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Anatomy of a setup](fundamentals/anatomy-of-a-setup.md) | 101 | stub |
 | [Context and prompting](fundamentals/context-and-prompting.md) | 101 | stub |
 | [Permissions and safety](fundamentals/permissions-and-safety.md) | 101 | stub |
-| [Choosing a model](fundamentals/choosing-a-model.md) | intermediate | stub |
+| [Choosing a model](fundamentals/choosing-a-model.md) | intermediate | draft |
+| [Authoring a skill](fundamentals/authoring-a-skill.md) | intermediate | draft |
 
 ### Patterns
 
@@ -52,6 +53,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Loop](patterns/loop.md) | 101 | draft |
 | [Verification](patterns/verification.md) | 101 | draft |
 | [Goal](patterns/goal.md) | intermediate | draft |
+| [Autonomous run](patterns/autonomous-run.md) | intermediate | draft |
 | [Fan-out](patterns/fan-out.md) | intermediate | draft |
 | [Swarm](patterns/swarm.md) | intermediate | draft |
 | [Agent team](patterns/agent-team.md) | intermediate | draft |
@@ -67,12 +69,18 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [Review concepts before handoff](plays/review-concepts-before-handoff.md) | intermediate | stub |
 | [Review screens with a swarm](plays/review-screens-with-a-swarm.md) | intermediate | stub |
 | [Edit UI copy](plays/edit-ui-copy.md) | 101 | stub |
+| [Explain how a flow or library works](plays/explain-how-a-flow-or-library-works.md) | 101 | draft |
+| [Restructure components without visual changes](plays/restructure-components-without-visual-changes.md) | intermediate | draft |
+| [Pause and resume long work](plays/pause-and-resume-long-work.md) | intermediate | draft |
+| [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) | deep-dive | draft |
 
 ### Skills
 
 | Skill | What it makes an agent do | Invoked |
 | --- | --- | --- |
 | [adversarial-design-review](skills/adversarial-design-review/README.md) | Review designs against goals and criteria, and separate confirmed failures from missing evidence | By name or by the host |
+| [agent-flow](skills/agent-flow/README.md) | Work in the team's working style for a whole task: standing rules, principles, a matching play, autonomy limits, and a reply with evidence | By name only |
+| Principles: [experience first](skills/principle-experience-first/README.md), [exhaust the design space](skills/principle-exhaust-the-design-space/README.md), [smallest change](skills/principle-smallest-change/README.md), [subtract before you add](skills/principle-subtract-before-you-add/README.md), [redesign from first principles](skills/principle-redesign-from-first-principles/README.md), [question the premise](skills/principle-question-the-premise/README.md), [automate repeated work](skills/principle-automate-repeated-work/README.md), [model the domain](skills/principle-model-the-domain/README.md), [separate before sharing](skills/principle-separate-before-sharing/README.md), [check as you go](skills/principle-check-as-you-go/README.md), [show, don't ask](skills/principle-show-dont-ask/README.md), [make lessons stick](skills/principle-make-lessons-stick/README.md) | Apply one rule of judgment when its situation comes up. agent-flow reads them | By name only |
 | [arena](skills/arena/README.md) | Run an arena: several attempts, a judge, a base, and grafts | By name only |
 | [council](skills/council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only |
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
@@ -92,7 +100,7 @@ To install them, see [Install the skills](skills/README.md#install-the-skills).
 | [GitHub Copilot app](hosts/github-copilot-app.md) | draft |
 | [Claude Desktop](hosts/claude-desktop.md) | draft |
 | [Figma](hosts/figma.md) | draft |
-| [Codex](hosts/codex.md) | stub |
+| [Codex](hosts/codex.md) | draft |
 
 Compare them in the [capability matrix](hosts/README.md#capability-matrix).
 
@@ -110,6 +118,7 @@ Some skills are written by other people and kept here as owned copies, each with
 
 - `domain-modeling` by Matt Pocock, MIT.
 - `arena`, `principle-prove-it-works`, `prototype`, and `technical-writing`, adapted from pstack by Lauren Tan, MIT.
+- `agent-flow` and its 12 `principle-` skills, adapted from pstack's poteto-mode by Lauren Tan, MIT.
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 

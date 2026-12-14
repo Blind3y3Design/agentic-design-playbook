@@ -43,6 +43,8 @@ GitHub Copilot in VS Code runs agents in the editor's chat view. Use it when a d
 - [Goal](../patterns/goal.md): no `/goal`. "Advanced Autopilot" is the closest feature.
 - [Agent team](../patterns/agent-team.md): custom agent files set each role's model and tools.
 - [Verification](../patterns/verification.md): built-in browser tools let the agent check rendered UI.
+- [Choosing a model](../fundamentals/choosing-a-model.md): **Auto**, **Copilot Fusion**, model routers, and the `model` field in custom agent files.
+- [Authoring a skill](../fundamentals/authoring-a-skill.md): `disable-model-invocation` and `user-invocable` control who can invoke a skill.
 
 ## Limits and workarounds
 

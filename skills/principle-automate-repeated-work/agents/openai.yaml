@@ -1,0 +1,5 @@
+interface:
+  display_name: "Automate repeated work"
+  short_description: "Build a rerunnable tool for work that repeats"
+policy:
+  allow_implicit_invocation: false

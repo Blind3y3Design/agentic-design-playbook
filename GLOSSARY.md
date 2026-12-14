@@ -66,6 +66,10 @@ _Avoid_: iteration, autopilot
 The completion condition that ends a loop, checked after each turn by a judge or by the agent doing the work.
 _Avoid_: objective, stop condition
 
+**Autonomous run**:
+Design work an agent carries out on its own while the designer does something else, ending in the result, a decision log, and a reply the designer can pick up from.
+_Avoid_: unattended run, background run
+
 **Fan-out**:
 Several agents attempt the same task independently to go broad.
 _Avoid_: parallel attempts, best-of-N
@@ -130,6 +134,24 @@ _Avoid_: war room, panel (meaning a council)
 **Lens**:
 The fixed angle one council seat argues from.
 _Avoid_: advisor, persona (meaning a lens)
+
+### Working styles
+
+**Working style**:
+A skill, invoked by name at the start of a task, that holds an agent to standing rules, principles, and limits on acting alone until the task ends.
+_Avoid_: mode (meaning a skill), persona
+
+**Standing rule**:
+A rule in a working style, written as a situation and an action, that the agent applies every time the situation comes up.
+_Avoid_: non-negotiable, hard rule
+
+**Principle**:
+A skill that states one rule of judgment and the situation it applies to.
+_Avoid_: tenet
+
+**Decision log**:
+A file an agent keeps during an autonomous run or other long work, with one row per decision: what it decided, why, the evidence, and the result.
+_Avoid_: audit trail, work log
 
 ### Host commands and labels
 

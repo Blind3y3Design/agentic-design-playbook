@@ -1,0 +1,5 @@
+interface:
+  display_name: "Experience first"
+  short_description: "Choose the user's experience over build convenience"
+policy:
+  allow_implicit_invocation: false

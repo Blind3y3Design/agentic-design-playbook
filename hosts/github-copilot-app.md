@@ -46,6 +46,8 @@ The GitHub Copilot desktop app runs agent sessions on projects and folders. Each
 - [Swarm](../patterns/swarm.md): `/fleet` runs a swarm and works best on an approved plan. `/fleet` can't use attachments yet.
 - [Fan-out](../patterns/fan-out.md): one session and worktree per attempt.
 - [Verification](../patterns/verification.md): the integrated browser lets the agent check rendered UI.
+- [Choosing a model](../fundamentals/choosing-a-model.md): pickers for model and reasoning effort, and **Auto** with three tiers.
+- [Autonomous run](../patterns/autonomous-run.md): `--max-ai-credits` caps what a run can spend while you're away.
 
 ## Limits and workarounds
 

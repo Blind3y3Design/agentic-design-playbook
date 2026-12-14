@@ -78,11 +78,14 @@ When the evidence can't separate the options, the recommendation is the smallest
 
 > **Host note: Figma.** Neither Figma agent documents subagents or lets you choose a model per agent. As a result, council runs in sequential mode there, with one model in every seat, no judges, and no second verdict. In Figma Make, after you switch models, your next prompt can't invoke a skill. Pick the model, send one prompt, then invoke `/council`. _Checked 2026-12. Source: [Custom skills](https://help.figma.com/hc/en-us/articles/40283639496599-Create-and-manage-custom-skills-in-Figma)._
 
+> **Host note: Codex.** Codex ignores `disable-model-invocation`, so the `agents/openai.yaml` file in this folder keeps council to by-name only. In Codex, invoke it as `$council`. _Checked 2026-12. Source: [Codex `openai.yaml` reference](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/assets/samples/skill-creator/references/openai_yaml.md)._
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | [SKILL.md](SKILL.md) | The five-phase council process the agent follows |
+| [agents/openai.yaml](agents/openai.yaml) | Keeps the skill to by-name only in Codex |
 
 ## Credit and license
 

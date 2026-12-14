@@ -1,0 +1,5 @@
+interface:
+  display_name: "Smallest change"
+  short_description: "Make the smallest change, and reuse what exists"
+policy:
+  allow_implicit_invocation: false

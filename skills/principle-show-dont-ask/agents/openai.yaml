@@ -1,0 +1,5 @@
+interface:
+  display_name: "Show, don't ask"
+  short_description: "Do work you can undo, then show the result"
+policy:
+  allow_implicit_invocation: false

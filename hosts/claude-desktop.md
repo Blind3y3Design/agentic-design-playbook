@@ -53,6 +53,9 @@ Claude Desktop has two places where agents work. Cowork carries out tasks across
 - [Agent team](../patterns/agent-team.md): Claude Code's agent files, and its experimental "agent teams" feature, which the desktop app doesn't offer.
 - [Fan-out](../patterns/fan-out.md): turn on **Worktree** for each attempt's session.
 - [Verification](../patterns/verification.md): the Preview pane and the built-in browser.
+- [Choosing a model](../fundamentals/choosing-a-model.md): `opusplan`, `/effort`, and a model per role in agent files.
+- [Authoring a skill](../fundamentals/authoring-a-skill.md): `disable-model-invocation` also stops a skill from being preloaded into subagents.
+- [Test a skill before the team adopts it](../plays/test-a-skill-before-the-team-adopts-it.md): turn a skill off with `skillOverrides`, or let the skill-creator plugin run the comparison.
 
 ## Limits and workarounds
 

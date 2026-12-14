@@ -17,6 +17,7 @@ A pattern is a reusable arrangement of agents and checks that works for any desi
 | [Loop](loop.md) | 101 | draft | You can check the result, and the agent needs several rounds to reach it |
 | [Verification](verification.md) | 101 | draft | An agent says it has finished |
 | [Goal](goal.md) | intermediate | draft | A loop should run until a stated condition holds |
+| [Autonomous run](autonomous-run.md) | intermediate | draft | You hand off a task, do other work, and want a trail to pick up from |
 | [Fan-out](fan-out.md) | intermediate | draft | You want several independent attempts at the same task |
 | [Swarm](swarm.md) | intermediate | draft | A large task divides into independent parts of the same kind |
 | [Agent team](agent-team.md) | intermediate | draft | A job needs several distinct roles under one orchestrator |
