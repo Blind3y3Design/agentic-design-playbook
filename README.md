@@ -118,7 +118,7 @@ Some skills are written by other people and kept here as owned copies, each with
 
 - `domain-modeling` by Matt Pocock, MIT.
 - `arena`, `principle-prove-it-works`, `prototype`, and `technical-writing`, adapted from pstack by Lauren Tan, MIT.
-- `agent-flow` and its 12 other `principle-` skills, adapted from pstack's poteto-mode by Lauren Tan, MIT.
+- `agent-flow` and its 12 `principle-` skills, adapted from pstack's poteto-mode by Lauren Tan, MIT.
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 

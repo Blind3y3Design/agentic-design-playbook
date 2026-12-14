@@ -66,13 +66,15 @@ Apply each principle when its situation comes up. The skill name follows each pr
 
 A play is one design job, written out from start to finish in the Agentic Design Playbook. Before you plan, check whether a play fits the task. If one fits, follow its steps. If none fits, work from the standing rules and principles alone.
 
-All plays: https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/README.md
+Plays with written steps:
 
 - Several plausible directions for a key screen → "Explore directions with an arena": https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/explore-directions-with-an-arena.md
 - Restructure a component or library with no visual change → "Restructure components without visual changes": https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/restructure-components-without-visual-changes.md
 - A question about how a flow, file, or library works → "Explain how a flow or library works": https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/explain-how-a-flow-or-library-works.md
 - Stopping long work, or picking it up in a fresh session → "Pause and resume long work": https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/pause-and-resume-long-work.md
 - A new or changed skill the team might adopt → "Test a skill before the team adopts it": https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/test-a-skill-before-the-team-adopts-it.md
+
+The other plays are still outlines, with no steps to follow. The full index: https://github.com/Blind3y3Design/agentic-design-playbook/blob/main/plays/README.md
 
 If you can't open the playbook, say so in your first message and continue without the play.
 

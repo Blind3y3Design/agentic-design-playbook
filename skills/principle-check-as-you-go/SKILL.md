@@ -1,6 +1,6 @@
 ---
 name: principle-check-as-you-go
-description: "Apply to work across many screens, components, or files, such as a sweep, a migration, or a run of similar edits. Capture a baseline first, then change one unit, check it, and only then move to the next."
+description: "Apply to work across many screens, components, or files, such as a sweep, a migration, or a run of similar edits. Capture a baseline first, then change one unit, check it, and only then move to the next. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

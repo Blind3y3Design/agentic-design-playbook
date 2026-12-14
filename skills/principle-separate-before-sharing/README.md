@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-separate-before-sharing]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-separate-before-sharing
@@ -16,7 +16,7 @@ Makes an agent give every agent its own page, frame, branch, or file before they
 
 Several agents, or an agent and a person, might edit the same file at once, such as the seats in an arena or the parts of a swarm.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 

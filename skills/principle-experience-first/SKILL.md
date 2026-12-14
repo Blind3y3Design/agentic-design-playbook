@@ -1,6 +1,6 @@
 ---
 name: principle-experience-first
-description: "Apply when scope, product, or UX tradeoffs come up. Choose the user's experience over build convenience, and ship fewer finished features over more rough ones."
+description: "Apply when scope, product, or UX tradeoffs come up. Choose the user's experience over build convenience, and ship fewer finished features over more rough ones. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:
@@ -17,7 +17,7 @@ When build convenience conflicts with the user's experience, choose the experien
 - Get the details right: transitions, alignment, spacing, feedback, and error states.
 - Tighten the core flow. Every feature serves the main thing people come to do, or stays out of its way.
 
-The user is whoever uses the work. For a screen, that's the end user. For a component library, it's the designer who builds with it. For a spec, it's the engineer who builds from it. Weigh each one's experience the same way, and explain impact from their side.
+Weigh the experience of everyone who uses the work: the end user of a screen, the designer who builds with a component library, and the engineer who builds from a spec. Explain impact from their side.
 
 ---
 

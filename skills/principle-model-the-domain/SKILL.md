@@ -1,6 +1,6 @@
 ---
 name: principle-model-the-domain
-description: "Apply when the same design decision shows up in many places, such as a color override on 30 instances or a spacing value typed by hand, or when two settings must always change together. Encode the decision once in the design system."
+description: "Apply when the same design decision shows up in many places, such as a color override on 30 instances or a spacing value typed by hand, or when two settings must always change together. Encode the decision once in the design system. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

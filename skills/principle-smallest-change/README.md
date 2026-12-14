@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-smallest-change]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-smallest-change
@@ -16,7 +16,7 @@ Makes an agent make the smallest change that solves the problem, and reuse an ex
 
 Sizing a change, or any moment an agent is about to add a component, variant, property, style, or layer.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 

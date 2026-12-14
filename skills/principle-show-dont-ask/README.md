@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-show-dont-ask]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-show-dont-ask
@@ -16,7 +16,7 @@ Makes an agent do work it can undo and show the result, instead of stopping to a
 
 An agent is about to ask "should I do X?" about work it can undo, such as which of two layouts to try first.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 

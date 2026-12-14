@@ -1,0 +1,5 @@
+interface:
+  display_name: "Council"
+  short_description: "Put one decision to five lenses and get a verdict"
+policy:
+  allow_implicit_invocation: false

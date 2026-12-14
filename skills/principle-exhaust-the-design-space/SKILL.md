@@ -1,6 +1,6 @@
 ---
 name: principle-exhaust-the-design-space
-description: "Apply when a new interaction or product decision has no precedent in the product, or when the experience depends on feel more than logic. Build two or three competing directions and compare them side by side before you commit."
+description: "Apply when a new interaction or product decision has no precedent in the product, or when the experience depends on feel more than logic. Build two or three competing directions and compare them side by side before you commit. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

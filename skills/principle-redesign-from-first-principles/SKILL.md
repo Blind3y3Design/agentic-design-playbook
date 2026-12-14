@@ -1,6 +1,6 @@
 ---
 name: principle-redesign-from-first-principles
-description: "Apply when a new requirement arrives for an existing flow, screen, or component. Redesign as if the requirement had been there from the start, instead of adding a banner, modal, or extra step on top."
+description: "Apply when a new requirement arrives for an existing flow, screen, or component. Redesign as if the requirement had been there from the start, instead of adding a banner, modal, or extra step on top. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

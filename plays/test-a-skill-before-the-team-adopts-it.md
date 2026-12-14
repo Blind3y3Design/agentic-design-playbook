@@ -5,7 +5,7 @@ level: deep-dive
 status: draft
 hosts: all
 skills: [arena]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # Test a skill before the team adopts it
@@ -62,7 +62,7 @@ Read each artifact from start to finish, and compare your verdict with the judge
 
 ### 8. Decide and record it
 
-Adopt, trim, or reject the skill. Trim when part of the skill made no difference: remove that part, then test again. Record the decision, the tasks, and the evidence in the skill's `README.md` and in the CHANGELOG.
+Adopt, trim, or reject the skill. Trim when part of the skill made no difference: remove that part, then test again. Record the decision and a short summary of the evidence in the CHANGELOG, with the scope of the test: how many tasks, runs, and models. Keep the full report with the test's files, outside the playbook.
 
 ## What good looks like
 
@@ -87,7 +87,7 @@ Adopt, trim, or reject the skill. Trim when part of the skill made no difference
 ## Related
 
 - Patterns: [Fan-out](../patterns/fan-out.md), [Arena](../patterns/arena.md), [Verification](../patterns/verification.md)
-- Skills: [arena](../skills/arena/README.md), [agent-flow](../skills/agent-flow/README.md)
+- Skills: [arena](../skills/arena/README.md)
 - Fundamentals: [Authoring a skill](../fundamentals/authoring-a-skill.md)
 
 ## Sources

@@ -1,6 +1,6 @@
 ---
 name: principle-make-lessons-stick
-description: "Apply when you write the same instruction a second time, or the designer corrects the same thing twice. Fix it in structure, such as a component property, a token, a check, or a skill edit, instead of adding more instructions."
+description: "Apply when you write the same instruction a second time, or the designer corrects the same thing twice. Fix it in structure, such as a component property, a token, a check, or a skill edit, instead of adding more instructions. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

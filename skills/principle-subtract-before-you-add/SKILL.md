@@ -1,6 +1,6 @@
 ---
 name: principle-subtract-before-you-add
-description: "Apply when adding to a file, flow, or library, or before a redesign. Remove unused components, dead pages, hidden layers, and redundant options first, then build on the simpler base."
+description: "Apply when adding to a file, flow, or library, or before a redesign. Remove unused components, dead pages, hidden layers, and redundant options first, then build on the simpler base. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

@@ -1,6 +1,6 @@
 ---
 name: principle-automate-repeated-work
-description: "Apply when work would repeat by hand across many frames, components, files, or screens. Build what does it and can be rerun, such as a script, a component property, a token, or a skill, instead of doing it by hand."
+description: "Apply when work would repeat by hand across many frames, components, files, or screens. Build what does it and can be rerun, such as a script, a component property, a token, or a skill, instead of doing it by hand. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

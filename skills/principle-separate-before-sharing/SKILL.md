@@ -1,6 +1,6 @@
 ---
 name: principle-separate-before-sharing
-description: "Apply when several agents, or an agent and a person, might edit the same file, page, frame, branch, or component at once. Give each its own space first, and combine the results in one place afterward."
+description: "Apply when several agents, or an agent and a person, might edit the same file, page, frame, branch, or component at once. Give each its own space first, and combine the results in one place afterward. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

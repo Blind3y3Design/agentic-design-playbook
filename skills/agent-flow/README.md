@@ -78,7 +78,7 @@ Each principle is a separate skill. You can invoke one on its own, and each can 
 
 ## Host notes
 
-> **Host note: Codex.** Codex ignores `disable-model-invocation`, so the `agents/openai.yaml` file in this folder and in each principle's folder keeps them to by-name only. In Codex, invoke the skill as `$agent-flow`. _Checked 2026-12. Source: [Codex `openai.yaml` reference](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/assets/samples/skill-creator/references/openai_yaml.md)._
+> **Host note: Codex.** Codex ignores `disable-model-invocation`, so the `agents/openai.yaml` file in this folder, and in the folder of each of its 12 principle skills, keeps them to by-name only. In Codex, invoke the skill as `$agent-flow`. _Checked 2026-12. Source: [Codex `openai.yaml` reference](https://github.com/openai/codex/blob/d5532b08a11d1af132be7c9e268511aac65172a8/codex-rs/skills/src/assets/samples/skill-creator/references/openai_yaml.md)._
 
 ## Files
 
@@ -105,5 +105,3 @@ Adapted from poteto-mode, part of [pstack](https://github.com/cursor/plugins/tre
 - It keeps its own decision log format, in place of pstack's show-me-your-work skill, and adds a clean-up step at the end of every task.
 - It states its purpose: autonomous runs, as in pstack's "Autonomous run" procedure, with a reply the designer can pick up from.
 - Its wording follows this playbook's glossary, for example "designer", "standing rule", and "decision log".
-
-The reasoning behind each change is in the proposal in [inbox/](../../inbox/2026-12-11-poteto-mode-for-design.md).

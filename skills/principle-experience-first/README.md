@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-experience-first]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-experience-first
@@ -16,7 +16,7 @@ Makes an agent choose the user's experience over build convenience when the two 
 
 Scope, product, or UX tradeoffs: a request that adds a control, a deadline that tempts you to skip error states, or an option nobody can justify.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 
@@ -42,4 +42,4 @@ In an agent-flow session, the principle's name is enough to steer: "Experience f
 
 ## Credit and license
 
-Adapted from Experience First in [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). Its examples are design examples. "User" covers whoever uses the work: the end user, a designer using a library, or an engineer building from a spec. Its wording follows this playbook's glossary.
+Adapted from Experience First in [pstack](https://github.com/cursor/plugins/tree/main/pstack) by Lauren Tan, under the MIT license in [LICENSE](LICENSE). Its examples are design examples. It weighs the experience of everyone who uses the work, from the end user to the engineer building from a spec, and keeps "user" for the end user. Its wording follows this playbook's glossary.

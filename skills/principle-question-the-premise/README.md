@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-question-the-premise]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-question-the-premise
@@ -16,7 +16,7 @@ Makes an agent stop trying fixes after two have failed, write down the assumptio
 
 Two or more fixes for the same problem have failed the same check, such as a button that still tests poorly after two color changes.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 

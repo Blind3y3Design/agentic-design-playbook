@@ -5,7 +5,7 @@ level: intermediate
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [principle-redesign-from-first-principles]
-updated: 2026-12-11
+updated: 2026-12-14
 ---
 
 # principle-redesign-from-first-principles
@@ -16,7 +16,7 @@ Makes an agent redesign a flow as if a new requirement had been there from the s
 
 A new requirement for an existing flow, screen, or component, such as a new user role, a legal notice, or a new plan tier.
 
-It's one of the principles in the [agent-flow](../agent-flow/README.md) working style, which reads it when its situation comes up. It loads only when invoked by name, so it never runs in a session that didn't ask for it.
+It's one of the principles in the [agent-flow](../agent-flow/README.md) working style. The host never loads it on its own. agent-flow reads it when its situation comes up, and you can invoke it by name.
 
 ## How to invoke it
 

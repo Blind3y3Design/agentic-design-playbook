@@ -1,6 +1,6 @@
 ---
 name: principle-question-the-premise
-description: "Apply when two or more fixes that share one assumption have failed the same check. Write the assumption down and test it before you try another fix that relies on it."
+description: "Apply when two or more fixes that share one assumption have failed the same check. Write the assumption down and test it before you try another fix that relies on it. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:

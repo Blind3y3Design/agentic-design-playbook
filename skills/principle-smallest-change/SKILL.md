@@ -1,6 +1,6 @@
 ---
 name: principle-smallest-change
-description: "Apply when sizing a change, or when tempted to add a component, variant, property, style, or layer. Make the smallest change that solves the problem, and reuse what exists first."
+description: "Apply when sizing a change, or when tempted to add a component, variant, property, style, or layer. Make the smallest change that solves the problem, and reuse what exists first. Use only when invoked by name, or when agent-flow reads it."
 disable-model-invocation: true
 license: MIT
 metadata:
