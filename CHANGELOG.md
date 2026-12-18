@@ -2,6 +2,11 @@
 
 What's new in the playbook, newest first. Add an entry for every change a designer would want to know about.
 
+## 2026-12-18
+
+- Added [website-access](skills/website-access/README.md). It checks the requested content in a browser, reports partial pages, and marks stalled content as unverified. It retries only read-only pages that you can open again.
+- Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on website-access. Decision: adopt. We ran three tasks with and without the skill, for six runs on one model. Both sets of runs identified the same content and blockers on local previews. With the skill, the agent requested the stalled page twice instead of three times. It skipped both single-use and one-click links. The skill stayed out of an unrelated copy edit.
+
 ## 2026-12-14
 
 - Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on agent-flow a second time, with checks for what it's for. Under the rule written before the runs, the result is "adopt". The test used two autonomous tasks, each run twice with the skill and twice without it, all on one model. One fresh reader per run saw only the final folder and reply. Those readers rebuilt 91% of the real decisions from runs with agent-flow, against 60% from runs without it. Every run with the skill left a clean folder, stayed in scope, and didn't publish. It costs 2.5 to 3.1 times the time on autonomous runs.

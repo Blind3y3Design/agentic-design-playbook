@@ -89,6 +89,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [prototype](skills/prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host |
 | [technical-writing](skills/technical-writing/README.md) | Write and edit guidance and documentation to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only |
 | [unslop](skills/unslop/README.md) | Remove AI writing patterns from any writing, including UI copy and other non-technical prose | By name only |
+| [website-access](skills/website-access/README.md) | Check what loads in a browser and report what remains unverified for each URL | By name or by the host |
 
 To install them, see [Install the skills](skills/README.md#install-the-skills).
 
@@ -122,4 +123,4 @@ Some skills are written by other people and kept here as owned copies, each with
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 
-`adversarial-design-review` and `council` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.
+`adversarial-design-review`, `council`, and `website-access` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.
