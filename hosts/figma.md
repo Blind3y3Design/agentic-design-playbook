@@ -5,7 +5,7 @@ level: 101
 status: draft
 hosts: [figma]
 skills: []
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 
 # Figma
@@ -30,7 +30,7 @@ Figma has two agents. The Figma agent works on the canvas in design files. Figma
 
 - To add a skill, select **Skills > Add skill > Upload a file** in the prompt box. The skill's name becomes its slash command. Skills belong to your account and work in every file.
 - From **Manage skills**, publish a skill to your team, workspace, or organization so the whole team uses the same version.
-- Upload these skills as they are: [arena](../skills/arena/README.md), [council](../skills/council/README.md), [frontend-design](../skills/frontend-design/README.md), [principle-prove-it-works](../skills/principle-prove-it-works/README.md), [prototype](../skills/prototype/README.md), [technical-writing](../skills/technical-writing/README.md), and [unslop](../skills/unslop/README.md). For adversarial-design-review, upload its Figma edition, [FIGMA-SKILL.md](../skills/adversarial-design-review/FIGMA-SKILL.md), not its `SKILL.md`. The domain-modeling skill has no Figma edition.
+- Upload these skills as they are: [arena](../skills/arena/README.md), [council](../skills/council/README.md), [frontend-design](../skills/frontend-design/README.md), [next-step](../skills/next-step/README.md), [principle-prove-it-works](../skills/principle-prove-it-works/README.md), [prototype](../skills/prototype/README.md), [technical-writing](../skills/technical-writing/README.md), and [unslop](../skills/unslop/README.md). For adversarial-design-review, upload its Figma edition, [FIGMA-SKILL.md](../skills/adversarial-design-review/FIGMA-SKILL.md), not its `SKILL.md`. The domain-modeling skill has no Figma edition.
 - Figma Make reads `guidelines/Guidelines.md` on every prompt. Keep the file short and direct. Point from it to smaller files in `guidelines/`.
 
 ## Tips

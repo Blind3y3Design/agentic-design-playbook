@@ -4,7 +4,7 @@ type: index
 level: 101
 status: draft
 hosts: all
-skills: [adversarial-design-review, arena, council, domain-modeling, frontend-design, principle-prove-it-works, unslop, website-access]
+skills: [adversarial-design-review, arena, council, domain-modeling, frontend-design, next-step, principle-prove-it-works, unslop, website-access]
 updated: 2026-12-18
 ---
 
@@ -27,6 +27,7 @@ Each folder here holds these files:
 | [council](council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only | `agents/` |
 | [domain-modeling](domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host | Two format files, `agents/` |
 | [frontend-design](frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host | None |
+| [next-step](next-step/README.md) | Suggest one thing to try with an agent and explain why it fits your design task | By name or by the host | None |
 | [principle-prove-it-works](principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host | None |
 | [prototype](prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host | None |
 | [technical-writing](technical-writing/README.md) | Write and edit guidance and documentation to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only | None |
@@ -86,7 +87,7 @@ To see what the CLI finds without installing anything, add `--list`. When you ru
 | Claude Desktop, Cowork | **Customize > Skills > Upload skill** | A ZIP, a `.skill` file, or a single `.md` file. **Code execution and file creation** must be on. |
 | Figma agent and Figma Make | In the prompt box, **Skills > Add skill > Upload a file** | One `.md` file per skill, with no companion folders |
 
-For Figma, if a skill has a `FIGMA-SKILL.md`, upload that file. Otherwise, upload `SKILL.md` as it is. Single-file skills work as they are: arena, council, frontend-design, principle-prove-it-works, prototype, technical-writing, unslop, and website-access. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
+For Figma, if a skill has a `FIGMA-SKILL.md`, upload that file. Otherwise, upload `SKILL.md` as it is. Single-file skills work as they are: arena, council, frontend-design, next-step, principle-prove-it-works, prototype, technical-writing, unslop, and website-access. A skill with companion files and no `FIGMA-SKILL.md`, such as domain-modeling, can't run in Figma.
 
 ## Figma editions
 

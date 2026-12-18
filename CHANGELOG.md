@@ -4,6 +4,8 @@ What's new in the playbook, newest first. Add an entry for every change a design
 
 ## 2026-12-18
 
+- Added [next-step](skills/next-step/README.md) for designers new to agents. It asks one question at a time when it needs more context, suggests one step, and explains why. It works from one file without access to the playbook.
+- Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on next-step. Decision: adopt for interactive use. We ran four tasks twice with and without the skill on two models, for 32 runs. Both models suggested a read-only walkthrough for gift refunds and [agent-flow](skills/agent-flow/README.md) for longer work. Neither loaded next-step for a copy edit. With question forms off, one model named the missing detail instead of asking for it. In eight follow-up runs with forms available, both models asked one question with next-step and three to five without it.
 - Added [website-access](skills/website-access/README.md). It checks the requested content in a browser, reports partial pages, and marks stalled content as unverified. It retries only read-only pages that you can open again.
 - Ran [Test a skill before the team adopts it](plays/test-a-skill-before-the-team-adopts-it.md) on website-access. Decision: adopt. We ran three tasks with and without the skill, for six runs on one model. Both sets of runs identified the same content and blockers on local previews. With the skill, the agent requested the stalled page twice instead of three times. It skipped both single-use and one-click links. The skill stayed out of an unrelated copy edit.
 
