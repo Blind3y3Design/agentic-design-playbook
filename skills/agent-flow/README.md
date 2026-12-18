@@ -5,7 +5,7 @@ level: deep-dive
 status: draft
 hosts: [vs-code, github-copilot-app, claude-desktop, codex]
 skills: [agent-flow]
-updated: 2026-12-14
+updated: 2026-12-18
 ---
 
 # agent-flow
@@ -15,7 +15,7 @@ Makes an agent carry out an [autonomous run](../../patterns/autonomous-run.md) i
 ## When to use it
 
 - You want to hand an agent a task and do other work in the meantime, such as a sweep across a library, the states of a whole flow, or a set of prototype directions. When you come back, you want a trail of what the agent decided, why, and the evidence.
-- You already run agents on longer work. If you're new to agents, start with [Agentic workflows 101](../../fundamentals/agentic-workflows-101.md). A skill for beginners is planned in [issue #1](https://github.com/Blind3y3Design/agentic-design-playbook/issues/1).
+- You already run agents on longer work. If you're new to agents, start with [Agentic workflows 101](../../fundamentals/agentic-workflows-101.md). For help choosing a first task, try [next-step](../next-step/README.md).
 - Your host reads skill folders and can start subagents. The skill routes to other skills, starts subagents, and runs long loops. The [capability matrix](../../hosts/README.md#capability-matrix) shows which hosts can.
 
 It isn't meant to make a better artifact than a session you watch. It's thorough on purpose, because its value is the time you get back and the trail you come back to.

@@ -12,6 +12,8 @@ Words like *host*, *play*, *fan-out*, and *swarm* have precise meanings here. Th
 
 ## Start here
 
+If you have a design task in mind, [next-step](skills/next-step/README.md) suggests one thing to try with an agent and explains why.
+
 1. [Agentic workflows 101](fundamentals/agentic-workflows-101.md)
 2. [GLOSSARY.md](GLOSSARY.md)
 3. [Loop](patterns/loop.md), [Goal](patterns/goal.md), and [Verification](patterns/verification.md)
@@ -85,6 +87,7 @@ Each page records its level (101, intermediate, or deep dive) and its status: a 
 | [council](skills/council/README.md) | Run a council: put one decision to five seats with different lenses, judge the candidates blind, and write a verdict | By name only |
 | [domain-modeling](skills/domain-modeling/README.md) | Settle vocabulary and record it in a glossary | By name or by the host |
 | [frontend-design](skills/frontend-design/README.md) | Give UI a deliberate visual direction instead of a templated default | By name or by the host |
+| [next-step](skills/next-step/README.md) | Suggest one thing to try with an agent and explain why it fits your design task | By name or by the host |
 | [principle-prove-it-works](skills/principle-prove-it-works/README.md) | Check the real artifact before reporting success | By name or by the host |
 | [prototype](skills/prototype/README.md) | Build a throwaway prototype to settle one design decision, and recommend a direction | By name or by the host |
 | [technical-writing](skills/technical-writing/README.md) | Write and edit guidance and documentation to a layered standard: one mode per document, plain sentences, unambiguous instructions | By name only |
@@ -123,4 +126,4 @@ Some skills are written by other people and kept here as owned copies, each with
 - `unslop` by Lauren Tan, from pstack, MIT.
 - `frontend-design` by Anthropic, Apache 2.0.
 
-`adversarial-design-review`, `council`, and `website-access` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.
+`adversarial-design-review`, `council`, `next-step`, and `website-access` are original to this playbook. `council` follows the LLM Council method by Andrej Karpathy, and its five lenses come from the LLM Council skill by Ole Lehmann.
